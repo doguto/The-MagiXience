@@ -1,0 +1,91 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c24cd462479be545a2d26c29aa87bb1, type: 3}
+  m_Name: S5_StopThenAim
+  m_EditorClassIdentifier: 
+  root:
+    rid: 1906881394926420068
+  detachedNodes: []
+  parameters: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 1906881394926420068
+      type: {class: Sequence, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: b71a8f2804204fb98b240759253dd288
+        graphPosition: {x: 0, y: 0}
+        comment: 
+        children:
+        - rid: 1906881394926420069
+        - rid: 1906881394926420070
+        - rid: 1906881394926420071
+        - rid: 1906881394926420072
+    - rid: 1906881394926420069
+      type: {class: MoveSelf, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 990805552161458f9645f3bc51c3b27a
+        graphPosition: {x: 0, y: 0}
+        comment: 
+    - rid: 1906881394926420070
+      type: {class: Wait, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 54f5c7569fe9407c974f06bcae9a10ef
+        graphPosition: {x: 0, y: 0}
+        comment: 
+        frames:
+          value: 38
+          param: 
+    - rid: 1906881394926420071
+      type: {class: SingleShot, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: cdea140f96fc467797d3f25b321ae738
+        graphPosition: {x: 0, y: 0}
+        comment: 
+        bullet:
+          prefab: {fileID: 1326754165681256397, guid: f3edd104ff9d3a74c9a3a0ec34a0a024, type: 3}
+          prefabParam: 
+          damage: 10
+          motionPreset: {fileID: 0}
+          motion:
+          - rid: 1906881394926420073
+          range: 0
+          lifetime: 600
+          affectedByForce: 1
+          behavior: {fileID: 0}
+          overrides: []
+          group: 
+        direction:
+          rid: 1906881394926420074
+        rotation:
+          rid: 1906881394926420075
+        muzzleOffset: {x: 0, y: 0}
+        se: 0
+    - rid: 1906881394926420072
+      type: {class: Despawn, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: c91c7b2182324c02b1f06700cfc72140
+        graphPosition: {x: 0, y: 0}
+        comment: 
+    - rid: 1906881394926420073
+      type: {class: VelocityMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
+      data:
+        velocity: {x: -2.72, y: 0, z: 0}
+        duration: 0
+    - rid: 1906881394926420074
+      type: {class: AimDirection, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        maxUpAngle: 180
+        maxDownAngle: 180
+    - rid: 1906881394926420075
+      type: {class: InheritRotation, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data: 
