@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ad8c3eac9f5d47448b44b0827100d56, type: 3}
+  m_Name: Stage7Boss1_Tree
+  m_EditorClassIdentifier: 
+  root:
+    rid: 78022502851543113
+  detachedNodes: []
+  parameters: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 78022502851543113
+      type: {class: Loop, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 95e706a864ff4b2ba44bcfd1fbaf4dd1
+        graphPosition: {x: 0, y: 0}
+        comment: "\u4EEE: \u653B\u6483\u30D1\u30BF\u30FC\u30F3\u672A\u5B9F\u88C5"
+        child:
+          rid: 78022502851543114
+        count:
+          value: 0
+          param: 
+        indexParam: 
+    - rid: 78022502851543114
+      type: {class: Wait, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 61f6d7e09d77451f91a6343678148c8c
+        graphPosition: {x: 0, y: 0}
+        comment: 
+        frames:
+          value: 60
+          param: 
