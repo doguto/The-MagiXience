@@ -601,7 +601,7 @@ Stage1 を最初から始めるときのチュートリアル。
 `Assets/Project/Scenes/Battle/Editor/`
 
 - `BehaviorTree/`: BehaviorTree エディタ（`Window > Battle > Behavior Tree Editor`、または `BehaviorTreeAsset` のダブルクリック）。使い方は [Battle/BehaviorTree.md](./Battle/BehaviorTree.md) の「エディタ」を参照。
-- `BulletLabWindow.cs`: `Tools > Bullet Lab`。弾 1 種を任意の位置・方向へ撃って動きを確認する。「実験室を開始」で Global シーンだけを Play し、本番と同じ `BattleWorld` / `BulletSystem` で弾を動かして Window 内に表示する。弾の設定は攻撃ツリーから読み込める（複製するので元のアセットは変わらない）。終了すると元のシーン構成に戻る。自機の当たり判定とステージのサービス（風など）は無い。
+- `BulletLabWindow.cs`: `Tools > Bullet Lab`。弾 1 種を任意の位置・方向へ撃って動きを確認する。「実験室を開始」で Global シーンだけを Play し、本番と同じ `BattleWorld` / `BulletSystem` で弾を動かして Window 内に表示する。弾の設定は攻撃ツリーから読み込める（複製するので元のアセットは変わらない）。攻撃ツリー（Common）は「ツリーを撃つ」で丸ごと実行できる。終了すると元のシーン構成に戻る。自機の当たり判定とステージのサービス（風など）は無い。
 - `SpectrumBarHeightRecorder.cs`: スペクトラムバーの高さ記録用の Editor 補助。
 
 ## Data Assets
