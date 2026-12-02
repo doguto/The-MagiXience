@@ -15,7 +15,7 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
     public class BehaviorTreeGraphView : GraphView
     {
         readonly EditorWindow window;
-        readonly NodeSearchWindowProvider searchProvider;
+        NodeSearchWindowProvider searchProvider;
         readonly Dictionary<BtNode, BehaviorTreeNodeView> views = new();
         BehaviorTreeAsset asset;
         SerializedObject serializedObject;
@@ -90,13 +90,10 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
             miniMap.style.display = DisplayStyle.None;
             Add(miniMap);
 
-            searchProvider = ScriptableObject.CreateInstance<NodeSearchWindowProvider>();
-            searchProvider.hideFlags = HideFlags.HideAndDontSave;
-            searchProvider.Initialize(CreateNodeAtScreenPosition, () => asset);
             nodeCreationRequest = ctx =>
             {
                 pendingPort = null;
-                SearchWindow.Open(new SearchWindowContext(ctx.screenMousePosition), searchProvider);
+                SearchWindow.Open(new SearchWindowContext(ctx.screenMousePosition), GetSearchProvider());
             };
 
             graphViewChanged = OnGraphViewChanged;
@@ -108,6 +105,23 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
             RegisterCallback<DragPerformEvent>(OnDragPerform);
             RegisterCallback<DragLeaveEvent>(_ => SetDropTarget(null));
             RegisterCallback<DragExitedEvent>(_ => SetDropTarget(null));
+        }
+
+        // SearchWindow がシリアライズする参照になるため DontSave 系のフラグを付けない (付けるとアサーションが出る)。
+        // 代わりにアンロードされないようにし、ウィンドウを閉じるときに破棄する
+        NodeSearchWindowProvider GetSearchProvider()
+        {
+            if (searchProvider != null) return searchProvider;
+            searchProvider = ScriptableObject.CreateInstance<NodeSearchWindowProvider>();
+            searchProvider.hideFlags = HideFlags.HideInHierarchy | HideFlags.DontUnloadUnusedAsset;
+            searchProvider.Initialize(CreateNodeAtScreenPosition, () => asset);
+            return searchProvider;
+        }
+
+        public void Dispose()
+        {
+            if (searchProvider != null) UnityEngine.Object.DestroyImmediate(searchProvider);
+            searchProvider = null;
         }
 
         BehaviorTreeNodeView dropTarget;

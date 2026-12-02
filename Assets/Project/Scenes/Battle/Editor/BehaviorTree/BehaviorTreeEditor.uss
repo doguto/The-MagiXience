@@ -586,6 +586,19 @@
     color: #9d9d9d;
 }
 
+/* Vector2 などの複合フィールドの X / Y ラベルは上のラベル幅指定を受けず、入力欄のすぐ横に置く */
+.bt-body .unity-composite-field__field > .unity-base-field__label,
+.bt-inspector__fields .unity-composite-field__field > .unity-base-field__label,
+.bt-value__field .unity-composite-field__field > .unity-base-field__label {
+    display: flex;
+    min-width: 0;
+    width: auto;
+    flex-basis: auto;
+    flex-grow: 0;
+    padding: 0 2px 0 0;
+    margin: 0;
+}
+
 .bt-inspector__empty {
     color: #8c8c8c;
     white-space: normal;

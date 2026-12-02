@@ -17,6 +17,9 @@ namespace Project.Scenes.Battle.Editor
         const int EndSample = 3897391;
         const int HopSamples = 735; // 44100Hzで60fps相当
         const int LeadSamples = 44100; // FFTのバッファが埋まるまでの助走
+        const int MaxSkippedFrames = 6; // 音声バッファ単位の飛びは通常2〜3フレーム。これを超えたらエディターが止まったとみなす
+        const int RewindLeadSamples = 4410; // 巻き戻し後にFFTのバッファが埋まるまでの助走
+        const int MaxRewinds = 50;
 
         const int BarCount = 32;
         const int FftSize = 1024;
@@ -31,6 +34,7 @@ namespace Project.Scenes.Battle.Editor
         static byte[] heightRates;
         static int lastFrame;
         static int capturedFrames;
+        static int rewindCount;
         static bool previousRunInBackground;
 
         [MenuItem("Tools/Record Spectrum Bar Heights")]
@@ -56,6 +60,7 @@ namespace Project.Scenes.Battle.Editor
             heightRates = new byte[frameCount * BarCount];
             lastFrame = -1;
             capturedFrames = 0;
+            rewindCount = 0;
 
             // フォーカスが外れると音声が止まり、古いスペクトラムを読み続けてしまう
             previousRunInBackground = Application.runInBackground;
@@ -90,6 +95,21 @@ namespace Project.Scenes.Battle.Editor
             var frame = (timeSample - StartSample) / HopSamples;
             if (frame > lastFrame)
             {
+                // エディターが固まると再生位置が大きく飛び、その間が同じ値で埋まってバーが止まって見える
+                // 飛ばされた区間の手前まで巻き戻して録り直す
+                if (frame - lastFrame > MaxSkippedFrames)
+                {
+                    if (++rewindCount > MaxRewinds)
+                    {
+                        Debug.LogError($"[SpectrumBarHeightRecorder] エディターが{MaxRewinds}回を超えて止まったため中断しました。データは保存していません。");
+                        Cleanup();
+                        return;
+                    }
+
+                    source.timeSamples = StartSample + (lastFrame + 1) * HopSamples - RewindLeadSamples;
+                    return;
+                }
+
                 source.GetSpectrumData(spectrumData, 0, FFTWindow.BlackmanHarris);
                 var lastWritableFrame = Mathf.Min(frame, frameCount - 1);
 
@@ -159,7 +179,7 @@ namespace Project.Scenes.Battle.Editor
             EditorUtility.SetDirty(data);
             AssetDatabase.SaveAssets();
 
-            Debug.Log($"[SpectrumBarHeightRecorder] 保存しました: {DataPath} (全{frameCount}フレーム, 実測{capturedFrames}回)");
+            Debug.Log($"[SpectrumBarHeightRecorder] 保存しました: {DataPath} (全{frameCount}フレーム, 実測{capturedFrames}回, 巻き戻し{rewindCount}回)");
         }
 
         static void Cleanup()
