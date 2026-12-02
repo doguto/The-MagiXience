@@ -17,11 +17,12 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
             if (bullet?.prefab == null) return;
             var world = ctx.World;
             var self = ctx.Self;
+            var attackTimeOrigin = ctx.AttackTimeOriginFrame;
             // 倒された瞬間に撃つ弾 (死亡時攻撃) は撃ち手が既にいないため、予約の取り消し対象にしない
             var owner = self != null && self.IsAlive ? self : null;
             world.Schedule(spawnDelayFrames, () =>
             {
-                var e = new EmitContext(ctx, muzzleOffset);
+                var e = new EmitContext(ctx, muzzleOffset, null, attackTimeOrigin);
                 var pos = position(e);
                 var z = self != null ? self.Body.Position.z : 0f;
                 world.Services.Bullets.Spawn(new BulletSpawn
