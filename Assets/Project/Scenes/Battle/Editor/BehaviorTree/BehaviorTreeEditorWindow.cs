@@ -100,6 +100,7 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
         void OnDisable()
         {
             Undo.undoRedoPerformed -= OnUndoRedo;
+            graphView?.Dispose();
         }
 
         void OnUndoRedo()
