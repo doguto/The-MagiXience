@@ -16,7 +16,7 @@ using BtNode = Project.Scenes.Battle.Scripts.BehaviorTree.Node;
 
 namespace Project.Scenes.Battle.Editor
 {
-    // 弾 1 種を任意の位置・方向へ撃って動きを見る。Global だけを Play し、本番と同じ BattleWorld で弾を動かす
+    // 弾 1 種か攻撃ツリーを任意の位置・方向へ撃って動きを見る。Global だけを Play し、本番と同じ BattleWorld で弾を動かす
     public sealed class BulletLabWindow : EditorWindow
     {
         const float PanelWidth = 330f;
@@ -129,7 +129,7 @@ namespace Project.Scenes.Battle.Editor
         void Step()
         {
             if (autoFire && session.Frame % Mathf.Max(1, autoFireInterval) == 0) Fire();
-            session.Step(playerPosition);
+            session.Step(playerPosition, origin, Direction);
         }
 
         void Fire() => session.Fire(bullet, origin, Direction, Quaternion.Euler(0f, 0f, rotationOffset));
@@ -182,6 +182,7 @@ namespace Project.Scenes.Battle.Editor
             Property(nameof(attackTree), "ツリー");
             serialized.ApplyModifiedProperties();
             DrawBulletsInTree();
+            DrawFireTree();
 
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("弾", EditorStyles.boldLabel);
@@ -259,6 +260,20 @@ namespace Project.Scenes.Battle.Editor
                 Undo.RecordObject(this, "Load Bullet");
                 bullet = BulletLabTreeReader.Load(attackTree, entry.Index);
                 serialized.Update();
+            }
+        }
+
+        void DrawFireTree()
+        {
+            if (attackTree == null) return;
+            if (attackTree is not CommonTreeAsset commonTree)
+            {
+                EditorGUILayout.HelpBox("ツリーごと撃てるのは攻撃ツリー (Common) だけです。", MessageType.Info);
+                return;
+            }
+            using (new EditorGUI.DisabledScope(session == null))
+            {
+                if (GUILayout.Button("ツリーを撃つ", GUILayout.Height(28f))) session.FireTree(commonTree, origin, Direction);
             }
         }
 
@@ -436,6 +451,8 @@ namespace Project.Scenes.Battle.Editor
 
         readonly GameObject root;
         readonly Transform player;
+        readonly EnemyAgent shooter;
+        readonly List<BehaviorTreeRunner> runners = new();
         readonly Camera camera;
         readonly BattleWorld world;
         readonly BulletClearReceiver clearer;
@@ -461,6 +478,10 @@ namespace Project.Scenes.Battle.Editor
             world.Services.Clearer = clearer;
             world.Services.Spawner = new EnemySpawner(world, root.AddComponent<EnemyTracker>(), EnemyPool.Create());
 
+            var shooterObject = new GameObject("BulletLabShooter");
+            shooterObject.transform.SetParent(root.transform, false);
+            shooter = EnemyAgent.Attach(shooterObject, world, null);
+
             camera = new GameObject("BulletLabCamera").AddComponent<Camera>();
             camera.transform.SetParent(root.transform, false);
             camera.transform.localPosition = new Vector3(0f, 0f, -10f);
@@ -480,9 +501,22 @@ namespace Project.Scenes.Battle.Editor
         public void Fire(BulletConfig config, Vector2 position, Vector2 direction, Quaternion rotation) =>
             Emitter.Spawn(context, config.Resolve(null), Vector2.zero, _ => position, direction, rotation, 0, 0);
 
-        public void Step(Vector2 playerPosition)
+        public void FireTree(CommonTreeAsset tree, Vector2 position, Vector2 direction)
+        {
+            PlaceShooter(position, direction);
+            runners.Add(new BehaviorTreeRunner(tree, new BattleContext(world, shooter)));
+        }
+
+        // 敵は左が正面
+        void PlaceShooter(Vector2 position, Vector2 direction) =>
+            shooter.transform.SetPositionAndRotation(position, Quaternion.Euler(0f, 0f, ShotPattern.Angle(direction) - 180f));
+
+        public void Step(Vector2 playerPosition, Vector2 shooterPosition, Vector2 shooterDirection)
         {
             player.position = playerPosition;
+            PlaceShooter(shooterPosition, shooterDirection);
+            foreach (var runner in runners) runner.Tick();
+            runners.RemoveAll(runner => runner.IsFinished);
             world.Step();
             RecordTrails();
         }
@@ -508,6 +542,7 @@ namespace Project.Scenes.Battle.Editor
 
         public void Clear()
         {
+            StopTrees();
             clearer.ClearAllBullets();
             clearer.ClearAllEnemies();
             trails.Clear();
@@ -539,8 +574,16 @@ namespace Project.Scenes.Battle.Editor
             texture = null;
         }
 
+        void StopTrees()
+        {
+            foreach (var runner in runners) runner.Stop();
+            runners.Clear();
+            world.CancelScheduled(shooter);
+        }
+
         public void Dispose()
         {
+            StopTrees();
             world.Services.Bullets.Clear();
             world.Clear();
             ReleaseTexture();
