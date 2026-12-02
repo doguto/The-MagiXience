@@ -299,7 +299,7 @@ Spawn ノードで出す敵は `EnemyPool`（`Runtime/EnemyPool.cs`）で Prefab
 - `BtFloat` は Int パラメータも受け付け、`BtInt` は Float パラメータを四捨五入して受け付ける。
 - エディタ上では `$名前` と表示される。
 
-現状 `Bt*` 型になっているのは、時間・回数（Wait / Delay / Loop / Repeat / Cycle / Parallel.duration、FrameElapsed / BgmReached / BgmSamples）、Calc / Compare の値、`FixedDirection.angle`、撃ち方の数と間隔（`NWayPattern.wayCount, spreadAngle` / `ParallelPattern.count, spacing`）、`ChargeEffect` の `lifetime` 以外のフィールド、MovePath.path / PlaceAlongPath.path, spacing, fireDelayFrames である。それ以外のバトルノード・部品のフィールドは通常の値で、パラメータ化できない。
+現状 `Bt*` 型になっているのは、時間・回数（Wait / Delay / Loop / Repeat / Cycle / Parallel.duration、FrameElapsed / BgmReached / BgmSamples）、Calc / Compare の値、`FixedDirection.angle`、撃ち方の数と間隔（`NWayPattern.wayCount, spreadAngle` / `ParallelPattern.count, spacing`）、`ChargeEffect` の数値フィールド、MovePath.path / PlaceAlongPath.path, spacing, fireDelayFrames である。それ以外のバトルノード・部品のフィールドは通常の値で、パラメータ化できない。
 
 例外として、次のアセット参照は `*Param` 欄（Object パラメータ名）で差し替えられる。値の解決は `ParamObjects.Resolve`（`Parts/ParamObjects.cs`）で、欄が空なら固定値を使う。
 
@@ -536,7 +536,7 @@ public abstract class StageServiceDefinition
 - 移動ステップが `GrantsInvincibility` を返す間は、`MotionSequence` が `IInvincibleBody.Invincible` を立てて弾を無敵にする（`IInvincibleBody` を実装するのは弾だけ）。
 - 移動が開始できない設定（`Rejected`）なら MoveSelf が `Self.Despawn()` を呼んで消す（敵も同様）。
 - 外力 (`IBulletForce`) は、作者が設定した移動の速度を元に補正量を積分し、`ForceInfluence` を掛けて位置に足す。
-- 寿命は `BulletConfig.lifetime`（フレーム、0 で無制限）で指定する。弾 Prefab には寿命を持たせない。ChargeEffect は自分の `lifetime` 欄、自機（`PlayerEntityPresenter` の `normalShotLifetimeFrames` / `chargedShotLifetimeFrames`）と双子中ボス（`TwinParabolaMidBossController.parabolaLifetimeFrames`）はそれぞれの Inspector の欄で渡す。
+- 寿命は `BulletConfig.lifetime`（フレーム、0 で無制限）で指定する。弾 Prefab には寿命を持たせない。ChargeEffect の弾は溜めの長さ（`gatherFrames`）で消える。自機（`PlayerEntityPresenter` の `normalShotLifetimeFrames` / `chargedShotLifetimeFrames`）と双子中ボス（`TwinParabolaMidBossController.parabolaLifetimeFrames`）はそれぞれの Inspector の欄で渡す。
 
 ### 8.3 MotionStep
 
