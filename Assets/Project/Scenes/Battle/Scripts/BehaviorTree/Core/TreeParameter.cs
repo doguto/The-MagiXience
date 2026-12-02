@@ -34,6 +34,11 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
             this.kind = kind;
         }
 
+        public TreeParameter(string name, UnityEngine.Object value) : this(name, TreeParameterKind.Object)
+        {
+            objectValue = value;
+        }
+
         internal TreeParameter ResolveAgainst(TreeScope parentScope)
         {
             if (string.IsNullOrEmpty(bindToParent) || parentScope == null) return this;
