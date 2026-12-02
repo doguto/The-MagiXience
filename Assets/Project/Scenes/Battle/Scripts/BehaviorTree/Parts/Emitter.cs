@@ -12,7 +12,7 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
         // 1 発を出す。delayFrames > 0 なら予約し、その時点の撃ち手の位置から出す
         public static void Spawn(BattleContext ctx, BulletConfig bullet, Vector2 muzzleOffset, Func<EmitContext, Vector2> position,
             Vector2 direction, Quaternion rotation, int spawnDelayFrames, int startDelayFrames,
-            IReadOnlyList<MotionStep> motionOverride = null, float rangeOverride = -1f)
+            IReadOnlyList<MotionStep> motionOverride = null, float rangeOverride = -1f, int lifetimeOverride = 0)
         {
             if (bullet?.prefab == null) return;
             var world = ctx.World;
@@ -32,7 +32,7 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
                     Direction = direction,
                     Rotation = rotation,
                     Range = rangeOverride >= 0f ? rangeOverride : bullet.range,
-                    LifetimeFrames = bullet.lifetime,
+                    LifetimeFrames = lifetimeOverride > 0 ? lifetimeOverride : bullet.lifetime,
                     StartDelayFrames = startDelayFrames,
                     Motion = motionOverride ?? bullet.Motion,
                     Tree = bullet.behavior,
