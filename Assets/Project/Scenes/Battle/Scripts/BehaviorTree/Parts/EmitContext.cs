@@ -8,13 +8,16 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
     public readonly struct EmitContext
     {
         public EmitContext(BattleContext ctx, Vector2 muzzleOffset, TreeScope scope = null)
+            : this(ctx, muzzleOffset, scope, ctx.AttackTimeOriginFrame) { }
+
+        internal EmitContext(BattleContext ctx, Vector2 muzzleOffset, TreeScope scope, int? attackTimeOriginFrame)
         {
             Scope = scope;
             Context = ctx;
             Self = ctx.Self;
             Origin = (Self != null ? (Vector2)Self.Body.Position : Vector2.zero) + muzzleOffset;
             SelfRotation = Self != null ? Self.Body.Rotation : Quaternion.identity;
-            AttackTime = Self != null ? Self.AttackTime : ctx.Frame * BattleWorld.DeltaTime;
+            AttackTime = ctx.GetAttackTime(attackTimeOriginFrame);
         }
 
         public BattleContext Context { get; }
