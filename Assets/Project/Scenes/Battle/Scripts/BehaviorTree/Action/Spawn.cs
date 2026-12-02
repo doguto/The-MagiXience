@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using Project.Scenes.Battle.Scripts.Runtime;
 using Project.Scenes.Battle.Scripts.Runtime.Motion;
 using UnityEngine;
@@ -14,7 +13,8 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
         [SerializeField, Tooltip("この Prefab を動かすツリー。未指定ならツリーを付けない (自前で動く Prefab 用)")] EnemyTreeAsset behavior;
         [SerializeField, Tooltip("出した敵に渡す移動。指定するとインラインの移動より優先 (ツリーの MoveSelf が実行する)")] MotionPreset motionPreset;
         [SerializeReference, SubclassSelector] List<MotionStep> motion = new();
-        [SerializeField] List<TreeParameter> overrides = new();
+        [SerializeField, Tooltip("出した敵に渡す攻撃ツリー。空なら攻撃しない (ツリーの $attack が実行する)")] CommonTreeAsset attack;
+        [SerializeField, Tooltip("出した敵が撃破されたときのツリー。空なら何もしない (ツリーの $death が実行する)")] CommonTreeAsset death;
         [SerializeField, Tooltip("合図の宛先「グループ」で使う名前。空ならグループに入らない")] string group;
         [SerializeField, Tooltip("撃つ敵がいなければワールド座標、いればその位置からの相対")] Vector2 position;
         [SerializeField, Tooltip("撃つ敵がいてもワールド座標で出す")] bool worldSpace;
@@ -26,17 +26,23 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
         [SerializeField, Tooltip("ビーム/警告線の表示時間 (秒)。0 以下は Prefab の値")] float beamDuration;
         [SerializeField] float beamWidth;
 
+        [NonSerialized] List<TreeParameter> overrides;
         [NonSerialized] List<(Vector2 offset, Quaternion rotation)> slots;
 
         IReadOnlyList<MotionStep> Motion => motionPreset != null ? motionPreset.Steps : motion;
 
         public override string Summary =>
             (prefab ? prefab.name : "(未設定)") + $" {layout?.Summary}" + (behavior ? $" / {behavior.name}" : "")
-            + (Motion.Count > 0 ? $" / 移動: {MotionStep.Describe(Motion)}" : "") + string.Concat(overrides.Select(OverrideSummary));
+            + (Motion.Count > 0 ? $" / 移動: {MotionStep.Describe(Motion)}" : "")
+            + (attack ? $" / 攻撃: {attack.name}" : "") + (death ? $" / 撃破時: {death.name}" : "");
 
-        static string OverrideSummary(TreeParameter p) => p.ObjectValue is BehaviorTreeAsset tree ? $" / {p.Name}: {tree.name}" : "";
-
-        protected override void OnSetup(TreeScope scope) => slots = new List<(Vector2, Quaternion)>();
+        protected override void OnSetup(TreeScope scope)
+        {
+            slots = new List<(Vector2, Quaternion)>();
+            overrides = new List<TreeParameter>();
+            if (attack != null) overrides.Add(new TreeParameter("attack", attack));
+            if (death != null) overrides.Add(new TreeParameter("death", death));
+        }
 
         protected override NodeStatus OnTick(BattleContext ctx)
         {

@@ -340,7 +340,7 @@ Spawn ノードで出す敵は `EnemyPool`（`Runtime/EnemyPool.cs`）で Prefab
 
 SubTree は `Setup` 時に子ツリーを `Instantiate(scope, overrides)` で複製して持ち、実行中はそのルートを Tick する。攻撃パターンを `BT/Attack/`（`CommonTreeAsset`）に切り出し、ボスの複数フェーズや雑魚から再利用する用途で使う。
 
-`Spawn` ノードの `behavior`（`EnemyTreeAsset`）/ `overrides` でも敵に別ツリーとパラメータ上書きを渡せる。`BulletConfig.behavior`（`BulletTreeAsset`）/ `overrides` も同様に弾へ渡す。ただしこちらは敵・弾側で親スコープ無しに複製されるため、`bindToParent` は効かない（固定値の上書きのみ有効）。
+`Spawn` ノードは `behavior`（`EnemyTreeAsset`）で敵にツリーを渡す。`attack` / `death`（`CommonTreeAsset`）は、敵ツリーの同名の Object パラメータの上書きとして渡る。敵ツリーにその名前のパラメータが無ければ警告して無視する。`BulletConfig.behavior`（`BulletTreeAsset`）/ `overrides` も弾へツリーとパラメータの上書きを渡すが、親スコープ無しに複製されるため、`bindToParent` は効かない（固定値の上書きのみ有効）。
 
 ### 5.4 雑魚の共通ツリー
 
@@ -351,7 +351,7 @@ Enemy (EnemyTreeAsset。パラメータ: attack = BehaviorTreeAsset, death = Beh
  └─ Parallel(All)[ MoveSelf, Sequence[ SetDespawnBehavior($death), SubTree($attack) ] ]
 ```
 
-Spawn（Wave の entries を含む）で `behavior = Enemy` とし、移動は Spawn の `motionPreset`（`Stage{N}/BT/Motion/`）または `motion` に、`overrides` で `attack`（`Stage{N}/BT/Attack/`）と `death` を指定する。移動はツリーのパラメータではなく `EnemyAgent.Motion` として渡り、MoveSelf が実行する。指定しないものは空なので、移動しない / 攻撃しない / 撃破時の行動なしになる（SetDespawnBehavior の `reasons` は既定の `Defeated`）。攻撃中に移動を変えるなど、この形に収まらない敵だけ専用ツリーを作る（例: `Stage2/BT/Enemy/S2_2_WayAzuma`）。
+Spawn（Wave の entries を含む）で `behavior = Enemy` とし、移動は Spawn の `motionPreset`（`Stage{N}/BT/Motion/`）または `motion` に、攻撃は `attack`（`Stage{N}/BT/Attack/`）に、撃破時のツリーは `death` に指定する。移動はツリーのパラメータではなく `EnemyAgent.Motion` として渡り、MoveSelf が実行する。指定しないものは空なので、移動しない / 攻撃しない / 撃破時の行動なしになる（SetDespawnBehavior の `reasons` は既定の `Defeated`）。攻撃中に移動を変えるなど、この形に収まらない敵だけ専用ツリーを作る（例: `Stage2/BT/Enemy/S2_2_WayAzuma`）。
 
 ## 6. ステージの流れ
 

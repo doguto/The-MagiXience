@@ -21,7 +21,8 @@ StageData.asset
                                    │    ├─ prefab    ──► 敵 Prefab
                                    │    ├─ behavior  ──► Commons/BT/Enemy.asset (共通の雑魚ツリー。特殊な敵は Stage{N}/BT/Enemy/*.asset)
                                    │    ├─ motionPreset ──► Stage{N}/BT/Motion/*.asset (敵に渡す移動。MoveSelf が実行)
-                                   │    └─ overrides ──► attack: Stage{N}/BT/Attack/*.asset, death: 撃破時のツリー
+                                   │    ├─ attack    ──► Stage{N}/BT/Attack/*.asset (敵に渡す攻撃ツリー)
+                                   │    └─ death     ──► 撃破時のツリー
                                    ├─ PlayScenario ノード ──► Stage{N}/Scenario/Stage{N}WayScenario.asset / Stage{N}BossScenario.asset
                                    └─ SpawnBoss / BossBattle ノード ──► Stage{N}/BT/Stage{N}_Boss.asset (BossDefinition)
                                         ├─ prefab / spawnPosition / entrance (MotionStep[])
@@ -162,7 +163,7 @@ Addressables には「アドレス = アセットパス」で Default Local Grou
 |---|---|
 | `root` | ルートノード（`[SerializeReference]`） |
 | `detachedNodes` | エディタ上で未接続のノード。実行時は使わない |
-| `parameters` | ツリーパラメータ（`TreeParameter`）。SubTree / Spawn から上書きできる |
+| `parameters` | ツリーパラメータ（`TreeParameter`）。SubTree / BulletConfig から上書きできる。`attack` / `death` は Spawn の同名の欄で渡す |
 
 ノードはすべて同じアセットの `references` セクションに `rid` 付きで保存される（`SerializeReference` の YAML 形式）。手で YAML を編集せず、`Window > Battle > Behavior Tree Editor` で編集すること。
 
@@ -170,7 +171,7 @@ Addressables には「アドレス = アセットパス」で Default Local Grou
 
 - `Stage/Stage{N}_Tree`: `Stage[ Section "Way"[ PlayBgm, Wave..., Wait ], Section "Boss"[ PlayScenario{OnCommand SpawnBoss / PlayBossBgm}, BossBattle, Wait, PlayScenario ] ]`（[BehaviorTree.md](./BehaviorTree.md) 6.1）
 - `Stage/Stage{N}Boss_Tree`: フェーズごとの `Until(条件){...}` を Sequence / Loop / RandomSelect / Selector で組んだもの。BGM 同期（`BgmSamples`）、HP の区切り（`HpSections`。区切りは HP ゲージにも出る）、発狂（`HpSections` の `NextPhase` + `If($stage ≧ 1)`）など
-- `Commons/BT/Enemy`: `Parallel(All)[ MoveSelf, Sequence[ SetDespawnBehavior($death), SubTree($attack) ] ]`。パラメータ `attack` / `death`（BehaviorTreeAsset）を Spawn の `overrides` で、移動を Spawn の `motionPreset` / `motion` で渡す
+- `Commons/BT/Enemy`: `Parallel(All)[ MoveSelf, Sequence[ SetDespawnBehavior($death), SubTree($attack) ] ]`。パラメータ `attack` / `death`（BehaviorTreeAsset）を Spawn の `attack` / `death` で、移動を Spawn の `motionPreset` / `motion` で渡す
 - `Attack/*`: 雑魚の攻撃やボスの 1 フェーズ分の攻撃
 - `Enemy/*`: 共通ツリーで表せない敵の専用ツリー（攻撃の途中で移動を変えるなど）
 
