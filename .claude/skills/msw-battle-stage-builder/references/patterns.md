@@ -17,7 +17,7 @@ Sequence
   Until #Phase1 (NoActiveEnemies / FrameElapsed / BgmSamples …)
     Sequence
       Wait 60
-      Spawn 敵A (Behavior = Enemy, Motion Preset = 移動, Attack = 攻撃)   … @60f
+      Spawn 敵A (Tree = Enemy, position / motion / attack)   … @60f
       Wait 60
       Spawn 敵B                           … @120f
   Until #Phase2 …
@@ -26,15 +26,22 @@ Sequence
 - 弾消しは `ClearBullets`、背景などの一時オブジェクトは `WithPrefab`。
 - 道中で風を使う区間は `WithWind` で囲む（ステージに `WindService` の宣言が必要）。
 
-## 雑魚（共通ツリー `Commons/BT/Enemy` + Spawn の移動・攻撃）
+## 雑魚（共通ツリー `Commons/BT/Enemy` + Spawn から渡す値）
 
 ```
-Commons/BT/Enemy (EnemyTreeAsset。パラメータ: attack / death)
-  Parallel (All)
-    MoveSelf                        … Spawn の Motion Preset / Motion。空なら動かない
-    Sequence
-      SetDespawnBehavior ($death)   … 空なら撃破時の行動なし (Reasons = Defeated)
+Commons/BT/Enemy (EnemyTreeAsset。パラメータ: position / motion / attack)
+  Sequence
+    Place ($position)               … ワールド座標。出たフレームに置く
+    Parallel (All)
+      Move ($motion)                … 空なら動かない
       SubTree ($attack)             … 空なら攻撃しない
+
+Commons/BT/EnemyFromOwner           … Enemy と同じ。Place の Origin = Owner (出した敵からの相対)
+
+Commons/BT/BombEnemy (EnemyTreeAsset。パラメータ: position / motion / attack / death)
+  Sequence
+    SetDespawnBehavior ($death)     … 撃破時のツリー (Reasons = Defeated)
+    SubTree (Enemy)                 … position / motion / attack を引き継ぐ
 
 Stage{N}/BT/Attack/S{N}_xxx (攻撃ツリー。CommonTreeAsset)
   Sequence
@@ -42,11 +49,13 @@ Stage{N}/BT/Attack/S{N}_xxx (攻撃ツリー。CommonTreeAsset)
     Repeat ∞ / 15f おき
       NWayShot など (弾 / 撃ち方の設定 / 向き)
 ```
-- 雑魚は敵ごとのツリーを作らない。Wave の entries / Spawn で Behavior = `Enemy` とし、Spawn の `Motion Preset`（`Motion/` の MotionPreset。または `Motion` にインラインで）に移動を、`Attack` に攻撃ツリー（`Attack/`）を、`Death` に撃破時のツリーを指定する。
-- 攻撃ツリーは中身が同じなら 1 つを使い回す。移動だけが違う敵は Spawn の `Motion Preset` だけ変える。
-- 移動は `MoveSelf`（Spawn から渡された移動）か `Move` で行う（ツリーの外で流れる移動はない）。攻撃と同時に動かすときは `Parallel{ Move, 攻撃 }`、移動してから一定時間待つときは `Parallel{ Move, Wait N }` と並べる（`Sequence[Move, Wait]` は移動の長さぶん後ろがずれる）。
+- 雑魚は敵ごとのツリーを作らない。Wave の entries / Spawn で Tree = `Enemy` とし、出てくる入力欄の `position` に位置、`motion` に移動（Preset で `Motion/` の MotionPreset を選ぶか、カスタムでその場で組む）、`attack` に攻撃ツリー（`Attack/`）を入れる。撃破時に何かする敵は Tree = `BombEnemy` にして `death` に撃破時のツリーを入れる。
+- ボス・中ボスが自分の位置から相対で出すときは Tree = `EnemyFromOwner`。自機の方を向けて出すなど置き方が違うときは `Place` を変えたツリーを作り、移動・攻撃はそこに直接書く（例: `Stage1/BT/Enemy/S1_StaffNotation`）。Spawn に欄を足さない。
+- 複数体を並べて出すときは、Wave の同じフレームに行を並べる（例: `Stage4/BT/Attack/S4_UshitoraMidBoss_Attack` の壁）。
+- 攻撃ツリーは中身が同じなら 1 つを使い回す。移動だけが違う敵は `motion` だけ変える。
+- 敵の移動は `Move`（`$motion` を結びつければ Spawn から渡された移動）で行う。`MoveSelf` は弾専用（ツリーの外で流れる移動はない）。攻撃と同時に動かすときは `Parallel{ Move, 攻撃 }`、移動してから一定時間待つときは `Parallel{ Move, Wait N }` と並べる（`Sequence[Move, Wait]` は移動の長さぶん後ろがずれる）。
 - 攻撃の途中で移動を変える、HP で行動を変えるなど、共通ツリーの形に収まらない敵だけ `Enemy/` に専用ツリーを作る（例: `Stage2/BT/Enemy/S2_2_WayAzuma`）。専用ツリーでも攻撃部分は `Attack/` を `SubTree` で参照し、中身を複製しない。
-- ツリーのパラメータ（`$名前`）を使えるのは、数値では `Parallel`（Duration）/ `Loop` / `Repeat` / `Delay` / `Wait` / `FrameElapsed` / `BgmReached` と `ChargeEffect` / `MovePath` / `PlaceAlongPath` の一部、アセット参照では `*Param` 欄（`ChargeEffect.prefabParam` / `Move.presetParam` / `SubTree.treeParam` / `SetDespawnBehavior.treeParam` / `BulletConfig.prefabParam`）だけ。弾を撃つノードの向きや本数などはパラメータにできない。
+- ツリーのパラメータ（`$名前`）を使えるのは、移動では `Move.motion`（Motion 型）と `Place.position`（Vec2）、数値では `Parallel`（Duration）/ `Loop` / `Repeat` / `Delay` / `Wait` / `FrameElapsed` / `BgmReached` と `ChargeEffect` / `MovePath` / `PlaceAlongPath` の一部、アセット参照では `*Param` 欄（`ChargeEffect.prefabParam` / `SubTree.treeParam` / `SetDespawnBehavior.treeParam` / `BulletConfig.prefabParam`）だけ。弾を撃つノードの向きや本数などはパラメータにできない。
 - 撃破時のツリー（`SetDespawnBehavior`）は 1 フレームだけ実行される。`NWayShot` などの発射や `Spawn` など、即時に終わるものだけを書く。撃破の次の Step で実行される（撃破から最大 1 フレーム遅れる）。撃破以外（寿命 `Expired` / 画面外 `OutOfScreen` / Despawn ノード `Despawned`）でも実行したいときは `Reasons` に足す。一括消去（`Cleared`）は普通は含めない。
 - 撃破時のツリーは敵からも弾からも使えるよう `CommonTreeAsset` で作る。
 - ツリーが終わっても雑魚は消えない。撃破・寿命・画面外（一度画面に入ってから出たとき）で消える。
@@ -118,7 +127,7 @@ Sequence
 ```
 - 弾のツリーで移動させたいときは `MoveSelf` を置く。置かないと弾は動かない。
 - 弾の寿命は `BulletConfig.lifetime`（フレーム、0 で無制限）。弾 Prefab には寿命を持たせない。
-- 合図は送った次のフレームの頭に届き、そのフレームに `Signaled` が評価されたときだけ成立する。宛先は `Spawned`（自分が出したものと、その子孫。ステージツリーから送ると全部）/ `Group`（`BulletConfig.group` / `Spawn.group` の名前）/ `All`（自分以外の全部）。
+- 合図は送った次のフレームの頭に届き、そのフレームに `Signaled` が評価されたときだけ成立する。宛先は `Spawned`（自分が出したものと、その子孫。ステージツリーから送ると全部）/ `Group`（`BulletConfig.group` / `JoinGroup` ノードで入った名前）/ `All`（自分以外の全部）。
 - 合図は会話のコマンド（`OnCommand`）とは別物。会話からの指示は OnCommand、ツリー同士の連絡は合図を使う。
 - 弾が消えるときに子弾を撃つなら、弾のツリーの先頭で `SetDespawnBehavior`（`Reasons` に `Expired` など）を設定する。
 
@@ -156,7 +165,7 @@ WarningLine  Prefab: 2_WarningLine / Frames 78 (撃ち始めまで) / Display Fr
 | `Inverter` + `ForceSuccess` で Loop をわざと失敗させて抜ける | `Until(条件)` で Loop を囲む |
 | 同じ終了条件を外側と各フェーズの両方に書く | 外側の `Until` 1 か所にまとめる |
 | 成立しない条件の `Until`（`HpBelow 0%`、極端に長い `FrameElapsed` など） | 取り除く。撃破でツリーごと止まる |
-| 移動 × 攻撃の組み合わせごとに敵ツリーを作る | 共通ツリー `Enemy` に、移動は Spawn の `Motion Preset`、攻撃は Spawn の `Attack` で渡す |
+| 移動 × 攻撃の組み合わせごとに敵ツリーを作る | 共通ツリー `Enemy` に、Spawn の入力欄 `motion` / `attack` で渡す |
 | 攻撃ツリーを Enemy の種類で作る | `CommonTreeAsset` で作る |
 | 敵・弾を消すために Prefab 側のスクリプトで `Destroy` する / 寿命を Prefab に持たせる | `Despawn` ノード（`Self.Despawn()`。敵はプール品ならプールへ戻る）。弾の寿命は `BulletConfig.lifetime` |
 | `SetDespawnBehavior` の `Reasons` に `Cleared` を入れる | 入れない（一括消去やリトライで子弾が出る） |

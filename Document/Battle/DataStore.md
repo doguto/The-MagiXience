@@ -19,16 +19,18 @@ StageData.asset
                       └─ tree ──► Stage{N}/BT/Stage/Stage{N}_Tree.asset (ステージツリー)
                                    ├─ Wave / Spawn ノード
                                    │    ├─ prefab    ──► 敵 Prefab
-                                   │    ├─ behavior  ──► Commons/BT/Enemy.asset (共通の雑魚ツリー。特殊な敵は Stage{N}/BT/Enemy/*.asset)
-                                   │    ├─ motionPreset ──► Stage{N}/BT/Motion/*.asset (敵に渡す移動。MoveSelf が実行)
-                                   │    ├─ attack    ──► Stage{N}/BT/Attack/*.asset (敵に渡す攻撃ツリー)
-                                   │    └─ death     ──► 撃破時のツリー
+                                   │    ├─ tree      ──► Commons/BT/Enemy.asset (共通の雑魚ツリー。特殊な敵は Stage{N}/BT/Enemy/*.asset)
+                                   │    └─ arguments (tree のパラメータへ渡す値)
+                                   │         ├─ position
+                                   │         ├─ motion ──► Stage{N}/BT/Motion/*.asset (Preset のとき)
+                                   │         ├─ attack ──► Stage{N}/BT/Attack/*.asset (敵に渡す攻撃ツリー)
+                                   │         └─ death  ──► 撃破時のツリー (tree = BombEnemy のとき)
                                    ├─ PlayScenario ノード ──► Stage{N}/Scenario/Stage{N}WayScenario.asset / Stage{N}BossScenario.asset
                                    └─ SpawnBoss ノード ──► ボス Prefab / Stage{N}/BT/Stage/Stage{N}Boss_Tree.asset
                                         ├─ prefab / spawnPosition / entrance (MotionStep[])
                                         └─ tree ──► Stage{N}/BT/Stage/Stage{N}Boss_Tree.asset
                                                      ├─ SubTree ノード ──► Stage{N}/BT/Attack/*.asset
-                                                     ├─ Move / BulletConfig.motionPreset ──► Stage{N}/BT/Motion/*.asset
+                                                     ├─ Move.motion / BulletConfig.motionPreset ──► Stage{N}/BT/Motion/*.asset
                                                      └─ BulletConfig.preset ──► Stage{N}/BT/Bullet/*.asset (BulletPreset)
 
 BgmData.asset / SeData.asset
@@ -112,14 +114,14 @@ Assets/Project/DataStore/Stage{N}/BT/
 ├── Stage{N}_BT.asset       # BattleStageAsset (StageData.stageAddress の参照先)
 ├── Stage/                  # ステージツリー Stage{N}_Tree (StageTreeAsset) とボスのツリー Stage{N}Boss_Tree (EnemyTreeAsset)
 ├── Attack/                 # 攻撃パターンのツリー S{N}_* (CommonTreeAsset)。雑魚の attack パラメータやボスの SubTree から参照
-├── Motion/                 # MotionPreset (移動ステップ列)。Spawn.motionPreset (敵の移動)、Move、弾の移動に使う
+├── Motion/                 # MotionPreset (移動ステップ列)。Spawn の motion 欄 (敵の移動)、Move、弾の移動に使う
 ├── Bullet/                 # BulletPreset (弾の Prefab・ダメージ・飛距離・寿命・外力)。BulletConfig.preset から参照
 ├── Enemy/                  # 共通ツリーに収まらない特殊な敵の専用ツリー
 └── Trail/                  # TrailPath (経路)
 ```
 
 - `Attack/` は中身が同じ攻撃を 1 つにまとめてある。雑魚とボスの両方から参照される。
-- `Motion/*_Move` は雑魚の移動。Spawn の `motionPreset` から参照する。
+- `Motion/*_Move` は雑魚の移動。Spawn の `motion` 欄で Preset として選ぶ。
 - `EaseCurveAsset` は `Stage{N}/BT/Ease/` に置く。
 
 ### BattleStageAsset（`Stage{N}_BT.asset`）
@@ -162,7 +164,7 @@ Addressables には「アドレス = アセットパス」で Default Local Grou
 |---|---|
 | `root` | ルートノード（`[SerializeReference]`） |
 | `detachedNodes` | エディタ上で未接続のノード。実行時は使わない |
-| `parameters` | ツリーパラメータ（`TreeParameter`）。SubTree / BulletConfig から上書きできる。`attack` / `death` は Spawn の同名の欄で渡す |
+| `parameters` | ツリーパラメータ（`TreeParameter`）。SubTree / BulletConfig から上書きできる。Spawn では tree のパラメータが入力欄になり、全部の値を Spawn が持つ |
 
 ノードはすべて同じアセットの `references` セクションに `rid` 付きで保存される（`SerializeReference` の YAML 形式）。手で YAML を編集せず、`Window > Battle > Behavior Tree Editor` で編集すること。
 
@@ -170,7 +172,8 @@ Addressables には「アドレス = アセットパス」で Default Local Grou
 
 - `Stage/Stage{N}_Tree`: `Stage[ Section "Way"[ PlayBgm, Wave..., Wait ], Section "Boss"[ PlayScenario{OnCommand SpawnBoss / PlayBossBgm}, StartBossPhase, Wait, PlayScenario ] ]`（[BehaviorTree.md](./BehaviorTree.md) 6.1）
 - `Stage/Stage{N}Boss_Tree`: フェーズごとの `Until(条件){...}` を Sequence / Loop / RandomSelect / Selector で組んだもの。BGM 同期（`BgmSamples`）、HP の区切り（`HpSections`。区切りは HP ゲージにも出る）、発狂（`HpSections` の `NextPhase` + `If($stage ≧ 1)`）など
-- `Commons/BT/Enemy`: `Parallel(All)[ MoveSelf, Sequence[ SetDespawnBehavior($death), SubTree($attack) ] ]`。パラメータ `attack` / `death`（BehaviorTreeAsset）を Spawn の `attack` / `death` で、移動を Spawn の `motionPreset` / `motion` で渡す
+- `Commons/BT/Enemy`: `Sequence[ Place($position), Parallel(All)[ Move($motion), SubTree($attack) ] ]`。パラメータ `position`（ワールド座標）/ `motion` / `attack` を Spawn の入力欄で渡す。`EnemyFromOwner` は position を出した敵からの相対で扱う版
+- `Commons/BT/BombEnemy`: `Sequence[ SetDespawnBehavior($death), SubTree(Enemy) ]`。撃破時に何かする雑魚。Enemy のパラメータに `death` が増える
 - `Attack/*`: 雑魚の攻撃やボスの 1 フェーズ分の攻撃
 - `Enemy/*`: 共通ツリーで表せない敵の専用ツリー（攻撃の途中で移動を変えるなど）
 
@@ -178,7 +181,7 @@ Addressables には「アドレス = アセットパス」で Default Local Grou
 
 - 定義: `Assets/Project/Scenes/Battle/Scripts/Runtime/Motion/MotionPreset.cs`（`Create > Battle > Motion Preset`）
 - `[SerializeReference] List<MotionStep> steps` を持つだけ。時間は秒指定。
-- `Move` の `preset`、`Spawn.motionPreset`（共通ツリー `Enemy` の雑魚の移動）、`BulletConfig.motionPreset`、`LoopMotion` のエントリから参照する。
+- `Move.motion` と Spawn の `motion` 欄（Preset のとき）、`BulletConfig.motionPreset`、`LoopMotion` のエントリから参照する。
 
 ### BulletPreset（`Bullet/`）
 

@@ -150,7 +150,7 @@ BT の適用範囲は次の 3 層である。
 | メンバ | 内容 |
 |---|---|
 | `World` / `Body` | 所属する `BattleWorld` と、移動させる対象 (`IMotionBody`) |
-| `Motion` | 出現させた側から渡された移動。MoveSelf が実行する。敵は `Spawn.motionPreset` / `motion`、弾は `BulletConfig` の移動 |
+| `Motion` | 撃った側から渡された弾の移動（`BulletConfig` の移動）。MoveSelf が実行する。敵は null（敵の移動はツリーのパラメータ `motion` で受け取り、`Move` が実行する） |
 | `Direction` | 発射方向。敵はゼロ |
 | `AttackTime` | 発射時刻で変わる移動（頂点の揺らぎなど）に渡す時刻。敵は動き出してからの秒数、弾は撃った時点の撃ち手の時刻（子弾はそれを引き継ぐ） |
 | `IsAlive` | 生存中か。消える印が付いた時点で false |
@@ -225,9 +225,9 @@ Abort(ctx):
 
 `Runtime/EnemyAgent.cs` は敵/ボスの GameObject に付けるコンポーネントで、`IAgent` を実装する。
 
-- 付与: `EnemyAgent.Attach(gameObject, world, tree, overrides, motion, owner, group)`。`EnemySpawner`（Spawn ノード経由）と `BattleFlow.StartBattle`（StartBossPhase ノード経由）が呼ぶ。`EnemySpawner` は `EnemyEntityPresenter` を持つ Prefab には、ツリーが無くても必ず付ける（消えるかの判定をするため）。付与時に static な `EnemyAgent.OnAttached` (IObservable) に流れる（`BossPhaseProgressGauge` が購読に使う）。
+- 付与: `EnemyAgent.Attach(gameObject, world, tree, overrides, owner)`。`EnemySpawner`（Spawn ノード経由）と `BattleFlow.StartBattle`（StartBossPhase ノード経由）が呼ぶ。`EnemySpawner` は `EnemyEntityPresenter` を持つ Prefab には、ツリーが無くても必ず付ける（消えるかの判定をするため）。付与時に static な `EnemyAgent.OnAttached` (IObservable) に流れる（`BossPhaseProgressGauge` が購読に使う）。`EnemySpawner` はツリー付きで出した敵を `TickNow()` で出したフレームのうちに 1 回 Tick する（位置・向きをツリーの `Place` が決めるため、原点で 1 フレーム描画されないように）。同じフレームの `BattleTick` は 2 回目を動かさない。
 - `Model`: 同じ GameObject の `BossEntityPresenter` または `EnemyEntityPresenter` の Model。HP 系条件はこれを見る。
-- `Motion`: Spawn ノードの `motionPreset` / `motion`。ツリーの MoveSelf が実行する。
+- `Group`: 合図の宛先「グループ」の名前。ツリーの `JoinGroup` ノードで入る。
 - `AttackTime`: 付与されてからの経過秒数（`(Frame - StartFrame) / 60`）。発射時刻で変わる移動（頂点の揺らぎなど）に渡す。
 - 消えるかの判定（雑魚のみ。ボスは撃破だけ）:
   - 撃破: `Model.OnDeath` で `Defeated`
@@ -285,7 +285,7 @@ Spawn ノードで出す敵は `EnemyPool`（`Runtime/EnemyPool.cs`）で Prefab
 | `target` | 宛先 |
 |---|---|
 | `Spawned` | 送り手が出した敵・弾と、それらがさらに出したもの。`Owner` / `OwnerSerial` をたどって判定し、`Serial` でプールの使い回しによる取り違えを防ぐ。ステージツリー（`Self == null`）から送るとすべての敵・弾に届く |
-| `Group` | 同じグループ名の敵・弾。グループ名は `BulletConfig.group` / `Spawn.group` で付ける |
+| `Group` | 同じグループ名の敵・弾。グループ名は `BulletConfig.group` / `JoinGroup` ノードで付ける |
 | `All` | 場にいるすべての敵・弾（送り手を除く） |
 
 ## 5. パラメータと SubTree
@@ -301,11 +301,10 @@ Spawn ノードで出す敵は `EnemyPool`（`Runtime/EnemyPool.cs`）で Prefab
 
 現状 `Bt*` 型になっているのは、時間・回数（Wait / Delay / Loop / Repeat / Cycle / Parallel.duration、FrameElapsed / BgmReached / BgmSamples）、Calc / Compare の値、`FixedDirection.angle`、撃ち方の数と間隔（`NWayPattern.wayCount, spreadAngle` / `ParallelPattern.count, spacing`）、`ChargeEffect` の数値フィールド、MovePath.path / PlaceAlongPath.path, spacing, fireDelayFrames である。それ以外のバトルノード・部品のフィールドは通常の値で、パラメータ化できない。
 
-例外として、次のアセット参照は `*Param` 欄（Object パラメータ名）で差し替えられる。値の解決は `ParamObjects.Resolve`（`Parts/ParamObjects.cs`）で、欄が空なら固定値を使う。
+例外として、次のアセット参照は `*Param` 欄（Object パラメータ名）で差し替えられる（移動は `Move.motion`（`BtMotion`）が Motion パラメータに結びつく）。値の解決は `ParamObjects.Resolve`（`Parts/ParamObjects.cs`）で、欄が空なら固定値を使う。
 
 | 欄 | 差し替える対象 | パラメータの値が空のとき |
 |---|---|---|
-| `Move.presetParam` | `MotionPreset` | 動かずに Success |
 | `SubTree.treeParam` | 実行するツリー | 何もしない（Success） |
 | `SetDespawnBehavior.treeParam` | 消えるときのツリー | 消えるときの行動なし |
 | `BulletConfig.prefabParam` | 弾 Prefab | `preset` の Prefab（`preset` が無ければ `prefab`）を使う |
@@ -313,7 +312,7 @@ Spawn ノードで出す敵は `EnemyPool`（`Runtime/EnemyPool.cs`）で Prefab
 
 ### 5.2 TreeParameter と TreeScope
 
-`TreeParameter` は `name` / `kind`（Float, Int, Bool, Vector2, Object）/ 各型の値 / `bindToParent` を持つ。
+`TreeParameter` は `name` / `kind`（Float, Int, Bool, Vector2, Object, Motion）/ 各型の値 / `bindToParent` を持つ。Object の宣言は `objectType`（入れられるアセットの型。Parameter 一覧の ▾ で選ぶ）を持ち、値の欄はその型のアセットをフォルダごとにまとめた検索付きドロップダウン（`AssetPicker`）になる。Motion の値（`MotionValue`）は `source`（Preset / Custom）で、Preset なら `MotionPreset` の中身を、Custom ならその場で組んだ `MotionStep` の列を使う。エディタでは「(なし) / カスタム / 全 MotionPreset」を 1 つのドロップダウンで選び、Preset の中身は編集不可で表示する。カスタムを選ぶと Preset の中身を写して編集を始める。
 
 `TreeScope`（`Core/TreeScope.cs`）は実行中のツリー 1 本分（SubTree ごとに 1 つ）のパラメータの値で、作るときに次を行う。
 
@@ -347,11 +346,16 @@ SubTree は `Setup` 時に子ツリーを `Instantiate(scope, overrides)` で複
 雑魚は原則として共通ツリー `DataStore/Commons/BT/Enemy.asset` で動かす。
 
 ```text
-Enemy (EnemyTreeAsset。パラメータ: attack = BehaviorTreeAsset, death = BehaviorTreeAsset)
- └─ Parallel(All)[ MoveSelf, Sequence[ SetDespawnBehavior($death), SubTree($attack) ] ]
+Enemy (EnemyTreeAsset。パラメータ: position = Vector2, motion = Motion, attack = Object(CommonTreeAsset))
+ └─ Sequence[ Place($position), Parallel(All)[ Move($motion), SubTree($attack) ] ]   position はワールド座標
+EnemyFromOwner (Enemy と同じ。Place の Origin = Owner)
+BombEnemy (EnemyTreeAsset。パラメータ: position, motion, attack, death = Object(CommonTreeAsset))
+ └─ Sequence[ SetDespawnBehavior($death), SubTree(Enemy; position / motion / attack を引き継ぐ) ]
 ```
 
-Spawn（Wave の entries を含む）で `behavior = Enemy` とし、移動は Spawn の `motionPreset`（`Stage{N}/BT/Motion/`）または `motion` に、攻撃は `attack`（`Stage{N}/BT/Attack/`）に、撃破時のツリーは `death` に指定する。移動はツリーのパラメータではなく `EnemyAgent.Motion` として渡り、MoveSelf が実行する。指定しないものは空なので、移動しない / 攻撃しない / 撃破時の行動なしになる（SetDespawnBehavior の `reasons` は既定の `Defeated`）。攻撃中に移動を変えるなど、この形に収まらない敵だけ専用ツリーを作る（例: `Stage2/BT/Enemy/S2_2_WayAzuma`）。
+Spawn ノード（Wave の entries を含む）は `prefab` と `tree` だけを持ち、`tree` が宣言するパラメータへ渡す値（`arguments`）を入力欄として出す（`TreeArgumentsDrawer`）。Override（既定値 + 上書き）ではなく、宣言された全パラメータの値を Spawn が持つ。ツリーを差し替えると入力欄も揃え直し、ツリーから消えたパラメータの値は捨てる。値の代わりに、出す側のツリーのパラメータを渡すこともできる（▾ メニュー。`bindToParent` を Spawn の Setup で解決する）。
+
+雑魚は `tree = Enemy` とし、`position`（ワールド座標）、`motion`（Preset で `Stage{N}/BT/Motion/` を選ぶか、カスタムでその場で組む）、`attack`（`Stage{N}/BT/Attack/`）を入れる。空のものは、移動しない / 攻撃しないになる。撃破時に何かする敵は `tree = BombEnemy` にして `death` を入れる（SetDespawnBehavior の `reasons` は既定の `Defeated`）。普通の敵に使わない欄を出さないよう、撃破時の処理は別ツリーにして Enemy を SubTree で包む。位置・向き・グループは Spawn ではなくツリー側の `Place` / `JoinGroup` で決める。ボス・中ボスが自分からの相対で出すものは `Commons/BT/EnemyFromOwner`。自機の方を向けて出すものは `Stage1/BT/Enemy/S1_StaffNotation` のように `Place` を変えたツリーを作り、移動・攻撃は直接書く。複数体を並べて出すときは Wave の同じフレームに行を並べる。攻撃中に移動を変えるなど、この形に収まらない敵だけ専用ツリーを作る（例: `Stage2/BT/Enemy/S2_2_WayAzuma`）。
 
 ## 6. ステージの流れ
 
@@ -591,7 +595,7 @@ public abstract class StageServiceDefinition
 | 時間の基準 | BT はフレーム基準（60fps 固定）。描画フレームとは独立した `BattleClock` で進めるため、処理落ちしても弾幕の相対タイミングが崩れない。移動 (`MotionStep`) の長さは秒指定 |
 | 割り込み | 「条件成立で中断」は Until デコレータで表す。毎フレーム子より先に条件を評価し、成立したら子を Abort する。フェーズの終了条件・HP による打ち切りはすべてこれ |
 | Blackboard を持たない | ノード間の動的な値の受け渡しはしない。共通化したい値はツリーパラメータで `Setup` 時に解決する |
-| 再利用 | 攻撃パターンや敵の行動は `BehaviorTreeAsset` として切り出し、SubTree / Spawn.behavior で参照する。コピーせず参照するので、元アセットの修正がすべての使用箇所に効く。雑魚は共通ツリー `Enemy` に攻撃・撃破時の行動をパラメータで、移動を Spawn の `motionPreset` / `motion` で渡す |
+| 再利用 | 攻撃パターンや敵の行動は `BehaviorTreeAsset` として切り出し、SubTree / Spawn.tree で参照する。コピーせず参照するので、元アセットの修正がすべての使用箇所に効く。雑魚は共通ツリー `Enemy` に位置・移動・攻撃・撃破時の行動をパラメータで渡す |
 | 敵のプール | 雑魚は `EnemyPool` で使い回し、ステージ開始時に事前生成する。敵を消す処理は `EnemyDespawn.Despawn` に一本化する |
 | ノードの形 | ノード 1 種類 = 1 クラス（設定・状態・処理を 1 つに持つ）。アセット上のノードは雛形で、実行するツリーごとに複製する。OSS の BT と同じ形で、「設定のクラス」と「実行時のクラス」を 2 つ組で書かない |
 | 保存形式 | ScriptableObject + `[SerializeReference]`。実行中の状態は `[NonSerialized]` にしてアセットに残さない |

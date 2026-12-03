@@ -197,7 +197,7 @@ Battle/
     │   ├── Decorator/                 # 子を 1 つ持つノード (Loop / Phase / Section / WithWind など)。
     │   ├── Action/                    # 葉ノード (Wait / SubTree、弾を撃つ・ビーム・移動・出現・BGM/SE・ボス戦など)。
     │   ├── Condition/                 # 条件の定義 (HpBelow / NoActiveEnemies / Signaled など)。
-    │   └── Parts/                     # ノードではない部品 (ShotPattern・DirectionSource・SpawnLayout・BulletConfig・BulletPreset・ビーム) と TrailPath。
+    │   └── Parts/                     # ノードではない部品 (ShotPattern・DirectionSource・BulletConfig・BulletPreset・ビーム) と TrailPath。
     ├── Runtime/                       # BT の実行基盤 (BattleFlow / BattleWorld / BattleClock、Agent、出現・プール、弾の実行、会話の受け口、合図)。
     │   ├── Stage/                     # ステージサービス (StageContext / WindService) と自機・弾への外力の受け口。
     │   └── Motion/                    # 敵・ボス・弾共通の移動定義 (MotionStep と `*Motion.cs`)、実行器、MotionPreset。
