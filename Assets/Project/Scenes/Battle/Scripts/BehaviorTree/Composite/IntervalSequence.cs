@@ -5,7 +5,7 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
 {
     // Repeat の子を複数にしたもの。開始のたびに 1 番目の子から始める
     [Serializable, NodeInfo("子を周期ごとに 1 つずつ順に。Count 0 = 無限")]
-    public sealed class Cycle : CompositeNode
+    public sealed class IntervalSequence : CompositeNode
     {
         [SerializeField, Tooltip("0 = 無限")] BtInt count;
         [SerializeField, Tooltip("子の開始間隔")] BtFloat interval = new(60);
