@@ -10,8 +10,8 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
     public sealed class ScreenEdgeDirection : DirectionSource
     {
         [SerializeField] bool fromLeft;
-        [SerializeField, Tooltip("風向きに合わせる")] bool followWind;
-        [SerializeField, Tooltip("画面端からの内側距離。負で画面外")] float edgeInset = 0.02f;
+        [SerializeField] bool followWind;
+        [SerializeField, Tooltip("負 = 画面外")] float edgeInset = 0.02f;
         [SerializeField, Min(0f)] float verticalMargin = 0.6f;
         [SerializeField] float lateralOffset;
         [SerializeField] float angularSpeed = 1.7f;

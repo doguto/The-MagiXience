@@ -4,12 +4,12 @@ using UnityEngine;
 namespace Project.Scenes.Battle.Scripts.BehaviorTree
 {
     // Repeat の子を複数にしたもの。開始のたびに 1 番目の子から始める
-    [Serializable, NodeInfo("子を Interval フレームの周期で 1 つずつ順に実行し、最後まで行ったら先頭に戻る。Count 回実行したら完了 (0 = 無限)。周期は小数も可")]
+    [Serializable, NodeInfo("子を周期ごとに 1 つずつ順に。Count 0 = 無限")]
     public sealed class Cycle : CompositeNode
     {
-        [SerializeField, Tooltip("子を実行する合計回数。0 = 無限")] BtInt count;
-        [SerializeField, Tooltip("周期: ある子の開始から次の子の開始までのフレーム数。子がこれより長ければ終わり次第すぐ次を始める")] BtFloat interval = new(60);
-        [SerializeField, Tooltip("空でなければ、今が何回目か (0 始まり) をこのパラメータに書き込む")] string indexParam;
+        [SerializeField, Tooltip("0 = 無限")] BtInt count;
+        [SerializeField, Tooltip("子の開始間隔")] BtFloat interval = new(60);
+        [SerializeField, Tooltip("何回目か (0 始まり) を書き込む")] string indexParam;
 
         [NonSerialized] int target;
         [NonSerialized] float period;

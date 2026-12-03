@@ -5,12 +5,12 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
 {
     public enum UntilChildCompletion
     {
-        [Tooltip("子の結果をそのまま返して終了")] Finish,
-        [Tooltip("子をやり直し、条件成立まで続ける")] Restart,
-        [Tooltip("子の完了後は何もせず条件成立を待つ")] Hold,
+        [Tooltip("子の結果で終了")] Finish,
+        [Tooltip("成立までやり直す")] Restart,
+        [Tooltip("子の後は成立を待つ")] Hold,
     }
 
-    [Serializable, NodeInfo("条件が成立した瞬間に子を中断して完了する。毎フレーム子より先に判定")]
+    [Serializable, NodeInfo("条件成立で子を中断")]
     public class Until : DecoratorNode
     {
         [SerializeReference, SubclassSelector] Condition condition;

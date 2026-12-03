@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Project.Scenes.Battle.Scripts.BehaviorTree
 {
-    [Serializable, NodeInfo("合図を送る。次のフレームの頭に宛先の敵・弾へ届き、Signaled 条件で受け取れる", "Action")]
+    [Serializable, NodeInfo("次フレームに届く。Signaled で受ける", "Action")]
     public sealed class SendSignal : ActionNode
     {
         [SerializeField] string key;

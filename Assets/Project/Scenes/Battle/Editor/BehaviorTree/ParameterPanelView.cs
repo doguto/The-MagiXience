@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using Project.Scenes.Battle.Scripts.BehaviorTree;
 using UniRx;
 using UnityEditor;
@@ -148,14 +150,31 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
             nameField.RegisterValueChangedCallback(e => RenameParameter(index, e.previousValue, e.newValue));
             row.Add(nameField);
 
-            var kindLabel = new Label(ParameterUtility.KindLabel(kind));
+            var objectType = ParameterUtility.ObjectTypeOf(parameter);
+            var kindLabel = new Label(kind == TreeParameterKind.Object && objectType != null ? objectType.Name : ParameterUtility.KindLabel(kind));
             kindLabel.AddToClassList("bt-params__kind");
             row.Add(kindLabel);
+            if (kind == TreeParameterKind.Object)
+            {
+                var typeButton = new Button { text = "▾", tooltip = "入れられるアセットの型" };
+                typeButton.AddToClassList("bt-value__menu");
+                typeButton.clicked += () => AssetPicker.Show(typeButton.worldBound, "型", TypeEntries(), e => SetObjectType(index, e.Value as Type));
+                row.Add(typeButton);
+            }
 
             var valueProp = parameter.FindPropertyRelative(ParameterUtility.ValuePropertyName(kind));
-            var valueField = new PropertyField(valueProp, "");
+            VisualElement valueField;
+            if (kind == TreeParameterKind.Object)
+            {
+                valueField = AssetPicker.ObjectField(valueProp, objectType);
+            }
+            else
+            {
+                var propertyField = new PropertyField(valueProp, "");
+                propertyField.BindProperty(valueProp);
+                valueField = propertyField;
+            }
             valueField.AddToClassList("bt-params__value");
-            valueField.BindProperty(valueProp);
             row.Add(valueField);
 
             row.RegisterCallback<PointerDownEvent>(e =>
@@ -217,6 +236,33 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
                 });
             }
             menu.ShowAsContext();
+        }
+
+        // Object パラメータの型の候補。ツリーで受け渡すのはプロジェクトの ScriptableObject と Prefab (またはそのコンポーネント)
+        static List<PickerEntry> TypeEntries()
+        {
+            var entries = new List<PickerEntry> { new() { Name = "任意 (Object)", Value = null }, new() { Name = "Prefab (GameObject)", Value = typeof(GameObject) } };
+            entries.AddRange(TypeCache.GetTypesDerivedFrom<ScriptableObject>()
+                .Where(t => (t.Namespace ?? "").StartsWith("Project") && !t.IsGenericType)
+                .OrderBy(t => t.Name)
+                .Select(t => new PickerEntry { Group = "ScriptableObject", Name = t.Name, Value = t }));
+            entries.AddRange(TypeCache.GetTypesDerivedFrom<MonoBehaviour>()
+                .Where(t => (t.Namespace ?? "").StartsWith("Project") && !t.IsAbstract && !t.IsGenericType)
+                .OrderBy(t => t.Name)
+                .Select(t => new PickerEntry { Group = "Prefab のコンポーネント", Name = t.Name, Value = t }));
+            return entries;
+        }
+
+        void SetObjectType(int index, Type type)
+        {
+            serializedObject.Update();
+            var p = serializedObject.FindProperty("parameters").GetArrayElementAtIndex(index);
+            p.FindPropertyRelative("objectType").stringValue = AssetPicker.TypeName(type);
+            var value = p.FindPropertyRelative("objectValue");
+            if (type != null && value.objectReferenceValue != null && !type.IsInstanceOfType(value.objectReferenceValue)) value.objectReferenceValue = null;
+            serializedObject.ApplyModifiedProperties();
+            Rebuild();
+            changed.OnNext(Unit.Default);
         }
 
         void RenameParameter(int index, string oldName, string newName)

@@ -16,6 +16,7 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
     [CustomPropertyDrawer(typeof(BtBool))]
     [CustomPropertyDrawer(typeof(BtVector2))]
     [CustomPropertyDrawer(typeof(BtObject<>))]
+    [CustomPropertyDrawer(typeof(BtMotion))]
     public class BtValueDrawer : PropertyDrawer
     {
         public override VisualElement CreatePropertyGUI(SerializedProperty property)
@@ -71,7 +72,7 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
                 Refresh();
             }
 
-            menuButton.clicked += () => ShowMenu(menuButton.worldBound, so, path, accepted, Refresh);
+            menuButton.clicked += () => ShowMenu(menuButton.worldBound, so, path, accepted, ObjectType(), Refresh);
 
             row.RegisterCallback<DragUpdatedEvent>(e =>
             {
@@ -123,7 +124,7 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
 
             if (GUI.Button(menuRect, new GUIContent("▾", "パラメータに結びつける"), EditorStyles.miniButton))
             {
-                ShowMenu(menuRect, property.serializedObject, property.propertyPath, ParameterUtility.AcceptedKinds(ValueType()), null);
+                ShowMenu(menuRect, property.serializedObject, property.propertyPath, ParameterUtility.AcceptedKinds(ValueType()), ObjectType(), null);
             }
             EditorGUI.EndProperty();
         }
@@ -135,7 +136,7 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
             so.ApplyModifiedProperties();
         }
 
-        static void ShowMenu(Rect rect, SerializedObject so, string path, TreeParameterKind[] accepted, Action onChanged)
+        static void ShowMenu(Rect rect, SerializedObject so, string path, TreeParameterKind[] accepted, Type objectType, Action onChanged)
         {
             void Bind(string name)
             {
@@ -168,7 +169,7 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
                 menu.AddItem(new GUIContent("今の値で新しいパラメータを作成"), false, () =>
                 {
                     so.Update();
-                    var created = ParameterUtility.Add(so, baseName, accepted[0]);
+                    var created = ParameterUtility.Add(so, baseName, accepted[0], accepted[0] == TreeParameterKind.Object ? objectType : null);
                     ParameterUtility.CopyValue(so.FindProperty(path).FindPropertyRelative("value"), created, accepted[0]);
                     so.FindProperty(path).FindPropertyRelative("param").stringValue = created.FindPropertyRelative("name").stringValue;
                     so.ApplyModifiedProperties();
@@ -176,6 +177,13 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
                 });
             }
             menu.DropDown(rect);
+        }
+
+        // BtObject<T> の T。新しく作る Object パラメータの型にする
+        Type ObjectType()
+        {
+            var t = ValueType();
+            return t.IsGenericType && t.GetGenericTypeDefinition() == typeof(BtObject<>) ? t.GetGenericArguments()[0] : null;
         }
 
         Type ValueType()

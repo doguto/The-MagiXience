@@ -8,13 +8,13 @@ namespace Project.Scenes.Battle.Scripts.Runtime.Motion
     public sealed class AcceleratedMotion : MotionStep
     {
         [SerializeField] Vector2 direction = Vector2.left;
-        [SerializeField, Tooltip("ON で発射方向より Direction を優先する")] bool useConfiguredDirection;
+        [SerializeField, Tooltip("発射方向より優先")] bool useConfiguredDirection;
         [SerializeField, Min(0f)] float initialSpeed = 2f;
         [SerializeField, Tooltip("負の値で減速")] float acceleration = 1f;
         [SerializeField, Min(0f)] float maxSpeed = 10f;
         [SerializeField, Min(0f)] float minSpeed;
         [SerializeField, Min(0f), Tooltip("0 で無限")] float duration;
-        [SerializeField, Tooltip("固定方向の加速度で放物運動する")] bool useWorldAcceleration;
+        [SerializeField, Tooltip("放物運動")] bool useWorldAcceleration;
         [SerializeField] Vector2 worldAcceleration = Vector2.down;
 
         public override string Summary =>

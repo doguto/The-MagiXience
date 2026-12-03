@@ -3,7 +3,7 @@ using System;
 namespace Project.Scenes.Battle.Scripts.BehaviorTree
 {
     // 子が完了したフレームのうちに次の子へ進む
-    [Serializable, NodeInfo("子を左から順に実行する。子が Failure なら中断して Failure")]
+    [Serializable, NodeInfo("Failure で中断")]
     public sealed class Sequence : CompositeNode
     {
         [NonSerialized] int index;

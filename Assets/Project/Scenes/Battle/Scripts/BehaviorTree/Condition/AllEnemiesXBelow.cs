@@ -6,7 +6,7 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
     [Serializable]
     public sealed class AllEnemiesXBelow : Condition
     {
-        [SerializeField, Tooltip("全ての敵の x 座標 (ワールド) がこの値以下になったら成立。敵がいなければ成立")] BtFloat x;
+        [SerializeField, Tooltip("ワールド座標")] BtFloat x;
 
         [NonSerialized] float threshold;
 

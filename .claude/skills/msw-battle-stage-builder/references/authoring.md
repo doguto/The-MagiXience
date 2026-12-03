@@ -17,14 +17,14 @@
 
 - SubTree で参照できるのは Common か、自分と同じ種類のツリーだけ。Common のツリーからは Common だけ。そのため攻撃ツリーを Enemy で作ると、ステージツリーや弾のツリーから使えない。
 - `SetInvincible` / `BossWindCue`（`EnemyActionNode`）は Enemy のツリーにだけ置ける。
-- `Spawn.behavior` / `SpawnBoss.tree` は Enemy、`BattleStageAsset.tree` は Stage、`BulletConfig.behavior` は Bullet のツリーしか受け付けない。
+- `Spawn.tree` / `SpawnBoss.tree` は Enemy、`BattleStageAsset.tree` は Stage、`BulletConfig.behavior` は Bullet のツリーしか受け付けない。
 - BT エディタのパレット・検索・ドロップ・貼り付けは種類で絞り込まれ、タイトルに `[Stage]` などの種類が出る。置きたいノードがパレットに無いときは、ツリーの種類を確認する。
 
 命名の目安:
 - ステージツリー: `Stage{N}_Tree`。ボスのツリー: `Stage{N}Boss_Tree`
 - 攻撃ツリー: `S{N}_{攻撃の名前}`。中身が同じ攻撃は 1 つにまとめる。向きや本数だけが違うものは、別アセットにせず `ShotPattern`（NWay など）で表す
 - 雑魚の移動: `Motion/` の MotionPreset（例: `S{N}_{敵の名前}_Move`）
-- 雑魚は敵ごとのツリーを作らない。Spawn の Behavior に `Commons/BT/Enemy` を指定し、移動は Spawn の `Motion Preset`（または `Motion`）に、攻撃は `Attack`、撃破時のツリーは `Death` に指定する
+- 雑魚は敵ごとのツリーを作らない。Spawn の Tree に `Commons/BT/Enemy` を指定し、出てくる入力欄の `position` に位置、`motion` に移動、`attack` に攻撃を入れる。撃破時に何かする敵は Tree を `Commons/BT/BombEnemy` にして `death` も入れる
 - 特殊な敵の専用ツリー（`Enemy/`）: `S{N}_{敵の名前}`
 
 ## ユーザーに操作を案内する場合（BT エディタ）
@@ -41,7 +41,7 @@ Inspector で `BehaviorTreeAsset` を直接触るより、エディタの方が�
 ステージツリーの組み方（形は SKILL.md の「仕組みの要点」）:
 
 1. ルートに `Stage`、その子に `Section` を道中・ボスの順に置く。Section の `label` と `situation`（Way / Boss）を設定する。
-2. 道中の Section の下に `Sequence[ PlayBgm(BattleWay), Wave..., Wait 120 ]` を置く。Wave の `entries` に出現フレームと Spawn の内容を並べ、`until` に `NoActiveEnemies` などを入れる。雑魚の Spawn は Behavior に `Commons/BT/Enemy` を指定し、`Motion Preset` に移動（`Motion/` の MotionPreset）を、`Attack` に攻撃ツリーを、`Death` に撃破時のツリー（任意）を入れる。
+2. 道中の Section の下に `Sequence[ PlayBgm(BattleWay), Wave..., Wait 120 ]` を置く。Wave の `entries` に出現フレームと Spawn の内容を並べ、`until` に `NoActiveEnemies` などを入れる。雑魚の Spawn は Tree に `Commons/BT/Enemy` を指定し、入力欄の `position` に出現位置、`motion` に移動（Preset で `Motion/` の MotionPreset を選ぶか、カスタムで組む）、`attack` に攻撃ツリーを入れる。撃破時のツリーを付けるときは Tree を `Commons/BT/BombEnemy` にして `death` に入れる。
 3. ボスの Section の下に `Sequence[ PlayScenario, StartBossPhase, Wait 120, PlayScenario ]` を置く。
 4. 1 つ目の PlayScenario にボス前の会話を設定し、ノードを右クリック →「会話のコマンドから OnCommand を作る」で OnCommand を作る。`SpawnBoss` の下に `SpawnBoss`（`Stage{N}_Boss` を指定）、`PlayBossBgm` の下に `PlayBgm(BattleBoss)` を繋ぐ。
 5. 2 つ目の PlayScenario に撃破後の会話を設定し、`skipOnResume` と `restorePlayerControl` を OFF にする。
@@ -82,7 +82,7 @@ set(nway, "wayCount", new Project.Scenes.Battle.Scripts.BehaviorTree.BtInt(3));
 set(nway, "spreadAngle", new Project.Scenes.Battle.Scripts.BehaviorTree.BtFloat(20f));
 set(fire, "pattern", nway);   // 撃ち方はノードの種類で決まる。pattern はその種類のパターン
 set(fire, "direction", new Project.Scenes.Battle.Scripts.BehaviorTree.AimDirection());
-// set(fire, "bullet", new Project.Scenes.Battle.Scripts.BehaviorTree.BulletConfig { prefab = ..., damage = 10, motionPreset = ..., lifetime = 0 /* フレーム。0 で無制限 */ });
+// set(fire, "bullet", new Project.Scenes.Battle.Scripts.BehaviorTree.BulletConfig { prefab = ..., damage = 10, motion = /* BtMotion: value(MotionValue) は SerializedProperty で source / preset / steps を設定 */ default, lifetime = 0 /* フレーム。0 で無制限 */ });
 
 var repeat = new Project.Scenes.Battle.Scripts.BehaviorTree.Repeat();
 set(repeat, "count", new Project.Scenes.Battle.Scripts.BehaviorTree.BtInt(0));
@@ -94,15 +94,29 @@ UnityEditor.AssetDatabase.CreateAsset(tree, "Assets/Project/DataStore/Stage5/BT/
 UnityEditor.AssetDatabase.SaveAssets();
 ```
 
-雑魚に使うときは、Spawn の `behavior` に `Commons/BT/Enemy`（`EnemyTreeAsset`）を、`motionPreset` に移動を、`attack` に攻撃ツリーを入れる:
+雑魚に使うときは、Spawn の `tree` に `Commons/BT/Enemy`（`EnemyTreeAsset`）を入れ、`arguments` にツリーの全パラメータ（宣言順）の値を入れる。エディタで開くと宣言との過不足は自動で揃うが、コードで作るときは全部入れておく:
 
 ```csharp
+var enemyTree = UnityEditor.AssetDatabase.LoadAssetAtPath<Project.Scenes.Battle.Scripts.BehaviorTree.EnemyTreeAsset>("Assets/Project/DataStore/Commons/BT/Enemy.asset");
 var spawn = new Project.Scenes.Battle.Scripts.BehaviorTree.Spawn();
-set(spawn, "behavior", UnityEditor.AssetDatabase.LoadAssetAtPath<Project.Scenes.Battle.Scripts.BehaviorTree.EnemyTreeAsset>("Assets/Project/DataStore/Commons/BT/Enemy.asset"));
-// 移動はツリーのパラメータではなく Spawn に持たせる (共通ツリーの MoveSelf が実行する)
-set(spawn, "motionPreset", UnityEditor.AssetDatabase.LoadAssetAtPath<Project.Scenes.Battle.Scripts.Runtime.Motion.MotionPreset>("Assets/Project/DataStore/Stage5/BT/Motion/S5_Sample_Move.asset"));
-set(spawn, "attack", tree);
-// death (撃破時のツリー。CommonTreeAsset) も同様
+set(spawn, "prefab", prefab);
+set(spawn, "tree", enemyTree);
+var args = new Project.Scenes.Battle.Scripts.BehaviorTree.TreeArguments();
+foreach (var p in enemyTree.Parameters)
+{
+    var a = new Project.Scenes.Battle.Scripts.BehaviorTree.TreeParameter(p.Name, p.Kind);
+    if (p.Name == "position") set(a, "vector2Value", new UnityEngine.Vector2(10, -3));
+    if (p.Name == "motion")
+    {
+        var m = new Project.Scenes.Battle.Scripts.BehaviorTree.MotionValue();  // source の既定は Preset
+        set(m, "preset", UnityEditor.AssetDatabase.LoadAssetAtPath<Project.Scenes.Battle.Scripts.Runtime.Motion.MotionPreset>("Assets/Project/DataStore/Stage5/BT/Motion/S5_Sample_Move.asset"));
+        set(a, "motionValue", m);
+    }
+    if (p.Name == "attack") set(a, "objectValue", tree);
+    // BombEnemy なら death (撃破時のツリー。CommonTreeAsset) も同様
+    args.Values.Add(a);
+}
+set(spawn, "arguments", args);
 ```
 
 - フィールド名は `Assets/Project/Scenes/Battle/Scripts/BehaviorTree/` のソースで確認する。推測で書かない。

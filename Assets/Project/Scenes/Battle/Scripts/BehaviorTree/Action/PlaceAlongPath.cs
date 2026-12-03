@@ -6,13 +6,13 @@ using UnityEngine;
 namespace Project.Scenes.Battle.Scripts.BehaviorTree
 {
     // MovePath と並べて使う。この敵の位置ではなく経路から計算した位置に置くので、同じ経路なら移動とずれない
-    [Serializable, NodeInfo("経路 (Trail Path) に沿って弾を等間隔に置き、移動完了 + Fire Delay 後に一斉に放つ", "Action/Attack")]
+    [Serializable, NodeInfo("経路に弾を並べ、一斉に放つ", "Action/Attack")]
     public sealed class PlaceAlongPath : ActionNode
     {
         [SerializeField] BtObject<TrailPath> path;
         [SerializeField] BulletConfig bullet = new();
-        [SerializeField, Tooltip("弾を置く間隔 (距離)")] BtFloat spacing = 0.5f;
-        [SerializeField, Tooltip("経路の移動を終えてから放つまでのフレーム数")] BtInt fireDelayFrames = 0;
+        [SerializeField] BtFloat spacing = 0.5f;
+        [SerializeField, Tooltip("移動後から放つまで")] BtInt fireDelayFrames = 0;
         [SerializeReference, SubclassSelector] RotationSource rotation = new InheritRotation();
         [SerializeField] SeType se;
 

@@ -11,7 +11,8 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
     {
         [SerializeField, HideInInspector] string guid = System.Guid.NewGuid().ToString("N");
         [SerializeField, HideInInspector] Vector2 graphPosition;
-        [SerializeField] string comment;
+        // ノードの Inspector では専用の欄に出す。Wave の行など既定の描画では出さない
+        [SerializeField, HideInInspector] string comment;
 
         [NonSerialized] bool active;
         [NonSerialized] TreeScope scope;

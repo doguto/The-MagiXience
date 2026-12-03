@@ -10,7 +10,7 @@ namespace Project.Scenes.Battle.Scripts.Runtime.Motion
     public sealed class VertexParabolaMotion : MotionStep
     {
         [SerializeField] ParabolaAxis orientation = ParabolaAxis.Vertical;
-        [SerializeField, Tooltip("頂点。Is Relative なら発射位置からの相対")] Vector2 vertex = new(-3f, 4.5f);
+        [SerializeField, Tooltip("Is Relative なら発射位置から")] Vector2 vertex = new(-3f, 4.5f);
         [SerializeField, Min(0.01f)] float initialSpeed = 5f;
         [SerializeField] bool isRelative = true;
         [SerializeField, Tooltip("発射時刻で頂点を揺らす")] bool oscillateVertex;

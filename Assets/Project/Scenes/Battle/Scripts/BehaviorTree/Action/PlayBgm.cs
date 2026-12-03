@@ -6,7 +6,7 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
 {
     // ---------- BGM ----------
 
-    [Serializable, NodeInfo("このステージの BGM を流す (曲名の表示はシーン側)", "Action/Stage")]
+    [Serializable, NodeInfo("", "Action/Stage")]
     public sealed class PlayBgm : ActionNode
     {
         [SerializeField] BgmType bgm = BgmType.BattleWay;

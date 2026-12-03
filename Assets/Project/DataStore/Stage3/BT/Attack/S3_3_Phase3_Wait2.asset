@@ -23,14 +23,24 @@ MonoBehaviour:
     boolValue: 0
     vector2Value: {x: 0, y: 0}
     objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
     bindToParent: 
   - name: motion
-    kind: 4
+    kind: 5
     floatValue: 0
     intValue: 0
     boolValue: 0
     vector2Value: {x: 0, y: 0}
-    objectValue: {fileID: 11400000, guid: 20f3af0b01ee3c345a294e9ff5e6cc3a, type: 2}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 11400000, guid: 20f3af0b01ee3c345a294e9ff5e6cc3a, type: 2}
+      steps: []
     bindToParent: 
   references:
     version: 2
@@ -66,9 +76,12 @@ MonoBehaviour:
           prefab: {fileID: 0}
           prefabParam: 
           damage: 10
-          motionPreset: {fileID: 11400000, guid: 20f3af0b01ee3c345a294e9ff5e6cc3a, type: 2}
-          motionPresetParam: motion
-          motion: []
+          motion:
+            value:
+              source: 0
+              preset: {fileID: 11400000, guid: 20f3af0b01ee3c345a294e9ff5e6cc3a, type: 2}
+              steps: []
+            param: motion
           range: 0
           lifetime: 0
           affectedByForce: 1

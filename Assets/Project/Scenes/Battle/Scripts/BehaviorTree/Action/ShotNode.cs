@@ -12,7 +12,7 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
         [SerializeField] BulletConfig bullet = new();
         [SerializeReference, SubclassSelector] DirectionSource direction = new FixedDirection();
         [SerializeReference, SubclassSelector] RotationSource rotation = new InheritRotation();
-        [SerializeField, Tooltip("撃つ敵の位置からのずれ")] Vector2 muzzleOffset;
+        [SerializeField] Vector2 muzzleOffset;
         [SerializeField] SeType se;
 
         [NonSerialized] BulletConfig resolvedBullet;

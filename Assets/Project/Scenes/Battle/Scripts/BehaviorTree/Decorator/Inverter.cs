@@ -2,7 +2,7 @@ using System;
 
 namespace Project.Scenes.Battle.Scripts.BehaviorTree
 {
-    [Serializable, NodeInfo("子の Success / Failure を反転する")]
+    [Serializable, NodeInfo("")]
     public sealed class Inverter : DecoratorNode
     {
         protected override NodeStatus OnTick(BattleContext ctx) => Child.Tick(ctx) switch

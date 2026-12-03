@@ -3,11 +3,11 @@ using UnityEngine;
 
 namespace Project.Scenes.Battle.Scripts.BehaviorTree
 {
-    [Serializable, NodeInfo("フェーズ 1 つ分。開始を通知し、終了条件が成立するまで子を実行する (Until と同じ)。実行中は終了条件の進み具合を進行ゲージへ流す")]
+    [Serializable, NodeInfo("Until + 進行ゲージ")]
     public sealed class Phase : Until
     {
         [SerializeField] string phaseId;
-        [SerializeField, Tooltip("子の発射時刻をこのフェーズの開始から数える。弾の頂点や発射位置の揺らぎに使用する")] bool usePhaseAttackTime;
+        [SerializeField, Tooltip("発射時刻をフェーズ開始から数える")] bool usePhaseAttackTime;
 
         [NonSerialized] int startFrame;
 

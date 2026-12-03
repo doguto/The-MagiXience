@@ -23,6 +23,11 @@ MonoBehaviour:
     boolValue: 0
     vector2Value: {x: 0, y: 0}
     objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
     bindToParent: 
   references:
     version: 2
@@ -1397,10 +1402,13 @@ MonoBehaviour:
         guid: 2ad47845b19941969013bb37f67370c5
         graphPosition: {x: -260, y: 464}
         comment: 
-        preset: {fileID: 0}
-        presetParam: 
-        steps:
-        - rid: 8540150000000000046
+        motion:
+          value:
+            source: 1
+            preset: {fileID: 0}
+            steps:
+            - rid: 8540150000000000046
+          param: 
     - rid: 8540150000000000046
       type: {class: AnchoredSineMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
       data:

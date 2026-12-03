@@ -2,7 +2,7 @@ using System;
 
 namespace Project.Scenes.Battle.Scripts.BehaviorTree
 {
-    [Serializable, NodeInfo("子を左から順に試し、最初に Success した時点で Success")]
+    [Serializable, NodeInfo("最初に Success した子で Success")]
     public sealed class Selector : CompositeNode
     {
         [NonSerialized] int index;
