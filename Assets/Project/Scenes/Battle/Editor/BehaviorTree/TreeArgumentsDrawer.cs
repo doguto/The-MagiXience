@@ -94,7 +94,7 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
             var row = new VisualElement();
             row.AddToClassList("bt-value");
             row.AddToClassList(BaseField<int>.alignedFieldUssClassName);
-            row.EnableInClassList("bt-value--tall", kind == TreeParameterKind.Motion || TreePreview.IsTreeType(objectType));
+            row.EnableInClassList("bt-value--tall", kind == TreeParameterKind.Motion);
 
             var label = new Label(name) { tooltip = ParameterUtility.KindLabel(kind) };
             label.AddToClassList("bt-value__label");

@@ -28,6 +28,13 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
             window.SetAsset(target);
         }
 
+        public static void OpenInNewWindow(BehaviorTreeAsset target)
+        {
+            var window = CreateWindow<BehaviorTreeEditorWindow>();
+            window.titleContent = new GUIContent(target != null ? target.name : "Behavior Tree");
+            window.SetAsset(target);
+        }
+
         [OnOpenAsset]
         public static bool OnOpenAsset(int instanceId, int line)
         {

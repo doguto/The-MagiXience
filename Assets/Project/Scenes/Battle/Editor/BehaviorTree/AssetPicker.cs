@@ -93,21 +93,22 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
                 onChanged?.Invoke();
             });
             field.SetText(Label(prop.objectReferenceValue));
-            if (!TreePreview.IsTreeType(type))
+            if (!TreeOpenButton.IsTreeType(type))
             {
                 field.TrackPropertyValue(prop, p => field.SetText(Label(p.objectReferenceValue)));
                 return field;
             }
 
             var container = new VisualElement();
+            container.AddToClassList("bt-picker-row");
             container.Add(field);
-            var preview = new TreePreview();
-            preview.SetTree(prop.objectReferenceValue as Scripts.BehaviorTree.BehaviorTreeAsset);
-            container.Add(preview);
+            var open = new TreeOpenButton();
+            open.SetTree(prop.objectReferenceValue as Scripts.BehaviorTree.BehaviorTreeAsset);
+            container.Add(open);
             container.TrackPropertyValue(prop, p =>
             {
                 field.SetText(Label(p.objectReferenceValue));
-                preview.SetTree(p.objectReferenceValue as Scripts.BehaviorTree.BehaviorTreeAsset);
+                open.SetTree(p.objectReferenceValue as Scripts.BehaviorTree.BehaviorTreeAsset);
             });
             return container;
         }

@@ -62,7 +62,7 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
             var row = new VisualElement();
             row.AddToClassList("bt-value");
             row.AddToClassList(BaseField<int>.alignedFieldUssClassName);
-            row.EnableInClassList("bt-value--tall", kind == TreeParameterKind.Motion || TreePreview.IsTreeType(ParameterUtility.ObjectTypeOf(defaultParam)));
+            row.EnableInClassList("bt-value--tall", kind == TreeParameterKind.Motion);
 
             var label = new Label(name) { tooltip = ParameterUtility.KindLabel(kind) };
             label.AddToClassList("bt-value__label");
@@ -229,19 +229,20 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
                 {
                     var f = new AssetPickerField(objectType.Name, () => AssetPicker.WithNone(AssetPicker.AssetEntries(objectType)),
                         e => write(p => p.objectReferenceValue = e.Value as Object));
-                    if (!TreePreview.IsTreeType(objectType))
+                    if (!TreeOpenButton.IsTreeType(objectType))
                     {
                         show = p => f.SetText(AssetPicker.Label(p.objectReferenceValue));
                         return f;
                     }
                     var container = new VisualElement();
+                    container.AddToClassList("bt-picker-row");
                     container.Add(f);
-                    var preview = new TreePreview();
-                    container.Add(preview);
+                    var open = new TreeOpenButton();
+                    container.Add(open);
                     show = p =>
                     {
                         f.SetText(AssetPicker.Label(p.objectReferenceValue));
-                        preview.SetTree(p.objectReferenceValue as BehaviorTreeAsset);
+                        open.SetTree(p.objectReferenceValue as BehaviorTreeAsset);
                     };
                     return container;
                 }

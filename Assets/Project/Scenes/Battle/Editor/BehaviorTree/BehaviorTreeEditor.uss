@@ -620,23 +620,16 @@
     overflow: hidden;
 }
 
-.bt-tree-preview {
-    margin: 2px 0 4px 0;
-    padding: 3px 5px;
-    background-color: #242424;
-    border-width: 1px;
-    border-color: #1c1c1c;
-    border-radius: 3px;
+.bt-picker-row {
+    flex-direction: row;
+    flex-grow: 1;
 }
 
-.bt-tree-preview__line {
-    color: #8a8a8a;
-    white-space: pre;
-    font-size: 11px;
+.bt-picker-row > .bt-picker {
+    flex-grow: 1;
 }
 
-.bt-tree-preview__open {
-    align-self: flex-end;
-    margin: 3px 0 0 0;
+.bt-tree-open {
+    margin: 0 0 0 2px;
     font-size: 11px;
 }
