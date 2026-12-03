@@ -36,7 +36,7 @@ StageData.asset (stageNumber ごとに stageAddress)
               └─ Section "Boss" [Boss] : Sequence[ PlayScenario(ボス前の会話, skipOnResume=ON)
                                                      ├─ OnCommand "SpawnBoss"   → SpawnBoss(Prefab / 出現位置 / 登場移動 / Stage{N}Boss_Tree)
                                                      └─ OnCommand "PlayBossBgm" → PlayBgm(BattleBoss)
-                                                  , BossBattle, Wait 120
+                                                  , StartBossPhase, Wait 120
                                                   , PlayScenario(撃破後の会話, skipOnResume=OFF, restorePlayerControl=OFF) ]
 
 Commons/BT/Enemy  … 全ステージ共通の雑魚ツリー (EnemyTreeAsset。パラメータは attack / death)

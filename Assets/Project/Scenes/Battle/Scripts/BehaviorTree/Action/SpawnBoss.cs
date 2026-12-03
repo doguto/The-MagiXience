@@ -5,13 +5,13 @@ using UnityEngine;
 
 namespace Project.Scenes.Battle.Scripts.BehaviorTree
 {
-    [Serializable, NodeInfo("ボスを出して登場の移動を流す。ツリーは BossBattle で動き始める", "Action/Boss")]
+    [Serializable, NodeInfo("ボスを出して登場の移動を流す。ツリーは StartBossPhase で動き始める", "Action/Boss")]
     public sealed class SpawnBoss : ActionNode
     {
         [SerializeField, Tooltip("BossEntityPresenter を持つ Prefab")] GameObject prefab;
         [SerializeField] Vector2 position;
         [SerializeReference, SubclassSelector, Tooltip("登場の移動。戦闘開始時に終わっていなければ終点まで進める")] List<MotionStep> entrance = new();
-        [SerializeField, Tooltip("BossBattle で動き始めるツリー")] EnemyTreeAsset tree;
+        [SerializeField, Tooltip("StartBossPhase で動き始めるツリー")] EnemyTreeAsset tree;
 
         public EnemyTreeAsset Tree => tree;
 
@@ -30,7 +30,7 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
             return host.Spawn(prefab, position, entrance, tree) ? NodeStatus.Success : NodeStatus.Failure;
         }
 
-        // 後の BossBattle が出ているボスを前提にするため、飛ばしても出しておく
+        // 後の StartBossPhase が出ているボスを前提にするため、飛ばしても出しておく
         public override void FastForward(BattleContext ctx) => OnTick(ctx);
     }
 }

@@ -87,7 +87,7 @@ namespace Project.Editor
             DrawStartNodeTree();
 
             var selected = treeView.Selected;
-            if (selected is { CrossesBossBattle: true })
+            if (selected is { CrossesBossPhase: true })
             {
                 bossStartHpPercent = EditorGUILayout.Slider(new GUIContent("Start HP (%)", "ボス戦開始時のボスの HP"), bossStartHpPercent, 1f, 100f);
             }
@@ -184,7 +184,7 @@ namespace Project.Editor
             serialized.FindProperty("startSection").intValue = Mathf.Max(0, entry.Section);
             // ルートや Section そのものを選んだときは経路を渡さず、今までどおり Section の頭から始める
             serialized.FindProperty("startNodePath").stringValue = entry.Depth >= 2 ? entry.Path : "";
-            serialized.FindProperty("bossStartHpPercent").floatValue = entry.CrossesBossBattle ? bossStartHpPercent : 100f;
+            serialized.FindProperty("bossStartHpPercent").floatValue = entry.CrossesBossPhase ? bossStartHpPercent : 100f;
             serialized.ApplyModifiedProperties();
 
             // シーンファイルへは保存しない（デバッグ用の一時的な配置のため）
@@ -200,7 +200,7 @@ namespace Project.Editor
         // ルートからの深さ。0 = Stage, 1 = Section
         public int Depth;
         public int Section = -1;
-        public bool CrossesBossBattle;
+        public bool CrossesBossPhase;
         public List<StartNodeEntry> Children = new();
     }
 
@@ -224,7 +224,7 @@ namespace Project.Editor
                 Label = treeName != null ? $"[{treeName}] {label}" : label,
                 Depth = path.Count - 1,
                 Section = parent == null ? 0 : parent.Depth == 0 ? parent.Children.Count : parent.Section,
-                CrossesBossBattle = parent is { CrossesBossBattle: true } || node is BossBattle,
+                CrossesBossPhase = parent is { CrossesBossPhase: true } || node is StartBossPhase,
             };
             entry.Breadcrumb = parent == null ? label : parent.Breadcrumb + "  >  " + label;
 
@@ -253,7 +253,7 @@ namespace Project.Editor
             BehaviorTreeAsset tree = node switch
             {
                 SubTree sub when string.IsNullOrEmpty(sub.TreeParam) => sub.Tree,
-                BossBattle => lastBossTree,
+                StartBossPhase => lastBossTree,
                 _ => null,
             };
             return tree != null && tree.Root != null ? tree : null;

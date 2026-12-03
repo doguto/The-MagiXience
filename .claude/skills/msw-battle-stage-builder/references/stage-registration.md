@@ -28,13 +28,13 @@ Assets/Project/DataStore/Stage{N}/
 | Services | このステージでだけ有効な機能（`WindService` など）。ステージ単位で、道中からボス戦まで続く。宣言しないものは存在しない扱い |
 | Tree | ステージツリー。ルートは Stage ノード。Success で完了するとステージクリア |
 
-ボスの設定はステージツリーの `SpawnBoss` ノードにだけ書く（ボス用のアセットは作らない。`BossBattle` は設定を持たない）:
+ボスの設定はステージツリーの `SpawnBoss` ノードにだけ書く（ボス用のアセットは作らない。`StartBossPhase` は設定を持たない）:
 
 | 項目 | 内容 |
 |---|---|
 | Prefab / Position | ボス（`BossEntityPresenter` 付き Prefab）と出現位置 |
-| Entrance | 登場時の移動（`MotionStep` の列）。BossBattle の開始時に終わっていなければ終点まで進める |
-| Tree | ボス自身が実行するツリー。BossBattle で開始し、ボス撃破（撃破演出の完了）で BossBattle が完了する |
+| Entrance | 登場時の移動（`MotionStep` の列）。StartBossPhase の開始時に終わっていなければ終点まで進める |
+| Tree | ボス自身が実行するツリー。StartBossPhase で開始し、ボス撃破（撃破演出の完了）で StartBossPhase が完了する |
 
 ## StageData.asset への登録
 

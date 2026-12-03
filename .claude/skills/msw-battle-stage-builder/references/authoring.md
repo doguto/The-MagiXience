@@ -42,7 +42,7 @@ Inspector で `BehaviorTreeAsset` を直接触るより、エディタの方が�
 
 1. ルートに `Stage`、その子に `Section` を道中・ボスの順に置く。Section の `label` と `situation`（Way / Boss）を設定する。
 2. 道中の Section の下に `Sequence[ PlayBgm(BattleWay), Wave..., Wait 120 ]` を置く。Wave の `entries` に出現フレームと Spawn の内容を並べ、`until` に `NoActiveEnemies` などを入れる。雑魚の Spawn は Behavior に `Commons/BT/Enemy` を指定し、`Motion Preset` に移動（`Motion/` の MotionPreset）を、`Attack` に攻撃ツリーを、`Death` に撃破時のツリー（任意）を入れる。
-3. ボスの Section の下に `Sequence[ PlayScenario, BossBattle, Wait 120, PlayScenario ]` を置く。
+3. ボスの Section の下に `Sequence[ PlayScenario, StartBossPhase, Wait 120, PlayScenario ]` を置く。
 4. 1 つ目の PlayScenario にボス前の会話を設定し、ノードを右クリック →「会話のコマンドから OnCommand を作る」で OnCommand を作る。`SpawnBoss` の下に `SpawnBoss`（`Stage{N}_Boss` を指定）、`PlayBossBgm` の下に `PlayBgm(BattleBoss)` を繋ぐ。
 5. 2 つ目の PlayScenario に撃破後の会話を設定し、`skipOnResume` と `restorePlayerControl` を OFF にする。
 6. PlayScenario ノードの要約欄に ⚠ が出ていないことを確認する（コマンドと OnCommand の過不足）。

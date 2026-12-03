@@ -136,14 +136,14 @@ Addressables には「アドレス = アセットパス」で Default Local Grou
 
 ### ボスの設定（ステージツリーの SpawnBoss ノード）
 
-ボス用のアセットは作らず、ステージツリーの SpawnBoss ノードに直接書く。BossBattle ノードは設定を持たない。
+ボス用のアセットは作らず、ステージツリーの SpawnBoss ノードに直接書く。StartBossPhase ノードは設定を持たない。
 
 | フィールド | 型 | 説明 |
 |---|---|---|
 | `prefab` | `GameObject` | ボス Prefab（`BossEntityPresenter` 必須） |
 | `position` | `Vector2` | 生成位置 |
 | `entrance` | `List<MotionStep>` | 登場の移動（秒指定）。戦闘開始時に終わっていなければ終点まで進める |
-| `tree` | `EnemyTreeAsset` | ボス自身が実行するツリー（`Stage/Stage{N}Boss_Tree`）。BossBattle ノードで動き始める |
+| `tree` | `EnemyTreeAsset` | ボス自身が実行するツリー（`Stage/Stage{N}Boss_Tree`）。StartBossPhase ノードで動き始める |
 
 ### BehaviorTreeAsset（`Commons/BT/Enemy` と `Stage/` `Attack/` `Enemy/`）
 
@@ -168,7 +168,7 @@ Addressables には「アドレス = アセットパス」で Default Local Grou
 
 役割ごとの典型的な形:
 
-- `Stage/Stage{N}_Tree`: `Stage[ Section "Way"[ PlayBgm, Wave..., Wait ], Section "Boss"[ PlayScenario{OnCommand SpawnBoss / PlayBossBgm}, BossBattle, Wait, PlayScenario ] ]`（[BehaviorTree.md](./BehaviorTree.md) 6.1）
+- `Stage/Stage{N}_Tree`: `Stage[ Section "Way"[ PlayBgm, Wave..., Wait ], Section "Boss"[ PlayScenario{OnCommand SpawnBoss / PlayBossBgm}, StartBossPhase, Wait, PlayScenario ] ]`（[BehaviorTree.md](./BehaviorTree.md) 6.1）
 - `Stage/Stage{N}Boss_Tree`: フェーズごとの `Until(条件){...}` を Sequence / Loop / RandomSelect / Selector で組んだもの。BGM 同期（`BgmSamples`）、HP の区切り（`HpSections`。区切りは HP ゲージにも出る）、発狂（`HpSections` の `NextPhase` + `If($stage ≧ 1)`）など
 - `Commons/BT/Enemy`: `Parallel(All)[ MoveSelf, Sequence[ SetDespawnBehavior($death), SubTree($attack) ] ]`。パラメータ `attack` / `death`（BehaviorTreeAsset）を Spawn の `attack` / `death` で、移動を Spawn の `motionPreset` / `motion` で渡す
 - `Attack/*`: 雑魚の攻撃やボスの 1 フェーズ分の攻撃
