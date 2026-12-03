@@ -26,7 +26,17 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
             var self = ctx.Self;
             if (self == null) return NodeStatus.Failure;
 
-            var owner = origin == PlaceOrigin.Owner && self.Owner != null && self.Owner.Serial == self.OwnerSerial ? self.Owner : null;
+            IAgent owner = null;
+            if (origin == PlaceOrigin.Owner)
+            {
+                if (self.Owner == null || self.Owner.Serial != self.OwnerSerial)
+                {
+                    self.Despawn();
+                    return NodeStatus.Failure;
+                }
+                owner = self.Owner;
+            }
+
             var e = new EmitContext(new BattleContext(ctx.World, owner), position.Resolve(Scope), Scope);
             var z = self.Body.Position.z;
             self.Body.Position = new Vector3(e.Origin.x, e.Origin.y, z);
