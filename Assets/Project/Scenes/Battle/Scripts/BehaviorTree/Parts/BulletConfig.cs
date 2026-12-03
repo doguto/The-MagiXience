@@ -41,7 +41,8 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
         public BulletConfig Resolve(TreeScope scope)
         {
             var resolvedPrefab = ResolvePrefab(scope);
-            var bindsMotion = !string.IsNullOrEmpty(motion.param);
+            var boundMotion = motion.Resolve(scope);
+            var bindsMotion = !ReferenceEquals(boundMotion, motion.value?.Steps);
             if (preset == null && resolvedPrefab == prefab && !bindsMotion) return this;
 
             var copy = (BulletConfig)MemberwiseClone();
@@ -53,7 +54,7 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
                 copy.affectedByForce = preset.AffectedByForce;
             }
             copy.prefab = resolvedPrefab;
-            if (bindsMotion) copy.resolvedMotion = motion.Resolve(scope);
+            if (bindsMotion) copy.resolvedMotion = boundMotion;
             return copy;
         }
 

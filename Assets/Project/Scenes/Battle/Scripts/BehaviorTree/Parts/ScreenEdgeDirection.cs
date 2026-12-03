@@ -14,8 +14,8 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
         [SerializeField, Tooltip("負 = 画面外")] float edgeInset = 0.02f;
         [SerializeField, Min(0f)] float verticalMargin = 0.6f;
         [SerializeField] float lateralOffset;
-        [SerializeField] float angularSpeed = 1.7f;
-        [SerializeField] float attackTimeOffset = 0.9f;
+        [SerializeField] BtFloat angularSpeed = 1.7f;
+        [SerializeField] BtFloat attackTimeOffset = 0.9f;
 
         public override Vector2 GetDirection(in EmitContext e)
         {
@@ -31,8 +31,8 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
         public override Vector2? GetOrigin(in EmitContext e)
         {
             var dir = GetDirection(e);
-            var t = Mathf.Max(0f, e.AttackTime - attackTimeOffset);
-            var wave = (Mathf.Sin(t * angularSpeed) + 1f) * 0.5f;
+            var t = Mathf.Max(0f, e.AttackTime - attackTimeOffset.Resolve(e.Scope));
+            var wave = (Mathf.Sin(t * angularSpeed.Resolve(e.Scope)) + 1f) * 0.5f;
 
             if (Mathf.Abs(dir.x) >= Mathf.Abs(dir.y))
             {

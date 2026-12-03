@@ -548,6 +548,7 @@ public abstract class StageServiceDefinition
 - `MotionStep`（定義、`[SerializeReference]`）→ `CreateRunner()` → `MotionRunner`（実行状態）という BT と同じ定義/実行の分離をとる。
 - `MotionSequence` はステップの列を順に実行し、完了したフレームのうちに次のステップを開始する。
 - 時間は **秒** で指定する（BT ノードのフレーム指定と異なる点に注意）。実行時は 1/60 秒ずつ進む。
+- ステップのフィールドを `BtFloat` / `BtVector2` にすると、ツリーのパラメータを参照できる（例: `VertexParabolaMotion` の頂点・揺れ幅・角速度）。`BtMotion.Resolve` が Setup 時に `MotionStep.Bind(scope)` で値を埋めた複製に差し替える。MotionPreset など scope の無い場所では `value` を使う。
 - `MotionPreset`（`Create > Battle > Motion Preset`）はステップ列の共有用アセット。`EaseCurveAsset`（`Create > Battle > Ease Curve`）はカスタム Ease カーブの共有用アセット。
 - 対象は `IMotionBody`。敵/ボスは Transform そのもの (`TransformBody`)、弾は外力補正前の「本来の軌道」。
 

@@ -22,5 +22,7 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
         }
 
         public static implicit operator BtVector2(Vector2 v) => new(v);
+
+        public override string ToString() => string.IsNullOrEmpty(param) ? value.ToString() : "$" + param;
     }
 }

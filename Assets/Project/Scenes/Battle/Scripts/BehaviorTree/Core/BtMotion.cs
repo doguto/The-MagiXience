@@ -12,8 +12,8 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
 
         public IReadOnlyList<MotionStep> Resolve(TreeScope scope)
         {
-            if (string.IsNullOrEmpty(param) || scope == null || !scope.TryGet(param, out var p)) return value?.Steps;
-            return p.MotionValue?.Steps;
+            var steps = string.IsNullOrEmpty(param) || scope == null || !scope.TryGet(param, out var p) ? value?.Steps : p.MotionValue?.Steps;
+            return MotionStep.Bind(steps, scope);
         }
 
         public override string ToString() => string.IsNullOrEmpty(param) ? value?.Summary ?? "(移動なし)" : "$" + param;

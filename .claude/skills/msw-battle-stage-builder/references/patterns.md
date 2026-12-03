@@ -55,7 +55,7 @@ Stage{N}/BT/Attack/S{N}_xxx (攻撃ツリー。CommonTreeAsset)
 - 攻撃ツリーは中身が同じなら 1 つを使い回す。移動だけが違う敵は `motion` だけ変える。
 - 敵の移動は `Move`（`$motion` を結びつければ Spawn から渡された移動）で行う。`MoveSelf` は弾専用（ツリーの外で流れる移動はない）。攻撃と同時に動かすときは `Parallel{ Move, 攻撃 }`、移動してから一定時間待つときは `Parallel{ Move, Wait N }` と並べる（`Sequence[Move, Wait]` は移動の長さぶん後ろがずれる）。
 - 攻撃の途中で移動を変える、HP で行動を変えるなど、共通ツリーの形に収まらない敵だけ `Enemy/` に専用ツリーを作る（例: `Stage2/BT/Enemy/S2_2_WayAzuma`）。専用ツリーでも攻撃部分は `Attack/` を `SubTree` で参照し、中身を複製しない。
-- ツリーのパラメータ（`$名前`）を使えるのは、移動では `Move.motion`（Motion 型）と `Place.position`（Vec2）、数値では `Parallel`（Duration）/ `Loop` / `Repeat` / `Delay` / `Wait` / `FrameElapsed` / `BgmReached` と `ChargeEffect` / `MovePath` / `PlaceAlongPath` の一部、アセット参照では `*Param` 欄（`ChargeEffect.prefabParam` / `SubTree.treeParam` / `SetDespawnBehavior.treeParam` / `BulletConfig.prefabParam`）だけ。弾を撃つノードの向きや本数などはパラメータにできない。
+- ツリーのパラメータ（`$名前`）を使えるのは、移動では `Move.motion`（Motion 型）と `Place.position`（Vec2）、数値では `Parallel`（Duration）/ `Loop` / `Repeat` / `Delay` / `Wait` / `FrameElapsed` / `BgmReached` と `ChargeEffect` / `MovePath` / `PlaceAlongPath` の一部、弾の移動・向きでは `VertexParabolaMotion`（頂点・揺れ幅・角速度）と `ScreenEdgeDirection`（角速度・時刻オフセット）、アセット参照では `*Param` 欄（`ChargeEffect.prefabParam` / `SubTree.treeParam` / `SetDespawnBehavior.treeParam` / `BulletConfig.prefabParam`）だけ。それ以外の弾を撃つノードの向きや本数などはパラメータにできない（必要になったらフィールドを `BtFloat` などにする）。
 - 撃破時のツリー（`SetDespawnBehavior`）は 1 フレームだけ実行される。`NWayShot` などの発射や `Spawn` など、即時に終わるものだけを書く。撃破の次の Step で実行される（撃破から最大 1 フレーム遅れる）。撃破以外（寿命 `Expired` / 画面外 `OutOfScreen` / Despawn ノード `Despawned`）でも実行したいときは `Reasons` に足す。一括消去（`Cleared`）は普通は含めない。
 - 撃破時のツリーは敵からも弾からも使えるよう `CommonTreeAsset` で作る。
 - ツリーが終わっても雑魚は消えない。撃破・寿命・画面外（一度画面に入ってから出たとき）で消える。
