@@ -24,7 +24,7 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
         protected override void OnSetup(TreeScope scope)
         {
             beam = Child as IBeam;
-            if (beam == null && Child is not EmptyNode) Debug.LogWarning($"[BehaviorTree] WarningLine の子がビームではありません: {Child.GetType().Name}");
+            if (beam == null && Child is not Empty) Debug.LogWarning($"[BehaviorTree] WarningLine の子がビームではありません: {Child.GetType().Name}");
         }
 
         protected override void OnEnter(BattleContext ctx)

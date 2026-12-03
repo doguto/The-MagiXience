@@ -15,7 +15,72 @@ MonoBehaviour:
   root:
     rid: 8540147886565097686
   detachedNodes: []
-  parameters: []
+  parameters:
+  - name: lowerVertex
+    kind: 3
+    floatValue: 0
+    intValue: 0
+    boolValue: 0
+    vector2Value: {x: -5, y: -3.4}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    bindToParent: 
+  - name: upperVertex
+    kind: 3
+    floatValue: 0
+    intValue: 0
+    boolValue: 0
+    vector2Value: {x: -5, y: 3.4}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    bindToParent: 
+  - name: lowerAmplitude
+    kind: 3
+    floatValue: 0
+    intValue: 0
+    boolValue: 0
+    vector2Value: {x: 1.5, y: 1.6}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    bindToParent: 
+  - name: upperAmplitude
+    kind: 3
+    floatValue: 0
+    intValue: 0
+    boolValue: 0
+    vector2Value: {x: 1.5, y: -1.6}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    bindToParent: 
+  - name: angularSpeed
+    kind: 3
+    floatValue: 0
+    intValue: 0
+    boolValue: 0
+    vector2Value: {x: 0.75, y: 0.8}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    bindToParent: 
   references:
     version: 2
     RefIds:
@@ -112,21 +177,33 @@ MonoBehaviour:
       type: {class: VertexParabolaMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
       data:
         orientation: 0
-        vertex: {x: -5, y: -3.4}
+        vertex:
+          value: {x: -5, y: -3.4}
+          param: lowerVertex
         initialSpeed: 8
         isRelative: 1
         oscillateVertex: 1
-        vertexAmplitude: {x: 1.5, y: 1.6}
-        vertexAngularSpeed: {x: 0.75, y: 0.8}
+        vertexAmplitude:
+          value: {x: 1.5, y: 1.6}
+          param: lowerAmplitude
+        vertexAngularSpeed:
+          value: {x: 0.75, y: 0.8}
+          param: angularSpeed
         attackTimeOffset: -3.74
     - rid: 8540150000000000036
       type: {class: VertexParabolaMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
       data:
         orientation: 0
-        vertex: {x: -5, y: 3.4}
+        vertex:
+          value: {x: -5, y: 3.4}
+          param: upperVertex
         initialSpeed: 8
         isRelative: 1
         oscillateVertex: 1
-        vertexAmplitude: {x: 1.5, y: -1.6}
-        vertexAngularSpeed: {x: 0.75, y: 0.8}
+        vertexAmplitude:
+          value: {x: 1.5, y: -1.6}
+          param: upperAmplitude
+        vertexAngularSpeed:
+          value: {x: 0.75, y: 0.8}
+          param: angularSpeed
         attackTimeOffset: -3.74

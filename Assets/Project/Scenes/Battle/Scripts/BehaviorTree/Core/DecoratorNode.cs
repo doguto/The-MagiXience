@@ -18,6 +18,6 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
             child = newChildren.Count > 0 ? newChildren[0] : null;
         }
 
-        private protected override void PrepareChildren() => child ??= new EmptyNode();
+        private protected override void PrepareChildren() => child ??= new Empty();
     }
 }

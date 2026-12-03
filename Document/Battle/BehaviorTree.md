@@ -82,7 +82,7 @@ BT の適用範囲は次の 3 層である。
 | 基底 | 子 | 例 |
 |---|---|---|
 | `CompositeNode` | 複数 (`children`、左から右の順。`Setup` で空の要素を除く) | Sequence, Selector, Parallel, RandomSelect |
-| `DecoratorNode` | 1 つ (`child`、未接続なら即 Success する `EmptyNode` を入れる) | Loop, Repeat, Until, Delay, WithWind |
+| `DecoratorNode` | 1 つ (`child`、未接続なら即 Success する `Empty` を入れる) | Loop, Repeat, Until, Delay, WithWind |
 | `ActionNode` | なし | Wait, NWayShot などの発射, Spawn, SubTree |
 
 条件は別系統の `Condition`（`Condition/Condition.cs`）で、`Reset` / `Evaluate` を持つ。ノードと同じく実行するツリーごとに複製され、状態（経過フレームの起点など）を `[NonSerialized]` に持つ。Until / CheckCondition / WaitUntil の `condition`、Wave の `until` に `[SerializeReference, SubclassSelector]` で入れ、持ち主のノードが `OnSetup` で条件の `Setup` を呼ぶ。
@@ -115,7 +115,7 @@ BT の適用範囲は次の 3 層である。
 | `detachedNodes` | エディタ上で親に未接続のノード。実行時は使わない |
 | `parameters` | `List<TreeParameter>`。ツリーが公開するパラメータ（後述） |
 
-`Instantiate(parentScope, overrides)` は実行用の複製を作り、パラメータを解決して返す。アセット上のノードは書き換えない。`root` が `null` の場合は即 Success する `EmptyNode` を返す。
+`Instantiate(parentScope, overrides)` は実行用の複製を作り、パラメータを解決して返す。アセット上のノードは書き換えない。`root` が `null` の場合は即 Success する `Empty` を返す。
 
 ### 3.3 BattleStageAsset
 
@@ -159,7 +159,7 @@ BT の適用範囲は次の 3 層である。
 | `Despawn()` / `SetDespawnBehavior(tree, reasons)` | 自分を消す / 消えるときのツリーを設定する（4.6） |
 - `SecondsToFrames(seconds)`: 秒をフレームへ四捨五入で変換
 
-BT には Blackboard が無い。値の共通化はツリーパラメータで行う。実行中に値を受け渡すのは、Repeat / Cycle / Loop の `indexParam` と Calc の `resultParam` がツリーパラメータへ書き込む場合だけ（5.2）。
+BT には Blackboard が無い。値の共通化はツリーパラメータで行う。実行中に値を受け渡すのは、Repeat / IntervalSequence / Loop の `indexParam` と Calc の `resultParam` がツリーパラメータへ書き込む場合だけ（5.2）。
 
 ## 4. 実行時の流れ
 
@@ -299,7 +299,7 @@ Spawn ノードで出す敵は `EnemyPool`（`Runtime/EnemyPool.cs`）で Prefab
 - `BtFloat` は Int パラメータも受け付け、`BtInt` は Float パラメータを四捨五入して受け付ける。
 - エディタ上では `$名前` と表示される。
 
-現状 `Bt*` 型になっているのは、時間・回数（Wait / Delay / Loop / Repeat / Cycle / Parallel.duration、FrameElapsed / BgmReached / BgmSamples）、Calc / Compare の値、`FixedDirection.angle`、撃ち方の数と間隔（`NWayPattern.wayCount, spreadAngle` / `ParallelPattern.count, spacing`）、`ChargeEffect` の数値フィールド、MovePath.path / PlaceAlongPath.path, spacing, fireDelayFrames である。それ以外のバトルノード・部品のフィールドは通常の値で、パラメータ化できない。
+現状 `Bt*` 型になっているのは、時間・回数（Wait / Delay / Loop / Repeat / IntervalSequence / Parallel.duration、FrameElapsed / BgmReached / BgmSamples）、Calc / Compare の値、`FixedDirection.angle`、撃ち方の数と間隔（`NWayPattern.wayCount, spreadAngle` / `ParallelPattern.count, spacing`）、`ChargeEffect` の数値フィールド、MovePath.path / PlaceAlongPath.path, spacing, fireDelayFrames である。それ以外のバトルノード・部品のフィールドは通常の値で、パラメータ化できない。
 
 例外として、次のアセット参照は `*Param` 欄（Object パラメータ名）で差し替えられる（移動は `Move.motion`（`BtMotion`）が Motion パラメータに結びつく）。値の解決は `ParamObjects.Resolve`（`Parts/ParamObjects.cs`）で、欄が空なら固定値を使う。
 
@@ -322,7 +322,7 @@ Spawn ノードで出す敵は `EnemyPool`（`Runtime/EnemyPool.cs`）で Prefab
 
 パラメータは基本的に **`Setup` 時に 1 回だけ解決される**（各ノードの `OnSetup`）。
 
-例外として、`TreeScope.Set(name, value)` で実行中に値を書き込める。書き込むのは Repeat / Cycle / Loop の `indexParam`（今が何回目か、0 始まり）と Calc の `resultParam` だけ。
+例外として、`TreeScope.Set(name, value)` で実行中に値を書き込める。書き込むのは Repeat / IntervalSequence / Loop の `indexParam`（今が何回目か、0 始まり）と Calc の `resultParam` だけ。
 
 - 書き込んだ値は宣言値より優先される。`bindToParent` で引き継いだパラメータへの書き込みは親スコープへ届く。
 - 書き込んだ値が効くのは、撃つたびに読み直す欄だけ: Calc の `a` / `b`、`FixedDirection` の `angle`。他の欄は `Setup` 時の値のまま。
@@ -424,8 +424,8 @@ BGM と会話はサービス経由で Presenter が直接受ける。
 - リトライは `CheckpointSection` の Section から `resume = true` で再開する。その Section の `skipOnResume` が ON の Scenario は会話を出さず、コマンドだけを順に即実行する（ボス前の会話を飛ばしてもボスは出る）。
 - `Tools/Battle Debug Launcher` は、ステージのツリーを SubTree とボスのツリー（`StartBossPhase` では直前の `SpawnBoss` の `tree`）の中まで展開して表示し、選んだノードから起動する。`DebugRuntimeModelInitializer` には `stageNumber`・`startSection`（Stage 直下の並び順）・`startNodePath`（ルートから選んだノードまでの `Node.Guid` を `,` でつないだもの）・`bossStartHpPercent` を渡す。途中の Section から始めた場合は resume 扱いで会話を飛ばす。
 - 経路は `BattleServices.Jump`（`NodeJump`）がたどる。`Node.Tick` で `OnEnter` の直前に `Arrive` を呼び、直前に着いたノードの子（SubTree / StartBossPhase ならその先のツリーのルート）で Guid が経路と一致すれば先へ進める。選んだノードに着いたら `Jump` は null に戻り、以降は普通に実行する。
-- 経路上の親は `JumpTarget` で経路が続く子から始める: Stage / Sequence / Selector / Cycle はその子の位置から、If / RandomSelect はその子を選び、HpSections はその段階に入る区切りまで HP を下げ、PlayScenario は会話を飛ばしてコマンドだけ流す。Parallel / Loop / Repeat / Delay などは変えない（並ぶ子とのタイミングを保つため）。
-- Sequence / Cycle で飛ばした前の子には `Node.FastForward` を呼び、実行はせずに後のノードが前提にする状態だけ進める。既定は子へ順に呼ぶだけで、Until / Phase / WaitUntil は条件の `FastForward`（BGM の位置）、PlayBgm は BGM の再生、SpawnBoss はボスの登場を行う。If は条件で選ぶ方の子だけに呼ぶ。`StartBossPhase` より後のノードから始めることはできない（警告を出す）。
+- 経路上の親は `JumpTarget` で経路が続く子から始める: Stage / Sequence / Selector / IntervalSequence はその子の位置から、If / RandomSelect はその子を選び、HpSections はその段階に入る区切りまで HP を下げ、PlayScenario は会話を飛ばしてコマンドだけ流す。Parallel / Loop / Repeat / Delay などは変えない（並ぶ子とのタイミングを保つため）。
+- Sequence / IntervalSequence で飛ばした前の子には `Node.FastForward` を呼び、実行はせずに後のノードが前提にする状態だけ進める。既定は子へ順に呼ぶだけで、Until / Phase / WaitUntil は条件の `FastForward`（BGM の位置）、PlayBgm は BGM の再生、SpawnBoss はボスの登場を行う。If は条件で選ぶ方の子だけに呼ぶ。`StartBossPhase` より後のノードから始めることはできない（警告を出す）。
 - `bossStartHpPercent` は経路が `StartBossPhase` を通るときだけ使い、`StartBossPhase` の開始時に設定する。リトライで再開する Section がデバッグ起動した Section と同じなら、もう一度同じ経路・HP から始める。Wave で出る敵・弾のツリーと、`treeParam` で実行時に決まる SubTree の中は選べない。
 
 #### デバッグ起動しやすいツリーの組み方
@@ -435,7 +435,7 @@ BGM と会話はサービス経由で Presenter が直接受ける。
 - フェーズの中身は Sequence / Until / Phase などのノード 1 つにまとめ、コメントを付ける。Launcher はノード 1 つを 1 行で表示し、コメントがあれば `«コメント»` で出すので、フェーズ名で開始位置を選べる。フェーズの中身を親の Sequence に平らに並べると、フェーズの始まりを Wait や発射ノードの並びから探すことになり、フェーズの途中を選びやすい。
 - 何度も使う攻撃は SubTree にする。Launcher は SubTree の中まで展開するので、中のノードからも始められる。1 箇所でしか使わない処理は SubTree にせず、Sequence などでまとめる（`treeParam` で実行時に決まる SubTree の中は選べない）。
 - フェーズの終わりを BGM に合わせるときは、Wait を並べて尺を取るのではなく、Until / Phase の終了条件 `BgmSamples` で書く。飛ばしたフェーズの `FastForward` で BGM をそのフェーズの終わりまで進められるのは `BgmSamples` だけで、Wait などは何もしない。Wait で尺を取ったフェーズを飛ばすと、BGM が前の位置のまま次のフェーズが始まり、弾幕と曲がずれる。
-- フェーズを並べる親は Sequence / Cycle / HpSections / If / RandomSelect にする。経路の途中にある Parallel / Loop / Repeat / Delay は途中から始めない（Parallel の他の子・Loop / Repeat の回数・Delay の待ち時間は最初からになる）ので、フェーズの並びはこれらの外に出す。
+- フェーズを並べる親は Sequence / IntervalSequence / HpSections / If / RandomSelect にする。経路の途中にある Parallel / Loop / Repeat / Delay は途中から始めない（Parallel の他の子・Loop / Repeat の回数・Delay の待ち時間は最初からになる）ので、フェーズの並びはこれらの外に出す。
 
 ## 7. ステージサービス
 
@@ -548,6 +548,7 @@ public abstract class StageServiceDefinition
 - `MotionStep`（定義、`[SerializeReference]`）→ `CreateRunner()` → `MotionRunner`（実行状態）という BT と同じ定義/実行の分離をとる。
 - `MotionSequence` はステップの列を順に実行し、完了したフレームのうちに次のステップを開始する。
 - 時間は **秒** で指定する（BT ノードのフレーム指定と異なる点に注意）。実行時は 1/60 秒ずつ進む。
+- ステップのフィールドを `BtFloat` / `BtVector2` にすると、ツリーのパラメータを参照できる（例: `VertexParabolaMotion` の頂点・揺れ幅・角速度）。`BtMotion.Resolve` が Setup 時に `MotionStep.Bind(scope)` で値を埋めた複製に差し替える。MotionPreset など scope の無い場所では `value` を使う。
 - `MotionPreset`（`Create > Battle > Motion Preset`）はステップ列の共有用アセット。`EaseCurveAsset`（`Create > Battle > Ease Curve`）はカスタム Ease カーブの共有用アセット。
 - 対象は `IMotionBody`。敵/ボスは Transform そのもの (`TransformBody`)、弾は外力補正前の「本来の軌道」。
 

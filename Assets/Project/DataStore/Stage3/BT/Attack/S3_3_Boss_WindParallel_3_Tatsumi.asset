@@ -15,7 +15,33 @@ MonoBehaviour:
   root:
     rid: 8540148069423906890
   detachedNodes: []
-  parameters: []
+  parameters:
+  - name: angularSpeed
+    kind: 0
+    floatValue: 1.7
+    intValue: 0
+    boolValue: 0
+    vector2Value: {x: 0, y: 0}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    bindToParent: 
+  - name: attackTimeOffset
+    kind: 0
+    floatValue: 0.9
+    intValue: 0
+    boolValue: 0
+    vector2Value: {x: 0, y: 0}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    bindToParent: 
   references:
     version: 2
     RefIds:
@@ -27,8 +53,12 @@ MonoBehaviour:
         edgeInset: -0.15
         verticalMargin: 1.4
         lateralOffset: 0
-        angularSpeed: 1.7
-        attackTimeOffset: 0.9
+        angularSpeed:
+          value: 1.7
+          param: angularSpeed
+        attackTimeOffset:
+          value: 0.9
+          param: attackTimeOffset
     - rid: 8540147884263997674
       type: {class: FixedRotation, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
