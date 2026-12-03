@@ -23,9 +23,11 @@ MonoBehaviour:
         loop: 1
         loopCount: 0
         entries:
-        - preset: {fileID: 0}
-          inlineSteps:
-          - rid: 8540147884261901144
+        - motion:
+            source: 1
+            preset: {fileID: 0}
+            steps:
+            - rid: 8540147884261901144
           repeatCount: 1
     - rid: 8540147884261901144
       type: {class: MoveToMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}

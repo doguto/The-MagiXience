@@ -43,16 +43,16 @@ MonoBehaviour:
       steps: []
     bindToParent: 
   - name: motion
-    kind: 4
+    kind: 5
     floatValue: 0
     intValue: 0
     boolValue: 0
     vector2Value: {x: 0, y: 0}
-    objectValue: {fileID: 11400000, guid: f006eeb0979b6a749b024cce56fe8ae6, type: 2}
-    objectType: Project.Scenes.Battle.Scripts.Runtime.Motion.MotionPreset, Presenter
+    objectValue: {fileID: 0}
+    objectType: 
     motionValue:
       source: 0
-      preset: {fileID: 0}
+      preset: {fileID: 11400000, guid: f006eeb0979b6a749b024cce56fe8ae6, type: 2}
       steps: []
     bindToParent: 
   references:
@@ -104,9 +104,12 @@ MonoBehaviour:
           prefab: {fileID: 0}
           prefabParam: 
           damage: 10
-          motionPreset: {fileID: 11400000, guid: f006eeb0979b6a749b024cce56fe8ae6, type: 2}
-          motionPresetParam: motion
-          motion: []
+          motion:
+            value:
+              source: 0
+              preset: {fileID: 11400000, guid: f006eeb0979b6a749b024cce56fe8ae6, type: 2}
+              steps: []
+            param: motion
           range: 0
           lifetime: 0
           affectedByForce: 1

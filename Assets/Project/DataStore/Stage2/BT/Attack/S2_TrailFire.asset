@@ -76,7 +76,7 @@ MonoBehaviour:
       type: {class: Parallel, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: 56c4855d55c04916aefd94eb5f2c6232
-        graphPosition: {x: -110, y: 150}
+        graphPosition: {x: -120, y: 125}
         comment: 
         children:
         - rid: 8540147960821842000
@@ -89,7 +89,7 @@ MonoBehaviour:
       type: {class: MovePath, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: 7b7a39990bcc483c992590c5f8201917
-        graphPosition: {x: -240, y: 300}
+        graphPosition: {x: -289, y: 297}
         comment: 
         path:
           value: {fileID: 0}
@@ -98,7 +98,7 @@ MonoBehaviour:
       type: {class: PlaceAlongPath, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: d62263d179a74a06bf8cc7d7ba746f23
-        graphPosition: {x: 20, y: 300}
+        graphPosition: {x: -9, y: 297}
         comment: 
         path:
           value: {fileID: 0}
@@ -108,10 +108,13 @@ MonoBehaviour:
           prefab: {fileID: 0}
           prefabParam: bullet
           damage: 10
-          motionPreset: {fileID: 0}
-          motionPresetParam: 
           motion:
-          - rid: 8540150000000000023
+            value:
+              source: 1
+              preset: {fileID: 0}
+              steps:
+              - rid: 8540150000000000023
+            param: 
           range: 0
           lifetime: 0
           affectedByForce: 1

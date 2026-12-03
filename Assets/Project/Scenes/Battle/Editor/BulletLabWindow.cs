@@ -188,7 +188,6 @@ namespace Project.Scenes.Battle.Editor
             EditorGUILayout.LabelField("弾", EditorStyles.boldLabel);
             var config = serialized.FindProperty(nameof(bullet));
             var preset = config.FindPropertyRelative(nameof(BulletConfig.preset));
-            var motionPreset = config.FindPropertyRelative(nameof(BulletConfig.motionPreset));
             EditorGUILayout.PropertyField(preset, new GUIContent("見た目など (Preset)"));
             if (preset.objectReferenceValue == null)
             {
@@ -196,11 +195,7 @@ namespace Project.Scenes.Battle.Editor
                 EditorGUILayout.PropertyField(config.FindPropertyRelative(nameof(BulletConfig.range)));
                 EditorGUILayout.PropertyField(config.FindPropertyRelative(nameof(BulletConfig.lifetime)));
             }
-            EditorGUILayout.PropertyField(motionPreset, new GUIContent("移動 (Motion Preset)"));
-            if (motionPreset.objectReferenceValue == null)
-            {
-                EditorGUILayout.PropertyField(config.FindPropertyRelative(nameof(BulletConfig.motion)), new GUIContent("移動"), true);
-            }
+            EditorGUILayout.PropertyField(config.FindPropertyRelative(nameof(BulletConfig.motion)).FindPropertyRelative(nameof(BtMotion.value)), new GUIContent("移動"), true);
             EditorGUILayout.PropertyField(config.FindPropertyRelative(nameof(BulletConfig.behavior)), new GUIContent("弾のツリー"));
             EditorGUILayout.PropertyField(config.FindPropertyRelative(nameof(BulletConfig.overrides)), true);
             EditorGUILayout.PropertyField(config.FindPropertyRelative(nameof(BulletConfig.group)));
@@ -631,7 +626,7 @@ namespace Project.Scenes.Battle.Editor
                 // パラメータで決まる Prefab は Preset より優先されるため、Preset の値を写したうえで外す
                 if (!string.IsNullOrEmpty(config.prefabParam)) config.preset = null;
                 config.prefabParam = "";
-                config.motionPresetParam = "";
+                config.motion.param = "";
                 return config;
             }
             finally

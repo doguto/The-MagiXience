@@ -17,9 +17,7 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
         public BulletEntityPresenter prefab;
         [Tooltip("Prefab の代わりの Object パラメータ")] public string prefabParam;
         [Min(0)] public int damage = 10;
-        [Tooltip("インラインより優先")] public MotionPreset motionPreset;
-        [Tooltip("Motion Preset の代わりの Object パラメータ")] public string motionPresetParam;
-        [SerializeReference, SubclassSelector] public List<MotionStep> motion = new();
+        public BtMotion motion;
         [Tooltip("0 = 無制限")] public float range;
         [Min(0), Tooltip("フレーム。0 = 無制限")] public int lifetime;
         [Tooltip("風など")] public bool affectedByForce = true;
@@ -27,13 +25,15 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
         public List<TreeParameter> overrides = new();
         [Tooltip("合図の宛先グループ")] public string group;
 
-        public IReadOnlyList<MotionStep> Motion => motionPreset != null ? motionPreset.Steps : motion;
+        [NonSerialized] IReadOnlyList<MotionStep> resolvedMotion;
+
+        public IReadOnlyList<MotionStep> Motion => resolvedMotion ?? motion.value?.Steps ?? Array.Empty<MotionStep>();
         public override string ToString()
         {
             var basePrefab = preset != null ? preset.Prefab : prefab;
             var name = !string.IsNullOrEmpty(prefabParam) ? "$" + prefabParam : basePrefab ? basePrefab.name : "(弾未設定)";
-            var motion = !string.IsNullOrEmpty(motionPresetParam) ? "$" + motionPresetParam : MotionStep.Describe(Motion);
-            var text = string.IsNullOrEmpty(motion) ? name : $"{name} ({motion})";
+            var motionText = !string.IsNullOrEmpty(motion.param) ? "$" + motion.param : MotionStep.Describe(Motion);
+            var text = string.IsNullOrEmpty(motionText) ? name : $"{name} ({motionText})";
             return behavior != null ? $"{text} [{behavior.name}]" : text;
         }
 
@@ -41,8 +41,8 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
         public BulletConfig Resolve(TreeScope scope)
         {
             var resolvedPrefab = ResolvePrefab(scope);
-            var resolvedMotion = ResolveMotionPreset(scope);
-            if (preset == null && resolvedPrefab == prefab && resolvedMotion == motionPreset) return this;
+            var bindsMotion = !string.IsNullOrEmpty(motion.param);
+            if (preset == null && resolvedPrefab == prefab && !bindsMotion) return this;
 
             var copy = (BulletConfig)MemberwiseClone();
             if (preset != null)
@@ -53,7 +53,7 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
                 copy.affectedByForce = preset.AffectedByForce;
             }
             copy.prefab = resolvedPrefab;
-            copy.motionPreset = resolvedMotion;
+            if (bindsMotion) copy.resolvedMotion = motion.Resolve(scope);
             return copy;
         }
 
@@ -64,12 +64,6 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
             return p.ObjectValue as BulletEntityPresenter
                 ?? (p.ObjectValue is GameObject go ? go.GetComponent<BulletEntityPresenter>() : null)
                 ?? fallback;
-        }
-
-        MotionPreset ResolveMotionPreset(TreeScope scope)
-        {
-            if (string.IsNullOrEmpty(motionPresetParam) || scope == null || !scope.TryGet(motionPresetParam, out var p)) return motionPreset;
-            return p.ObjectValue as MotionPreset ?? motionPreset;
         }
     }
 }

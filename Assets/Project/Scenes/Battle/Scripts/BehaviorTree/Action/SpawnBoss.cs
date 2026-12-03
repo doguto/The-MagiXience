@@ -10,14 +10,14 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
     {
         [SerializeField, Tooltip("BossEntityPresenter 付き")] GameObject prefab;
         [SerializeField] Vector2 position;
-        [SerializeReference, SubclassSelector, Tooltip("戦闘開始で未完なら終点へ")] List<MotionStep> entrance = new();
+        [SerializeField, Tooltip("戦闘開始で未完なら終点へ")] MotionValue entrance = new();
         [SerializeField, Tooltip("StartBossPhase で開始")] EnemyTreeAsset tree;
 
         public EnemyTreeAsset Tree => tree;
 
         public override string Summary =>
             (prefab ? prefab.name : "(未設定)") + (tree ? $" / {tree.name}" : " / (ツリー未設定)")
-            + (entrance.Count > 0 ? $" / 登場: {MotionStep.Describe(entrance)}" : "");
+            + (entrance.Steps.Count > 0 ? $" / 登場: {entrance.Summary}" : "");
 
         protected override NodeStatus OnTick(BattleContext ctx)
         {
@@ -27,7 +27,7 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
                 Debug.LogWarning("[BehaviorTree] SpawnBoss: BossHost がありません");
                 return NodeStatus.Failure;
             }
-            return host.Spawn(prefab, position, entrance, tree) ? NodeStatus.Success : NodeStatus.Failure;
+            return host.Spawn(prefab, position, entrance.Steps, tree) ? NodeStatus.Success : NodeStatus.Failure;
         }
 
         // 後の StartBossPhase が出ているボスを前提にするため、飛ばしても出しておく

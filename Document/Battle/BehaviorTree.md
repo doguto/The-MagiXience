@@ -134,7 +134,7 @@ BT の適用範囲は次の 3 層である。
 |---|---|
 | `prefab` | `BossEntityPresenter` を持つ Prefab |
 | `position` | 生成位置 |
-| `entrance` | 登場の移動 (`List<MotionStep>`)。戦闘開始時に終わっていなければ終点まで進める |
+| `entrance` | 登場の移動 (`MotionValue`。Preset かカスタム)。戦闘開始時に終わっていなければ終点まで進める |
 | `tree` | ボス自身が実行するツリー。StartBossPhase で動き始める |
 
 ### 3.5 BattleContext
@@ -308,11 +308,10 @@ Spawn ノードで出す敵は `EnemyPool`（`Runtime/EnemyPool.cs`）で Prefab
 | `SubTree.treeParam` | 実行するツリー | 何もしない（Success） |
 | `SetDespawnBehavior.treeParam` | 消えるときのツリー | 消えるときの行動なし |
 | `BulletConfig.prefabParam` | 弾 Prefab | `preset` の Prefab（`preset` が無ければ `prefab`）を使う |
-| `BulletConfig.motionPresetParam` | 弾の `MotionPreset` | `motionPreset` を使う |
 
 ### 5.2 TreeParameter と TreeScope
 
-`TreeParameter` は `name` / `kind`（Float, Int, Bool, Vector2, Object, Motion）/ 各型の値 / `bindToParent` を持つ。Object の宣言は `objectType`（入れられるアセットの型。Parameter 一覧の ▾ で選ぶ）を持ち、値の欄はその型のアセットをフォルダごとにまとめた検索付きドロップダウン（`AssetPicker`）になる。Motion の値（`MotionValue`）は `source`（Preset / Custom）で、Preset なら `MotionPreset` の中身を、Custom ならその場で組んだ `MotionStep` の列を使う。エディタでは「(なし) / カスタム / 全 MotionPreset」を 1 つのドロップダウンで選び、Preset の中身は編集不可で表示する。カスタムを選ぶと Preset の中身を写して編集を始める。
+`TreeParameter` は `name` / `kind`（Float, Int, Bool, Vector2, Object, Motion）/ 各型の値 / `bindToParent` を持つ。Object の宣言は `objectType`（入れられるアセットの型。Parameter 一覧の ▾ で選ぶ）を持ち、値の欄はその型のアセットをフォルダごとにまとめた検索付きドロップダウン（`AssetPicker`）になる。Motion の値（`MotionValue`）は `source`（Preset / Custom）で、Preset なら `MotionPreset` の中身を、Custom ならその場で組んだ `MotionStep` の列を使う。エディタでは「(なし) / カスタム / 全 MotionPreset」を 1 つのドロップダウンで選び、Preset の中身は編集不可で表示する。カスタムを選ぶと Preset の中身を写して編集を始める。移動の欄は全てこの形（`Move.motion` と `BulletConfig.motion` は `BtMotion` で Motion パラメータにも結び付けられる。`LoopMotion` のエントリと `SpawnBoss.entrance` は `MotionValue`）。Tree・`MotionPreset`・`BulletPreset` を参照する欄も同じドロップダウンで選び、Tree なら「開く」で新しい BT エディタのウィンドウに出す。
 
 `TreeScope`（`Core/TreeScope.cs`）は実行中のツリー 1 本分（SubTree ごとに 1 つ）のパラメータの値で、作るときに次を行う。
 

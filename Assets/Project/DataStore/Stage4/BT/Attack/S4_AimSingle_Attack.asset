@@ -23,6 +23,7 @@ MonoBehaviour:
     boolValue: 0
     vector2Value: {x: 0, y: 0}
     objectValue: {fileID: 0}
+    objectType: 
     motionValue:
       source: 0
       preset: {fileID: 0}
@@ -77,9 +78,12 @@ MonoBehaviour:
           prefab: {fileID: 0}
           prefabParam: 
           damage: 10
-          motionPreset: {fileID: 11400000, guid: 85b2d1f8660fb834c9029e399fec3e82, type: 2}
-          motionPresetParam: 
-          motion: []
+          motion:
+            value:
+              source: 0
+              preset: {fileID: 11400000, guid: 85b2d1f8660fb834c9029e399fec3e82, type: 2}
+              steps: []
+            param: 
           range: 0
           lifetime: 0
           affectedByForce: 1

@@ -27,10 +27,10 @@ StageData.asset
                                    │         └─ death  ──► 撃破時のツリー (tree = BombEnemy のとき)
                                    ├─ PlayScenario ノード ──► Stage{N}/Scenario/Stage{N}WayScenario.asset / Stage{N}BossScenario.asset
                                    └─ SpawnBoss ノード ──► ボス Prefab / Stage{N}/BT/Stage/Stage{N}Boss_Tree.asset
-                                        ├─ prefab / spawnPosition / entrance (MotionStep[])
+                                        ├─ prefab / spawnPosition / entrance (MotionValue)
                                         └─ tree ──► Stage{N}/BT/Stage/Stage{N}Boss_Tree.asset
                                                      ├─ SubTree ノード ──► Stage{N}/BT/Attack/*.asset
-                                                     ├─ Move.motion / BulletConfig.motionPreset ──► Stage{N}/BT/Motion/*.asset
+                                                     ├─ Move.motion / BulletConfig.motion ──► Stage{N}/BT/Motion/*.asset
                                                      └─ BulletConfig.preset ──► Stage{N}/BT/Bullet/*.asset (BulletPreset)
 
 BgmData.asset / SeData.asset
@@ -144,7 +144,7 @@ Addressables には「アドレス = アセットパス」で Default Local Grou
 |---|---|---|
 | `prefab` | `GameObject` | ボス Prefab（`BossEntityPresenter` 必須） |
 | `position` | `Vector2` | 生成位置 |
-| `entrance` | `List<MotionStep>` | 登場の移動（秒指定）。戦闘開始時に終わっていなければ終点まで進める |
+| `entrance` | `MotionValue` | 登場の移動（秒指定）。戦闘開始時に終わっていなければ終点まで進める |
 | `tree` | `EnemyTreeAsset` | ボス自身が実行するツリー（`Stage/Stage{N}Boss_Tree`）。StartBossPhase ノードで動き始める |
 
 ### BehaviorTreeAsset（`Commons/BT/Enemy` と `Stage/` `Attack/` `Enemy/`）
@@ -181,7 +181,7 @@ Addressables には「アドレス = アセットパス」で Default Local Grou
 
 - 定義: `Assets/Project/Scenes/Battle/Scripts/Runtime/Motion/MotionPreset.cs`（`Create > Battle > Motion Preset`）
 - `[SerializeReference] List<MotionStep> steps` を持つだけ。時間は秒指定。
-- `Move.motion` と Spawn の `motion` 欄（Preset のとき）、`BulletConfig.motionPreset`、`LoopMotion` のエントリから参照する。
+- 移動の欄（`Move.motion`、Spawn の `motion` 欄、`BulletConfig.motion`、`LoopMotion` のエントリ、`SpawnBoss.entrance`）で Preset を選んだときに参照する。
 
 ### BulletPreset（`Bullet/`）
 

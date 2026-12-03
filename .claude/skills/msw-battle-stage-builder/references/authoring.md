@@ -82,7 +82,7 @@ set(nway, "wayCount", new Project.Scenes.Battle.Scripts.BehaviorTree.BtInt(3));
 set(nway, "spreadAngle", new Project.Scenes.Battle.Scripts.BehaviorTree.BtFloat(20f));
 set(fire, "pattern", nway);   // 撃ち方はノードの種類で決まる。pattern はその種類のパターン
 set(fire, "direction", new Project.Scenes.Battle.Scripts.BehaviorTree.AimDirection());
-// set(fire, "bullet", new Project.Scenes.Battle.Scripts.BehaviorTree.BulletConfig { prefab = ..., damage = 10, motionPreset = ..., lifetime = 0 /* フレーム。0 で無制限 */ });
+// set(fire, "bullet", new Project.Scenes.Battle.Scripts.BehaviorTree.BulletConfig { prefab = ..., damage = 10, motion = /* BtMotion: value(MotionValue) は SerializedProperty で source / preset / steps を設定 */ default, lifetime = 0 /* フレーム。0 で無制限 */ });
 
 var repeat = new Project.Scenes.Battle.Scripts.BehaviorTree.Repeat();
 set(repeat, "count", new Project.Scenes.Battle.Scripts.BehaviorTree.BtInt(0));
