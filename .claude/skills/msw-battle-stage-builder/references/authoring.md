@@ -5,7 +5,6 @@
 | 種類 | 作成メニュー（Project ウィンドウ右クリック → Create） | 置き場所 |
 |---|---|---|
 | `BattleStageAsset` | `Battle/Battle Stage` | `DataStore/Stage{N}/BT/Stage{N}_BT.asset`（1 ステージに 1 つ） |
-| `BossDefinition` | `Battle/Boss Definition` | `DataStore/Stage{N}/BT/Stage{N}_Boss.asset` |
 | `StageTreeAsset`（ステージツリー） | `Battle/Behavior Tree/Stage` | `DataStore/Stage{N}/BT/Stage/Stage{N}_Tree.asset` |
 | `EnemyTreeAsset`（敵・ボスが実行するツリー） | `Battle/Behavior Tree/Enemy` | `DataStore/Stage{N}/BT/Stage/Stage{N}Boss_Tree.asset`（ボス）、`DataStore/Stage{N}/BT/Enemy`（共通ツリーに収まらない敵の専用ツリー） |
 | `CommonTreeAsset`（SubTree で使い回すツリー） | `Battle/Behavior Tree/Common` | `DataStore/Stage{N}/BT/Attack`（攻撃。**攻撃ツリーは必ず Common**）、撃破時のツリー（`Enemy/` の `*_Death` など） |
@@ -18,7 +17,7 @@
 
 - SubTree で参照できるのは Common か、自分と同じ種類のツリーだけ。Common のツリーからは Common だけ。そのため攻撃ツリーを Enemy で作ると、ステージツリーや弾のツリーから使えない。
 - `SetInvincible` / `BossWindCue`（`EnemyActionNode`）は Enemy のツリーにだけ置ける。
-- `Spawn.behavior` / `BossDefinition.tree` / `BossBattle.tree` は Enemy、`BattleStageAsset.tree` は Stage、`BulletConfig.behavior` は Bullet のツリーしか受け付けない。
+- `Spawn.behavior` / `SpawnBoss.tree` は Enemy、`BattleStageAsset.tree` は Stage、`BulletConfig.behavior` は Bullet のツリーしか受け付けない。
 - BT エディタのパレット・検索・ドロップ・貼り付けは種類で絞り込まれ、タイトルに `[Stage]` などの種類が出る。置きたいノードがパレットに無いときは、ツリーの種類を確認する。
 
 命名の目安:
@@ -43,7 +42,7 @@ Inspector で `BehaviorTreeAsset` を直接触るより、エディタの方が�
 
 1. ルートに `Stage`、その子に `Section` を道中・ボスの順に置く。Section の `label` と `situation`（Way / Boss）を設定する。
 2. 道中の Section の下に `Sequence[ PlayBgm(BattleWay), Wave..., Wait 120 ]` を置く。Wave の `entries` に出現フレームと Spawn の内容を並べ、`until` に `NoActiveEnemies` などを入れる。雑魚の Spawn は Behavior に `Commons/BT/Enemy` を指定し、`Motion Preset` に移動（`Motion/` の MotionPreset）を、`Attack` に攻撃ツリーを、`Death` に撃破時のツリー（任意）を入れる。
-3. ボスの Section の下に `Sequence[ PlayScenario, BossBattle, Wait 120, PlayScenario ]` を置く。
+3. ボスの Section の下に `Sequence[ PlayScenario, StartBossPhase, Wait 120, PlayScenario ]` を置く。
 4. 1 つ目の PlayScenario にボス前の会話を設定し、ノードを右クリック →「会話のコマンドから OnCommand を作る」で OnCommand を作る。`SpawnBoss` の下に `SpawnBoss`（`Stage{N}_Boss` を指定）、`PlayBossBgm` の下に `PlayBgm(BattleBoss)` を繋ぐ。
 5. 2 つ目の PlayScenario に撃破後の会話を設定し、`skipOnResume` と `restorePlayerControl` を OFF にする。
 6. PlayScenario ノードの要約欄に ⚠ が出ていないことを確認する（コマンドと OnCommand の過不足）。

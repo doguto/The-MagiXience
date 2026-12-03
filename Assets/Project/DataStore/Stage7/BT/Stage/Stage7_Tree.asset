@@ -79,7 +79,11 @@ MonoBehaviour:
         guid: a2b25162b24044ce9f43c75682e4af7f
         graphPosition: {x: 0, y: 0}
         comment: 
-        boss: {fileID: 11400000, guid: e766997414a43b248a84ef90c4b99f98, type: 2}
+        prefab: {fileID: 5806677969891141097, guid: 1594099808546e94fa8380c1b5935f1a, type: 3}
+        position: {x: 10, y: 0}
+        entrance:
+        - rid: 4780115880508653649
+        tree: {fileID: 11400000, guid: 3fbb9f958db69ec4f8df06b68877eeeb, type: 2}
     - rid: 78022502851543123
       type: {class: PlayScenario, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -98,12 +102,11 @@ MonoBehaviour:
         comment: 
         bgm: 4
     - rid: 78022502851543125
-      type: {class: BossBattle, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      type: {class: StartBossPhase, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: 0f272a7f20ab46309d826c8cf3fc5b41
         graphPosition: {x: 0, y: 0}
         comment: 
-        tree: {fileID: 0}
     - rid: 78022502851543126
       type: {class: Wait, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -119,7 +122,11 @@ MonoBehaviour:
         guid: 7b303b55b96b478985fae1cf386c5fb8
         graphPosition: {x: 0, y: 0}
         comment: 
-        boss: {fileID: 11400000, guid: 85243f5ad0531f24e9cc315938a646e1, type: 2}
+        prefab: {fileID: 5806677969891141097, guid: 1594099808546e94fa8380c1b5935f1a, type: 3}
+        position: {x: 10, y: 0}
+        entrance:
+        - rid: 4780115880508653650
+        tree: {fileID: 11400000, guid: 8dfce61982abaec46b3f09861c368f34, type: 2}
     - rid: 78022502851543128
       type: {class: PlayScenario, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -138,12 +145,11 @@ MonoBehaviour:
         comment: 
         bgm: 5
     - rid: 78022502851543130
-      type: {class: BossBattle, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      type: {class: StartBossPhase, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: b691beabcc3540a380f8384cbad0e2dd
         graphPosition: {x: 0, y: 0}
         comment: 
-        tree: {fileID: 0}
     - rid: 78022502851543131
       type: {class: Wait, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -153,3 +159,33 @@ MonoBehaviour:
         frames:
           value: 120
           param: 
+    - rid: 4780115880508653649
+      type: {class: MoveToMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
+      data:
+        targetOffset: {x: 3.7, y: 0, z: 0}
+        isRelative: 0
+        duration: 2
+        ease:
+          easeValue: 6
+          customCurve:
+            serializedVersion: 2
+            m_Curve: []
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+          curvePreset: {fileID: 0}
+    - rid: 4780115880508653650
+      type: {class: MoveToMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
+      data:
+        targetOffset: {x: 3.7, y: 0, z: 0}
+        isRelative: 0
+        duration: 2
+        ease:
+          easeValue: 6
+          customCurve:
+            serializedVersion: 2
+            m_Curve: []
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+          curvePreset: {fileID: 0}

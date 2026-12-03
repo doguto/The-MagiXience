@@ -20,7 +20,7 @@
 | Decorator | `Scripts/BehaviorTree/Decorator/<型名>.cs` |
 | 条件 | `Scripts/BehaviorTree/Condition/<型名>.cs` |
 | Action | `Scripts/BehaviorTree/Action/<型名>.cs` |
-| 部品 (ShotPattern / DirectionSource / BulletConfig / BossDefinition など) | `Scripts/BehaviorTree/Parts/<型名>.cs` |
+| 部品 (ShotPattern / DirectionSource / BulletConfig など) | `Scripts/BehaviorTree/Parts/<型名>.cs` |
 | MotionStep | `Scripts/Runtime/Motion/<型名>.cs` |
 
 1 ファイルに 1 型。1 つの型からしか使われない enum などの付属型だけ、その型のファイルに同居させる。

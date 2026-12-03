@@ -477,7 +477,7 @@ StageData
        services[]  -> StageContext (ステージサービス: 風など)
        tree        -> BehaviorTreeRunner (ステージツリー。Section "Way" / "Boss")
                        Spawn     -> EnemyAgent (雑魚に付与。通常は共通ツリー Commons/BT/Enemy)
-                       SpawnBoss -> BossDefinition.tree -> EnemyAgent (ボスに付与し、ボス自身がツリーを実行)
+                       SpawnBoss.tree -> EnemyAgent (ボスに付与し、ボス自身がツリーを実行)
   -> BattleFlow / BattleWorld (固定 60fps のフレームで全ツリーと弾を進める)
 ```
 
