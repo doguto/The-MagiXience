@@ -24,12 +24,6 @@ MonoBehaviour:
     - rid: 1000
       type: {class: NoActiveEnemies, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data: 
-    - rid: 1002
-      type: {class: AllEnemiesXBelow, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        x:
-          value: -1
-          param: 
     - rid: 4780115867054112841
       type: {class: Parallel, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -70,6 +64,27 @@ MonoBehaviour:
             rid: 8540147960821842249
         until:
           rid: 1000
+    - rid: 4780115880508653641
+      type: {class: NoActiveEnemies, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data: 
+    - rid: 4780115880508653642
+      type: {class: AllEnemiesXBelow, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        x:
+          value: -1
+          param: 
+    - rid: 4780115880508653643
+      type: {class: AllEnemiesXBelow, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        x:
+          value: -1
+          param: 
+    - rid: 4780115880508653644
+      type: {class: AllEnemiesXBelow, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        x:
+          value: -1
+          param: 
     - rid: 8540147960821842139
       type: {class: Stage, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -1501,9 +1516,6 @@ MonoBehaviour:
       type: {class: SingleLayout, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         offset: {x: 0, y: 0}
-    - rid: 8540147960821842279
-      type: {class: NoActiveEnemies, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data: 
     - rid: 8540147960821842280
       type: {class: SingleLayout, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -1528,9 +1540,6 @@ MonoBehaviour:
       type: {class: SingleLayout, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         offset: {x: 0, y: 0}
-    - rid: 8540147960821842286
-      type: {class: NoActiveEnemies, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data: 
     - rid: 8540147960821842287
       type: {class: SingleLayout, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -1555,9 +1564,6 @@ MonoBehaviour:
       type: {class: SingleLayout, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         offset: {x: 0, y: 0}
-    - rid: 8540147960821842293
-      type: {class: NoActiveEnemies, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data: 
     - rid: 8540147960821842294
       type: {class: SingleLayout, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -1727,7 +1733,7 @@ MonoBehaviour:
           spawn:
             rid: 8540147960821842197
         until:
-          rid: 8540147960821842279
+          rid: 4780115880508653644
     - rid: 8540147960821842803
       type: {class: Wave, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -1754,7 +1760,7 @@ MonoBehaviour:
           spawn:
             rid: 8540147960821842209
         until:
-          rid: 8540147960821842286
+          rid: 4780115880508653643
     - rid: 8540147960821842804
       type: {class: Wave, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -1781,7 +1787,7 @@ MonoBehaviour:
           spawn:
             rid: 8540147960821842221
         until:
-          rid: 8540147960821842293
+          rid: 4780115880508653642
     - rid: 8540147960821842805
       type: {class: Wave, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -1823,4 +1829,4 @@ MonoBehaviour:
           spawn:
             rid: 8540147960821842252
         until:
-          rid: 1002
+          rid: 4780115880508653641
