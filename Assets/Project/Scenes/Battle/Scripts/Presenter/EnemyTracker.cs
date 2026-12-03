@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UniRx;
 using UnityEngine;
 using Project.Scenes.Battle.Scripts.Model;
@@ -11,15 +12,24 @@ namespace Project.Scenes.Battle.Scripts.Presenter
         readonly Subject<Unit> enemySpawned = new();
         readonly Subject<Unit> enemyRemoved = new();
         readonly CompositeDisposable disposables = new();
-        int activeCount;
+        readonly List<EnemyEntityPresenter> activeEnemies = new();
 
         public IObservable<Unit> OnEnemySpawned => enemySpawned;
         public IObservable<Unit> OnEnemyRemoved => enemyRemoved;
-        public int ActiveEnemyCount => activeCount;
+        public int ActiveEnemyCount => activeEnemies.Count;
+
+        public bool AllEnemiesXBelow(float x)
+        {
+            foreach (var enemy in activeEnemies)
+            {
+                if (enemy.transform.position.x > x) return false;
+            }
+            return true;
+        }
 
         public void RegisterEnemy(EnemyEntityPresenter enemy)
         {
-            activeCount++;
+            activeEnemies.Add(enemy);
             enemySpawned.OnNext(Unit.Default);
 
             // プールで使い回す敵は破棄されないので、「場から消えた」通知で数える。
@@ -29,7 +39,7 @@ namespace Project.Scenes.Battle.Scripts.Presenter
                 .Take(1)
                 .Subscribe(_ =>
                 {
-                    activeCount--;
+                    activeEnemies.Remove(enemy);
                     enemyRemoved.OnNext(Unit.Default);
                     if (subscription != null) disposables.Remove(subscription);
                 });

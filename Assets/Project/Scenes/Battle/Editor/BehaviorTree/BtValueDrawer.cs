@@ -67,47 +67,11 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
 
             void Bind(string name)
             {
-                so.Update();
-                Prop().FindPropertyRelative("param").stringValue = name ?? "";
-                so.ApplyModifiedProperties();
+                SetParam(so, path, name);
                 Refresh();
             }
 
-            menuButton.clicked += () =>
-            {
-                so.Update();
-                var menu = new GenericMenu();
-                var current = CurrentParam();
-                menu.AddItem(new GUIContent("固定値を使う"), string.IsNullOrEmpty(current), () => Bind(""));
-                menu.AddSeparator("");
-
-                var any = false;
-                foreach (var p in ParameterUtility.Parameters(so))
-                {
-                    var name = p.FindPropertyRelative("name").stringValue;
-                    var kind = (TreeParameterKind)p.FindPropertyRelative("kind").enumValueIndex;
-                    if (!accepted.Contains(kind) || string.IsNullOrEmpty(name)) continue;
-                    any = true;
-                    menu.AddItem(new GUIContent($"{name}    ({ParameterUtility.KindLabel(kind)})"), name == current, () => Bind(name));
-                }
-                if (!any) menu.AddDisabledItem(new GUIContent("(型が合うパラメータがありません)"));
-
-                if (accepted.Length > 0 && so.FindProperty("parameters") != null)
-                {
-                    menu.AddSeparator("");
-                    menu.AddItem(new GUIContent("今の値で新しいパラメータを作成"), false, () =>
-                    {
-                        so.Update();
-                        var created = ParameterUtility.Add(so, property.name, accepted[0]);
-                        ParameterUtility.CopyValue(Prop().FindPropertyRelative("value"), created, accepted[0]);
-                        var createdName = created.FindPropertyRelative("name").stringValue;
-                        Prop().FindPropertyRelative("param").stringValue = createdName;
-                        so.ApplyModifiedProperties();
-                        Refresh();
-                    });
-                }
-                menu.DropDown(menuButton.worldBound);
-            };
+            menuButton.clicked += () => ShowMenu(menuButton.worldBound, so, path, accepted, Refresh);
 
             row.RegisterCallback<DragUpdatedEvent>(e =>
             {
@@ -132,6 +96,86 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
             row.TrackPropertyValue(property, _ => Refresh());
             Refresh();
             return row;
+        }
+
+        // SubclassSelector の中身 (条件など) は IMGUI で描かれ、CreatePropertyGUI が使われないため
+        public override float GetPropertyHeight(SerializedProperty property, GUIContent label) =>
+            string.IsNullOrEmpty(property.FindPropertyRelative("param").stringValue)
+                ? EditorGUI.GetPropertyHeight(property.FindPropertyRelative("value"), label, true)
+                : EditorGUIUtility.singleLineHeight;
+
+        public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
+        {
+            const float menuWidth = 20f;
+            var fieldRect = new Rect(position) { width = position.width - menuWidth - 2f };
+            var menuRect = new Rect(position.xMax - menuWidth, position.y, menuWidth, EditorGUIUtility.singleLineHeight);
+            var param = property.FindPropertyRelative("param").stringValue;
+
+            label = EditorGUI.BeginProperty(position, label, property);
+            if (string.IsNullOrEmpty(param))
+            {
+                EditorGUI.PropertyField(fieldRect, property.FindPropertyRelative("value"), label, true);
+            }
+            else
+            {
+                EditorGUI.LabelField(fieldRect, label, new GUIContent("$" + param), EditorStyles.helpBox);
+            }
+
+            if (GUI.Button(menuRect, new GUIContent("▾", "パラメータに結びつける"), EditorStyles.miniButton))
+            {
+                ShowMenu(menuRect, property.serializedObject, property.propertyPath, ParameterUtility.AcceptedKinds(ValueType()), null);
+            }
+            EditorGUI.EndProperty();
+        }
+
+        static void SetParam(SerializedObject so, string path, string name)
+        {
+            so.Update();
+            so.FindProperty(path).FindPropertyRelative("param").stringValue = name ?? "";
+            so.ApplyModifiedProperties();
+        }
+
+        static void ShowMenu(Rect rect, SerializedObject so, string path, TreeParameterKind[] accepted, Action onChanged)
+        {
+            void Bind(string name)
+            {
+                SetParam(so, path, name);
+                onChanged?.Invoke();
+            }
+
+            so.Update();
+            var property = so.FindProperty(path);
+            var menu = new GenericMenu();
+            var current = property.FindPropertyRelative("param").stringValue;
+            menu.AddItem(new GUIContent("固定値を使う"), string.IsNullOrEmpty(current), () => Bind(""));
+            menu.AddSeparator("");
+
+            var any = false;
+            foreach (var p in ParameterUtility.Parameters(so))
+            {
+                var name = p.FindPropertyRelative("name").stringValue;
+                var kind = (TreeParameterKind)p.FindPropertyRelative("kind").enumValueIndex;
+                if (!accepted.Contains(kind) || string.IsNullOrEmpty(name)) continue;
+                any = true;
+                menu.AddItem(new GUIContent($"{name}    ({ParameterUtility.KindLabel(kind)})"), name == current, () => Bind(name));
+            }
+            if (!any) menu.AddDisabledItem(new GUIContent("(型が合うパラメータがありません)"));
+
+            if (accepted.Length > 0 && so.FindProperty("parameters") != null)
+            {
+                var baseName = property.name;
+                menu.AddSeparator("");
+                menu.AddItem(new GUIContent("今の値で新しいパラメータを作成"), false, () =>
+                {
+                    so.Update();
+                    var created = ParameterUtility.Add(so, baseName, accepted[0]);
+                    ParameterUtility.CopyValue(so.FindProperty(path).FindPropertyRelative("value"), created, accepted[0]);
+                    so.FindProperty(path).FindPropertyRelative("param").stringValue = created.FindPropertyRelative("name").stringValue;
+                    so.ApplyModifiedProperties();
+                    onChanged?.Invoke();
+                });
+            }
+            menu.DropDown(rect);
         }
 
         Type ValueType()
