@@ -173,6 +173,7 @@ Until / CheckCondition / WaitUntil の `condition` に設定する。
 | `FrameElapsed` | `frames` ($ 可, f) | Reset（Until などの開始）からの経過フレーム ≧ frames |
 | `Compare` | `a` ($ 可)、`op`（≧ > ≦ < = ≠）、`b` ($ 可) | `a op b`。パラメータは判定のたびに読み直す |
 | `Signaled` | `key` | このフレームに自分（`Self`）へ合図 `key` が届いた（SendSignal）。届いたフレームに判定されなかった合図は受け取れない。`Self` が無ければ不成立 |
+| `AllEnemiesXBelow` | `x` ($ 可) | 場にいる敵（Spawn の `tracked` がオン）全ての x 座標（ワールド）≦ x。敵がいなければ成立。Wave の `until` では全部出したあとに判定する |
 | `And` | `conditions` | 全て成立（空なら成立） |
 | `Or` | `conditions` | どれか成立（空なら不成立） |
 | `Not` | `condition` | 中の条件が不成立（未設定なら成立） |

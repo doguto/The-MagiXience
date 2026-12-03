@@ -22,6 +22,8 @@ namespace Project.Scenes.Battle.Scripts.Runtime
 
         public int ActiveEnemyCount => tracker != null ? tracker.ActiveEnemyCount : 0;
 
+        public bool AllEnemiesXBelow(float x) => tracker == null || tracker.AllEnemiesXBelow(x);
+
         public GameObject Spawn(in EnemySpawn spawn)
         {
             if (spawn.Prefab == null)

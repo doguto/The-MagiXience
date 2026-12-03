@@ -21,6 +21,70 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+    - rid: 1000
+      type: {class: NoActiveEnemies, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data: 
+    - rid: 4780115867054112841
+      type: {class: Parallel, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 699c322da26140eab8245ad9ec5c8a37
+        graphPosition: {x: -120, y: 619}
+        comment: 2_Phase8
+        children:
+        - rid: 8540147960821842805
+        - rid: 4780115867054112842
+        policy: 0
+        duration:
+          value: 0
+          param: 
+    - rid: 4780115867054112842
+      type: {class: Wave, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 422e69acf0bb4110b3b3f9aed7ac2faa
+        graphPosition: {x: 20, y: 790}
+        comment: "\u4E0A\u4E0B\u304B\u3089 3line"
+        entries:
+        - frame: 60
+          spawn:
+            rid: 8540147960821842225
+        - frame: 180
+          spawn:
+            rid: 8540147960821842230
+        - frame: 300
+          spawn:
+            rid: 8540147960821842232
+        - frame: 660
+          spawn:
+            rid: 8540147960821842241
+        - frame: 780
+          spawn:
+            rid: 8540147960821842245
+        - frame: 900
+          spawn:
+            rid: 8540147960821842249
+        until:
+          rid: 1000
+    - rid: 4780115880508653641
+      type: {class: NoActiveEnemies, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data: 
+    - rid: 4780115880508653642
+      type: {class: AllEnemiesXBelow, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        x:
+          value: -1
+          param: 
+    - rid: 4780115880508653643
+      type: {class: AllEnemiesXBelow, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        x:
+          value: -1
+          param: 
+    - rid: 4780115880508653644
+      type: {class: AllEnemiesXBelow, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        x:
+          value: -1
+          param: 
     - rid: 8540147960821842139
       type: {class: Stage, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -65,7 +129,7 @@ MonoBehaviour:
         - rid: 8540147960821842802
         - rid: 8540147960821842803
         - rid: 8540147960821842804
-        - rid: 8540147960821842805
+        - rid: 4780115867054112841
         - rid: 8540147960821842146
     - rid: 8540147960821842143
       type: {class: Sequence, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
@@ -1452,9 +1516,6 @@ MonoBehaviour:
       type: {class: SingleLayout, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         offset: {x: 0, y: 0}
-    - rid: 8540147960821842279
-      type: {class: NoActiveEnemies, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data: 
     - rid: 8540147960821842280
       type: {class: SingleLayout, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -1479,9 +1540,6 @@ MonoBehaviour:
       type: {class: SingleLayout, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         offset: {x: 0, y: 0}
-    - rid: 8540147960821842286
-      type: {class: NoActiveEnemies, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data: 
     - rid: 8540147960821842287
       type: {class: SingleLayout, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -1506,9 +1564,6 @@ MonoBehaviour:
       type: {class: SingleLayout, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         offset: {x: 0, y: 0}
-    - rid: 8540147960821842293
-      type: {class: NoActiveEnemies, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data: 
     - rid: 8540147960821842294
       type: {class: SingleLayout, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -1577,9 +1632,6 @@ MonoBehaviour:
       type: {class: SingleLayout, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         offset: {x: 0, y: 0}
-    - rid: 8540147960821842311
-      type: {class: NoActiveEnemies, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data: 
     - rid: 8540147960821842798
       type: {class: Wave, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -1681,7 +1733,7 @@ MonoBehaviour:
           spawn:
             rid: 8540147960821842197
         until:
-          rid: 8540147960821842279
+          rid: 4780115880508653644
     - rid: 8540147960821842803
       type: {class: Wave, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -1708,7 +1760,7 @@ MonoBehaviour:
           spawn:
             rid: 8540147960821842209
         until:
-          rid: 8540147960821842286
+          rid: 4780115880508653643
     - rid: 8540147960821842804
       type: {class: Wave, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -1735,32 +1787,23 @@ MonoBehaviour:
           spawn:
             rid: 8540147960821842221
         until:
-          rid: 8540147960821842293
+          rid: 4780115880508653642
     - rid: 8540147960821842805
       type: {class: Wave, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: 6b1f7fd67db34ac5b54e995f4fd63848
-        graphPosition: {x: -120, y: 619}
-        comment: 2_Phase8
+        graphPosition: {x: -260, y: 790}
+        comment: "\u53F3\u304B\u3089"
         entries:
         - frame: 0
           spawn:
             rid: 8540147960821842223
-        - frame: 60
-          spawn:
-            rid: 8540147960821842225
         - frame: 90
           spawn:
             rid: 8540147960821842227
         - frame: 180
           spawn:
             rid: 8540147960821842229
-        - frame: 180
-          spawn:
-            rid: 8540147960821842230
-        - frame: 300
-          spawn:
-            rid: 8540147960821842232
         - frame: 360
           spawn:
             rid: 8540147960821842234
@@ -1773,21 +1816,12 @@ MonoBehaviour:
         - frame: 540
           spawn:
             rid: 8540147960821842239
-        - frame: 660
-          spawn:
-            rid: 8540147960821842241
         - frame: 720
           spawn:
             rid: 8540147960821842243
-        - frame: 780
-          spawn:
-            rid: 8540147960821842245
         - frame: 810
           spawn:
             rid: 8540147960821842247
-        - frame: 900
-          spawn:
-            rid: 8540147960821842249
         - frame: 900
           spawn:
             rid: 8540147960821842250
@@ -1795,4 +1829,4 @@ MonoBehaviour:
           spawn:
             rid: 8540147960821842252
         until:
-          rid: 8540147960821842311
+          rid: 4780115880508653641
