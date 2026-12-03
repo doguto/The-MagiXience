@@ -19,6 +19,35 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 4780115886293123177
+      type: {class: Wave, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 9a352cc1d0884fcbb5f1f3c3d9e654c7
+        graphPosition: {x: -280, y: 938}
+        comment: 
+        entries:
+        - frame: 15
+          spawn:
+            rid: 8540147884264521943
+        - frame: 15
+          spawn:
+            rid: 8540147884264521944
+        - frame: 15
+          spawn:
+            rid: 8540147884264521945
+        - frame: 536
+          spawn:
+            rid: 8540147884264521947
+        - frame: 1034
+          spawn:
+            rid: 8540147884264521946
+        - frame: 1058
+          spawn:
+            rid: 8540147884264521948
+        until:
+          rid: -2
     - rid: 8540147884264521910
       type: {class: Loop, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -1419,52 +1448,7 @@ MonoBehaviour:
         comment: 
         children:
         - rid: 8540147884264521934
-        - rid: 8540147886565097743
-        - rid: 8540147884264521943
-        - rid: 8540147884264521944
-        - rid: 8540147884264521945
-        - rid: 8540147886565097744
-        - rid: 8540147884264521947
-        - rid: 8540147886565097745
-        - rid: 8540147884264521946
-        - rid: 8540147886565097746
-        - rid: 8540147884264521948
-    - rid: 8540147886565097743
-      type: {class: Wait, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        guid: a83b0a40de9f4417ae0fbb4a48680c53
-        graphPosition: {x: -280, y: 938}
-        comment: 
-        frames:
-          value: 15
-          param: 
-    - rid: 8540147886565097744
-      type: {class: Wait, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        guid: 026ba0a569fb48ce9d5b4df53bae421d
-        graphPosition: {x: 1193, y: 938}
-        comment: 
-        frames:
-          value: 521
-          param: 
-    - rid: 8540147886565097745
-      type: {class: Wait, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        guid: 6502d7f935544e2ea547b5bd6eb99881
-        graphPosition: {x: 1872, y: 938}
-        comment: 
-        frames:
-          value: 498
-          param: 
-    - rid: 8540147886565097746
-      type: {class: Wait, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        guid: 50035b8a08b9498a8e717ea102578cdf
-        graphPosition: {x: 2551, y: 938}
-        comment: 
-        frames:
-          value: 24
-          param: 
+        - rid: 4780115886293123177
     - rid: 8540147886565097747
       type: {class: Sequence, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -1889,7 +1873,7 @@ MonoBehaviour:
           param: 
         indexParam: 
     - rid: 8540152000000000002
-      type: {class: Cycle, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      type: {class: IntervalSequence, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: 4c44c53b11214163be3e527abbd4a3fa
         graphPosition: {x: 92, y: 1804}
@@ -1907,7 +1891,7 @@ MonoBehaviour:
           param: 
         indexParam: 
     - rid: 8540153000000000000
-      type: {class: Cycle, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      type: {class: IntervalSequence, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: 8baa61db96784cb79fecf0e281f8b1d1
         graphPosition: {x: -1432, y: 1634}
@@ -1924,7 +1908,7 @@ MonoBehaviour:
           param: 
         indexParam: 
     - rid: 8540153000000000001
-      type: {class: Cycle, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      type: {class: IntervalSequence, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: fd7f7c24de53462b96eb77d646f16474
         graphPosition: {x: -4782, y: 1634}
@@ -1941,7 +1925,7 @@ MonoBehaviour:
           param: 
         indexParam: 
     - rid: 8540153000000000002
-      type: {class: Cycle, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      type: {class: IntervalSequence, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: 7637bf31ed534e59b66bde26decc02ae
         graphPosition: {x: -3306, y: 1634}
