@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Project.Scenes.Battle.Scripts.BehaviorTree
 {
-    [Serializable, NodeInfo("経路 (Trail Path) に沿ってこの敵を等速で動かす。移動が終わると完了", "Action/Move")]
+    [Serializable, NodeInfo("経路に沿って等速", "Action/Move")]
     public sealed class MovePath : ActionNode
     {
         [SerializeField] BtObject<TrailPath> path;

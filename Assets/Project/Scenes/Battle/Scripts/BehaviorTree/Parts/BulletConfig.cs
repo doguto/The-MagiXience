@@ -13,19 +13,19 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
     [Serializable]
     public sealed class BulletConfig
     {
-        [Tooltip("指定すると Prefab・ダメージ・飛距離・寿命・外力はこちらの値を使う")] public BulletPreset preset;
+        [Tooltip("Prefab・ダメージ・飛距離・寿命・外力を代わりに使う")] public BulletPreset preset;
         public BulletEntityPresenter prefab;
-        [Tooltip("ツリーの Object パラメータ名。指定すると Prefab の代わりにその値を使う")] public string prefabParam;
+        [Tooltip("Prefab の代わりの Object パラメータ")] public string prefabParam;
         [Min(0)] public int damage = 10;
-        [Tooltip("指定するとインラインの移動より優先")] public MotionPreset motionPreset;
-        [Tooltip("ツリーの Object パラメータ名。指定すると Motion Preset の代わりにその値を使う")] public string motionPresetParam;
+        [Tooltip("インラインより優先")] public MotionPreset motionPreset;
+        [Tooltip("Motion Preset の代わりの Object パラメータ")] public string motionPresetParam;
         [SerializeReference, SubclassSelector] public List<MotionStep> motion = new();
-        [Tooltip("飛距離の上限。0 で無制限")] public float range;
-        [Min(0), Tooltip("消えるまでのフレーム数。0 で無制限")] public int lifetime;
-        [Tooltip("ステージの外力 (IBulletForce) を受ける")] public bool affectedByForce = true;
-        [Tooltip("弾を動かすツリー。未指定なら移動を実行するだけ (移動はツリーの MoveSelf が実行する)")] public BulletTreeAsset behavior;
+        [Tooltip("0 = 無制限")] public float range;
+        [Min(0), Tooltip("フレーム。0 = 無制限")] public int lifetime;
+        [Tooltip("風など")] public bool affectedByForce = true;
+        [Tooltip("空 = 移動だけ")] public BulletTreeAsset behavior;
         public List<TreeParameter> overrides = new();
-        [Tooltip("合図の宛先「グループ」で使う名前。空ならグループに入らない")] public string group;
+        [Tooltip("合図の宛先グループ")] public string group;
 
         public IReadOnlyList<MotionStep> Motion => motionPreset != null ? motionPreset.Steps : motion;
         public override string ToString()

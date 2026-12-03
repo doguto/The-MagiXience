@@ -6,7 +6,7 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
     [Serializable]
     public sealed class BgmReached : Condition
     {
-        [SerializeField, Tooltip("BGM の再生位置(秒)。ループを含む累計時刻で判定する")] BtFloat seconds;
+        [SerializeField, Tooltip("ループ込みの累計秒")] BtFloat seconds;
 
         [NonSerialized] float target;
 

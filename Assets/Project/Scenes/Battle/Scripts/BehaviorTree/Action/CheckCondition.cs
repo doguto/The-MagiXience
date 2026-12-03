@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Project.Scenes.Battle.Scripts.BehaviorTree
 {
-    [Serializable, NodeInfo("条件を判定し、成立なら Success・不成立なら Failure")]
+    [Serializable, NodeInfo("成立で Success")]
     public sealed class CheckCondition : ActionNode
     {
         [SerializeReference, SubclassSelector] Condition condition;

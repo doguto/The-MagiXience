@@ -44,9 +44,14 @@ namespace Project.Scenes.Battle.Scripts.Runtime
 
             var enemy = instance.GetComponent<EnemyEntityPresenter>();
             // 敵はツリーが無くても EnemyAgent が消えるかを判定するので必ず付ける
-            if (spawn.Behavior != null || enemy != null) EnemyAgent.Attach(instance, world, spawn.Behavior, spawn.Overrides, spawn.Motion, spawn.Owner, spawn.Group);
+            if (spawn.Behavior != null || enemy != null)
+            {
+                var agent = EnemyAgent.Attach(instance, world, spawn.Behavior, spawn.Overrides, spawn.Owner);
+                // 位置や向きをツリーが決めるため、出したフレームのうちに最初の Tick を済ませて描画に間に合わせる
+                if (spawn.Behavior != null) agent.TickNow();
+            }
 
-            if (enemy != null && spawn.Tracked && tracker != null)
+            if (enemy != null && enemy.Tracked && tracker != null)
             {
                 tracker.RegisterEnemy(enemy);
             }

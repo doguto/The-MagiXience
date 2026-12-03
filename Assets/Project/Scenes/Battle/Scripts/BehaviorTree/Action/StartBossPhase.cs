@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Project.Scenes.Battle.Scripts.BehaviorTree
 {
-    [Serializable, NodeInfo("SpawnBoss で出したボスのツリーを動かして戦闘を始め、撃破演出が終わるまで待つ", "Action/Boss")]
+    [Serializable, NodeInfo("撃破演出まで待つ", "Action/Boss")]
     public sealed class StartBossPhase : ActionNode
     {
         [NonSerialized] bool started;

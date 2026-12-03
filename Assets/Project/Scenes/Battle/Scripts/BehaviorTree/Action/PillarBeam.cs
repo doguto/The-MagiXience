@@ -7,21 +7,21 @@ using UnityEngine;
 namespace Project.Scenes.Battle.Scripts.BehaviorTree
 {
     // 弾を飛ばすのではなく、向きに沿って手前から順に置いていく。位置・向きは開始時に 1 回だけ決める
-    [Serializable, NodeInfo("指定した向きへ、動かない弾 (火柱など) を一定の速さで順に生やし、最後にまとめて消す。予測線は WarningLine で包んで出す", "Action/Attack")]
+    [Serializable, NodeInfo("動かない弾を順に生やす", "Action/Attack")]
     public sealed class PillarBeam : ActionNode, IBeam
     {
-        [SerializeField, Tooltip("Self: 撃つ敵の位置 + Position (狙いを決めた時点の位置で固定) / World: Position をワールド座標として使う")]
+        [SerializeField, Tooltip("Self = 撃つ敵からの相対 (狙った時点で固定)")]
         BeamOrigin origin = BeamOrigin.Self;
         [SerializeField] Vector2 position;
         [SerializeReference, SubclassSelector] DirectionSource direction = new FixedDirection();
-        [SerializeReference, SubclassSelector, Tooltip("ビームの本数と角度")] ShotPattern pattern = new SinglePattern();
+        [SerializeReference, SubclassSelector, Tooltip("本数と角度")] ShotPattern pattern = new SinglePattern();
         [SerializeReference, SubclassSelector] RotationSource rotation = new FixedRotation();
-        [SerializeField, Min(0f), Tooltip("生やす距離と予測線の長さ")] float length = 14f;
-        [SerializeField, Min(0.01f), Tooltip("伸びる速さ (距離/秒)")] float speed = 10f;
-        [SerializeField, Min(0.01f), Tooltip("隣り合う弾の間隔 (距離)")] float spacing = 0.4f;
-        [SerializeField, Min(1), Tooltip("生え終わってから全部まとめて消えるまでのフレーム数 (弾の寿命の代わりに使う)")] int holdFrames = 60;
-        [SerializeField, Tooltip("並べる弾。動かさないので Motion に Wait を入れる (空だと飛んでいく)")] BulletConfig bullet = new();
-        [SerializeField, Tooltip("撃ち始めに 1 回鳴らす")] SeType se;
+        [SerializeField, Min(0f), Tooltip("予測線の長さも兼ねる")] float length = 14f;
+        [SerializeField, Min(0.01f), Tooltip("距離/秒")] float speed = 10f;
+        [SerializeField, Min(0.01f)] float spacing = 0.4f;
+        [SerializeField, Min(1), Tooltip("生え終わってから消えるまで")] int holdFrames = 60;
+        [SerializeField, Tooltip("Motion に Wait を入れる (空だと飛ぶ)")] BulletConfig bullet = new();
+        [SerializeField] SeType se;
 
         [NonSerialized] BulletConfig resolvedBullet;
         [NonSerialized] ShotPattern resolvedPattern;

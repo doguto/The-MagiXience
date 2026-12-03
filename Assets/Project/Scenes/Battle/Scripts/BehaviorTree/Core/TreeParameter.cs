@@ -14,7 +14,9 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
         [SerializeField] bool boolValue;
         [SerializeField] Vector2 vector2Value;
         [SerializeField] UnityEngine.Object objectValue;
-        [SerializeField, Tooltip("空でなければ親ツリーの同名パラメータを引き継ぐ")]
+        [SerializeField] string objectType;
+        [SerializeField] MotionValue motionValue = new();
+        [SerializeField, Tooltip("親ツリーのパラメータ名")]
         string bindToParent;
 
         public string Name => name;
@@ -24,6 +26,8 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
         public bool BoolValue => boolValue;
         public Vector2 Vector2Value => vector2Value;
         public UnityEngine.Object ObjectValue => objectValue;
+        public string ObjectType => objectType;
+        public MotionValue MotionValue => motionValue;
         public string BindToParent => bindToParent;
 
         public TreeParameter() { }

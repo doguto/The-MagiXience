@@ -7,7 +7,7 @@ using UnityEngine;
 namespace Project.Scenes.Battle.Scripts.BehaviorTree
 {
     // バトル開始時は無風
-    [Serializable, NodeInfo("子の実行中だけ風を吹かせる。終わると直前の風に戻る", "Decorator")]
+    [Serializable, NodeInfo("子の実行中だけ風", "Decorator")]
     public sealed class WithWind : DecoratorNode
     {
         [SerializeField] BattleWindSettings wind = new() { enabled = true };

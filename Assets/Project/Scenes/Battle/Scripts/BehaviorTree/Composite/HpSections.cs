@@ -9,20 +9,20 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
 {
     public enum HpSectionSwitch
     {
-        [Tooltip("区切りを下回ったらすぐ次の段階へ")] Immediate,
-        [Tooltip("区切りを下回った後、次の Phase の開始で次の段階へ")] NextPhase,
+        [Tooltip("すぐ進む")] Immediate,
+        [Tooltip("次の Phase 開始で進む")] NextPhase,
     }
 
     // 子が 1 つなら段階が進んでも同じ子を続け、段階は indexParam で子に伝える。子が複数なら段階ごとに子を切り替える
-    [Serializable, NodeInfo("HP の区切りで段階を進める。区切りは HP ゲージにも表示する。子が複数なら段階ごとに子を切り替え (途中の子が先に終われば区切りまで待つ)、最後の子が終われば完了")]
+    [Serializable, NodeInfo("HP の区切りで子を切り替え")]
     public sealed class HpSections : CompositeNode
     {
         [SerializeField] HpTarget target = HpTarget.Self;
-        [SerializeField, Tooltip("区切りの HP (%)。大きい順")] List<float> breaks = new() { 50f };
+        [SerializeField, Tooltip("HP %。大きい順")] List<float> breaks = new() { 50f };
         [SerializeField] HpSectionSwitch switchAt = HpSectionSwitch.Immediate;
-        [SerializeField, ShowWhen(nameof(switchAt), HpSectionSwitch.NextPhase), Tooltip("区切りを下回ってから次の段階に入るまでの被ダメージ倍率")]
+        [SerializeField, ShowWhen(nameof(switchAt), HpSectionSwitch.NextPhase), Tooltip("区切り後、次の段階までの被ダメージ倍率")]
         float pendingDamageScale = 1f;
-        [SerializeField, Tooltip("空でなければ、今の段階 (0 始まり) をこのパラメータに書き込む")] string indexParam;
+        [SerializeField, Tooltip("段階 (0 始まり) を書き込む")] string indexParam;
 
         [NonSerialized] float[] ratios;
         [NonSerialized] EnemyEntityModel model;

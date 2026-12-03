@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace Project.Scenes.Battle.Scripts.BehaviorTree
 {
-    [Serializable, NodeInfo("ステージの区切り。リトライするとこの Section の頭からやり直す。Situation は BGM・背景などシーン側の扱いに使う", "Flow")]
+    [Serializable, NodeInfo("リトライ地点", "Flow")]
     public sealed class Section : DecoratorNode
     {
         [SerializeField] string label;

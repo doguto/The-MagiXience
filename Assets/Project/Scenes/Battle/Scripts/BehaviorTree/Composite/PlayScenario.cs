@@ -10,12 +10,12 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
 {
     // ---------- 会話 ----------
 
-    [Serializable, NodeInfo("会話を流し、終わるまで待つ。会話中のコマンドは同じ名前の OnCommand の子を実行する", "Flow")]
+    [Serializable, NodeInfo("終わるまで待つ", "Flow")]
     public sealed class PlayScenario : CompositeNode
     {
         [SerializeField] ScenarioData scenario;
-        [SerializeField, Tooltip("リトライでこの Section を途中から始めたときは会話を見せず、コマンドだけ実行する")] bool skipOnResume = true;
-        [SerializeField, Tooltip("会話の後に自機の攻撃を戻す。ステージ最後の会話では OFF")] bool restorePlayerControl = true;
+        [SerializeField, Tooltip("途中から再開したらコマンドだけ")] bool skipOnResume = true;
+        [SerializeField, Tooltip("ステージ最後の会話では OFF")] bool restorePlayerControl = true;
 
         [NonSerialized] Dictionary<string, OnCommand> handlers;
         [NonSerialized] List<OnCommand> running;

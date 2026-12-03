@@ -462,6 +462,10 @@ MonoBehaviour:
           boolValue: 0
           vector2Value: {x: 0, y: 0}
           objectValue: {fileID: 0}
+          motionValue:
+            source: 0
+            preset: {fileID: 0}
+            steps: []
           bindToParent: 
         - name: spread
           kind: 0
@@ -470,6 +474,10 @@ MonoBehaviour:
           boolValue: 0
           vector2Value: {x: 0, y: 0}
           objectValue: {fileID: 0}
+          motionValue:
+            source: 0
+            preset: {fileID: 0}
+            steps: []
           bindToParent: 
         - name: count
           kind: 1
@@ -478,6 +486,10 @@ MonoBehaviour:
           boolValue: 0
           vector2Value: {x: 0, y: 0}
           objectValue: {fileID: 0}
+          motionValue:
+            source: 0
+            preset: {fileID: 0}
+            steps: []
           bindToParent: 
         - name: interval
           kind: 1
@@ -486,6 +498,10 @@ MonoBehaviour:
           boolValue: 0
           vector2Value: {x: 0, y: 0}
           objectValue: {fileID: 0}
+          motionValue:
+            source: 0
+            preset: {fileID: 0}
+            steps: []
           bindToParent: 
     - rid: 8540147960821842003
       type: {class: Sequence, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
@@ -555,29 +571,38 @@ MonoBehaviour:
         guid: c4ac6a9f9784447e87d8f891e1433112
         graphPosition: {x: -1154, y: 791}
         comment: MoveUp
-        preset: {fileID: 0}
-        presetParam: 
-        steps:
-        - rid: 8540150000000000026
+        motion:
+          value:
+            source: 1
+            preset: {fileID: 0}
+            steps:
+            - rid: 8540150000000000026
+          param: 
     - rid: 8540147960821842010
       type: {class: Move, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: 83ab46936e38474eb9d6d70f1820be42
         graphPosition: {x: -874, y: 791}
         comment: MoveDown
-        preset: {fileID: 0}
-        presetParam: 
-        steps:
-        - rid: 8540150000000000027
+        motion:
+          value:
+            source: 1
+            preset: {fileID: 0}
+            steps:
+            - rid: 8540150000000000027
+          param: 
     - rid: 8540147960821842011
       type: {class: Move, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: c133656443324219bb440d6b72f42e8e
         graphPosition: {x: -594, y: 791}
         comment: 
-        preset: {fileID: 11400000, guid: 3ac47cdcc956b32448ca38a8ef877296, type: 2}
-        presetParam: 
-        steps: []
+        motion:
+          value:
+            source: 0
+            preset: {fileID: 11400000, guid: 3ac47cdcc956b32448ca38a8ef877296, type: 2}
+            steps: []
+          param: 
     - rid: 8540147960821842012
       type: {class: Wait, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -621,6 +646,10 @@ MonoBehaviour:
           boolValue: 0
           vector2Value: {x: 0, y: 0}
           objectValue: {fileID: 11400000, guid: 33fded87260b7e64c8d2604af502ff84, type: 2}
+          motionValue:
+            source: 0
+            preset: {fileID: 0}
+            steps: []
           bindToParent: 
         - name: bullet
           kind: 4
@@ -629,6 +658,10 @@ MonoBehaviour:
           boolValue: 0
           vector2Value: {x: 0, y: 0}
           objectValue: {fileID: -4487681364143076941, guid: 2f84b37d6bc0e69478aaeead72a2ca4f, type: 3}
+          motionValue:
+            source: 0
+            preset: {fileID: 0}
+            steps: []
           bindToParent: 
         - name: spacing
           kind: 0
@@ -637,6 +670,10 @@ MonoBehaviour:
           boolValue: 0
           vector2Value: {x: 0, y: 0}
           objectValue: {fileID: 0}
+          motionValue:
+            source: 0
+            preset: {fileID: 0}
+            steps: []
           bindToParent: 
         - name: fireDelay
           kind: 1
@@ -645,6 +682,10 @@ MonoBehaviour:
           boolValue: 0
           vector2Value: {x: 0, y: 0}
           objectValue: {fileID: 0}
+          motionValue:
+            source: 0
+            preset: {fileID: 0}
+            steps: []
           bindToParent: 
     - rid: 8540147960821842017
       type: {class: SubTree, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
@@ -671,6 +712,10 @@ MonoBehaviour:
           boolValue: 0
           vector2Value: {x: 0, y: 0}
           objectValue: {fileID: 11400000, guid: 042e550eedd759541a5c7f0a9c2e7fd2, type: 2}
+          motionValue:
+            source: 0
+            preset: {fileID: 0}
+            steps: []
           bindToParent: 
         - name: bullet
           kind: 4
@@ -679,6 +724,10 @@ MonoBehaviour:
           boolValue: 0
           vector2Value: {x: 0, y: 0}
           objectValue: {fileID: -4487681364143076941, guid: d1b918877e4c9a84191c8ecacbd1c714, type: 3}
+          motionValue:
+            source: 0
+            preset: {fileID: 0}
+            steps: []
           bindToParent: 
         - name: spacing
           kind: 0
@@ -687,6 +736,10 @@ MonoBehaviour:
           boolValue: 0
           vector2Value: {x: 0, y: 0}
           objectValue: {fileID: 0}
+          motionValue:
+            source: 0
+            preset: {fileID: 0}
+            steps: []
           bindToParent: 
         - name: fireDelay
           kind: 1
@@ -695,6 +748,10 @@ MonoBehaviour:
           boolValue: 0
           vector2Value: {x: 0, y: 0}
           objectValue: {fileID: 0}
+          motionValue:
+            source: 0
+            preset: {fileID: 0}
+            steps: []
           bindToParent: 
     - rid: 8540147960821842019
       type: {class: Move, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
@@ -702,12 +759,15 @@ MonoBehaviour:
         guid: fbd3aeb25c79471f869509dbc2df4b60
         graphPosition: {x: -1659, y: 963}
         comment: 
-        preset: {fileID: 0}
-        presetParam: 
-        steps:
-        - rid: 8540150000000000030
-        - rid: 8540150000000000029
-        - rid: 8540150000000000028
+        motion:
+          value:
+            source: 1
+            preset: {fileID: 0}
+            steps:
+            - rid: 8540150000000000030
+            - rid: 8540150000000000029
+            - rid: 8540150000000000028
+          param: 
     - rid: 8540147960821842020
       type: {class: Sequence, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -743,6 +803,10 @@ MonoBehaviour:
           boolValue: 0
           vector2Value: {x: 0, y: 0}
           objectValue: {fileID: -4487681364143076941, guid: 2308c012c37dda04f9e614f4999b7150, type: 3}
+          motionValue:
+            source: 0
+            preset: {fileID: 0}
+            steps: []
           bindToParent: 
         - name: frames
           kind: 1
@@ -751,6 +815,10 @@ MonoBehaviour:
           boolValue: 0
           vector2Value: {x: 0, y: 0}
           objectValue: {fileID: 0}
+          motionValue:
+            source: 0
+            preset: {fileID: 0}
+            steps: []
           bindToParent: 
     - rid: 8540147960821842023
       type: {class: Repeat, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
@@ -773,10 +841,13 @@ MonoBehaviour:
         guid: e12cc7a74e6e46819ea2be095fdf7769
         graphPosition: {x: -3339, y: 1098}
         comment: 
-        preset: {fileID: 0}
-        presetParam: 
-        steps:
-        - rid: 8540147960821842028
+        motion:
+          value:
+            source: 1
+            preset: {fileID: 0}
+            steps:
+            - rid: 8540147960821842028
+          param: 
     - rid: 8540147960821842025
       type: {class: SubTree, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -793,6 +864,10 @@ MonoBehaviour:
           boolValue: 0
           vector2Value: {x: 0, y: 0}
           objectValue: {fileID: 11400000, guid: e59bcf9ea176191498b396348b9f6d6e, type: 2}
+          motionValue:
+            source: 0
+            preset: {fileID: 0}
+            steps: []
           bindToParent: 
         - name: bullet
           kind: 4
@@ -801,6 +876,10 @@ MonoBehaviour:
           boolValue: 0
           vector2Value: {x: 0, y: 0}
           objectValue: {fileID: -4487681364143076941, guid: d1b918877e4c9a84191c8ecacbd1c714, type: 3}
+          motionValue:
+            source: 0
+            preset: {fileID: 0}
+            steps: []
           bindToParent: 
         - name: spacing
           kind: 0
@@ -809,6 +888,10 @@ MonoBehaviour:
           boolValue: 0
           vector2Value: {x: 0, y: 0}
           objectValue: {fileID: 0}
+          motionValue:
+            source: 0
+            preset: {fileID: 0}
+            steps: []
           bindToParent: 
         - name: fireDelay
           kind: 1
@@ -817,6 +900,10 @@ MonoBehaviour:
           boolValue: 0
           vector2Value: {x: 0, y: 0}
           objectValue: {fileID: 0}
+          motionValue:
+            source: 0
+            preset: {fileID: 0}
+            steps: []
           bindToParent: 
     - rid: 8540147960821842026
       type: {class: Move, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
@@ -824,10 +911,13 @@ MonoBehaviour:
         guid: af9c080f09434230a80f8a5aec18eec7
         graphPosition: {x: -2779, y: 1098}
         comment: 
-        preset: {fileID: 0}
-        presetParam: 
-        steps:
-        - rid: 8540147960821842029
+        motion:
+          value:
+            source: 1
+            preset: {fileID: 0}
+            steps:
+            - rid: 8540147960821842029
+          param: 
     - rid: 8540147960821842028
       type: {class: MoveToMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
       data:
@@ -991,6 +1081,10 @@ MonoBehaviour:
           boolValue: 0
           vector2Value: {x: 0, y: 0}
           objectValue: {fileID: 0}
+          motionValue:
+            source: 0
+            preset: {fileID: 0}
+            steps: []
           bindToParent: 
         - name: spread
           kind: 0
@@ -999,6 +1093,10 @@ MonoBehaviour:
           boolValue: 0
           vector2Value: {x: 0, y: 0}
           objectValue: {fileID: 0}
+          motionValue:
+            source: 0
+            preset: {fileID: 0}
+            steps: []
           bindToParent: 
         - name: count
           kind: 1
@@ -1007,6 +1105,10 @@ MonoBehaviour:
           boolValue: 0
           vector2Value: {x: 0, y: 0}
           objectValue: {fileID: 0}
+          motionValue:
+            source: 0
+            preset: {fileID: 0}
+            steps: []
           bindToParent: 
         - name: interval
           kind: 1
@@ -1015,6 +1117,10 @@ MonoBehaviour:
           boolValue: 0
           vector2Value: {x: 0, y: 0}
           objectValue: {fileID: 0}
+          motionValue:
+            source: 0
+            preset: {fileID: 0}
+            steps: []
           bindToParent: 
     - rid: 8540147974269042798
       type: {class: Move, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
@@ -1022,9 +1128,12 @@ MonoBehaviour:
         guid: d08b97d54c2e40fb9549f35b7365431e
         graphPosition: {x: -118, y: 620}
         comment: 
-        preset: {fileID: 11400000, guid: 3ac47cdcc956b32448ca38a8ef877296, type: 2}
-        presetParam: 
-        steps: []
+        motion:
+          value:
+            source: 0
+            preset: {fileID: 11400000, guid: 3ac47cdcc956b32448ca38a8ef877296, type: 2}
+            steps: []
+          param: 
     - rid: 8540147974269042799
       type: {class: Parallel, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -1044,10 +1153,13 @@ MonoBehaviour:
         guid: 80131d8cb3644f7b8f9d1bf9812ae80d
         graphPosition: {x: 96, y: 791}
         comment: 
-        preset: {fileID: 0}
-        presetParam: 
-        steps:
-        - rid: 8540150000000000032
+        motion:
+          value:
+            source: 1
+            preset: {fileID: 0}
+            steps:
+            - rid: 8540150000000000032
+          param: 
     - rid: 8540150000000000026
       type: {class: MoveToMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
       data:

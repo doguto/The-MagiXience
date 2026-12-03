@@ -4,10 +4,10 @@ using UnityEngine;
 namespace Project.Scenes.Battle.Scripts.BehaviorTree
 {
     // 開始フレーム f から数えて f + frames のフレームで Success。0 なら即 Success
-    [Serializable, NodeInfo("指定フレーム待機する (60f = 1秒)")]
+    [Serializable, NodeInfo("60f = 1 秒")]
     public sealed class Wait : ActionNode
     {
-        [SerializeField, Tooltip("待機フレーム数(60 = 1秒)")] BtInt frames;
+        [SerializeField] BtInt frames;
 
         [NonSerialized] int target;
         [NonSerialized] int elapsed;

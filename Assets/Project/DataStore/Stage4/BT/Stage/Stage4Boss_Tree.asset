@@ -19,8 +19,6 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: -2
-      type: {class: , ns: , asm: }
     - rid: 8540147884264521910
       type: {class: Loop, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -192,24 +190,48 @@ MonoBehaviour:
         graphPosition: {x: -0, y: 938}
         comment: 
         prefab: {fileID: 7074045735317373604, guid: 8e091cd8c488eba4e934a0226615e667, type: 3}
-        behavior: {fileID: 11400000, guid: f774903b65e9b13498b6087c22238c3f, type: 2}
-        motionPreset: {fileID: 11400000, guid: f906ab34578763447ba35650c3211ba3, type: 2}
-        motion: []
-        attack: {fileID: 11400000, guid: 61befd0b3bc982242afa015aa75e5d54, type: 2}
-        death: {fileID: 0}
-        group: 
-        position: {x: 10, y: 2}
-        worldSpace: 1
-        layout:
-          rid: 8540147884264521957
-        rotation:
-          rid: -2
-        direction:
-          rid: -2
-        tracked: 1
-        beamRange: 0
-        beamDuration: 0
-        beamWidth: 0
+        tree: {fileID: 11400000, guid: f774903b65e9b13498b6087c22238c3f, type: 2}
+        arguments:
+          values:
+          - name: position
+            kind: 3
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 10, y: 2}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            bindToParent: 
+          - name: motion
+            kind: 5
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 11400000, guid: f906ab34578763447ba35650c3211ba3, type: 2}
+              steps: []
+            bindToParent: 
+          - name: attack
+            kind: 4
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 11400000, guid: 61befd0b3bc982242afa015aa75e5d54, type: 2}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            bindToParent: 
     - rid: 8540147884264521944
       type: {class: Spawn, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -217,24 +239,48 @@ MonoBehaviour:
         graphPosition: {x: 397, y: 938}
         comment: 
         prefab: {fileID: 7074045735317373604, guid: 8e091cd8c488eba4e934a0226615e667, type: 3}
-        behavior: {fileID: 11400000, guid: f774903b65e9b13498b6087c22238c3f, type: 2}
-        motionPreset: {fileID: 11400000, guid: f906ab34578763447ba35650c3211ba3, type: 2}
-        motion: []
-        attack: {fileID: 11400000, guid: a40d8573eeb4cc940be1c11a19729a0e, type: 2}
-        death: {fileID: 0}
-        group: 
-        position: {x: 10, y: -3}
-        worldSpace: 1
-        layout:
-          rid: 8540147884264521958
-        rotation:
-          rid: -2
-        direction:
-          rid: -2
-        tracked: 1
-        beamRange: 0
-        beamDuration: 0
-        beamWidth: 0
+        tree: {fileID: 11400000, guid: f774903b65e9b13498b6087c22238c3f, type: 2}
+        arguments:
+          values:
+          - name: position
+            kind: 3
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 10, y: -3}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            bindToParent: 
+          - name: motion
+            kind: 5
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 11400000, guid: f906ab34578763447ba35650c3211ba3, type: 2}
+              steps: []
+            bindToParent: 
+          - name: attack
+            kind: 4
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 11400000, guid: a40d8573eeb4cc940be1c11a19729a0e, type: 2}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            bindToParent: 
     - rid: 8540147884264521945
       type: {class: Spawn, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -242,24 +288,48 @@ MonoBehaviour:
         graphPosition: {x: 794, y: 938}
         comment: 
         prefab: {fileID: 4297390315958139425, guid: f315b77111c7664438dab49f85321e1d, type: 3}
-        behavior: {fileID: 11400000, guid: f774903b65e9b13498b6087c22238c3f, type: 2}
-        motionPreset: {fileID: 11400000, guid: b5f0b07b41e99bf46b5df61f99586fb5, type: 2}
-        motion: []
-        attack: {fileID: 11400000, guid: aa86b9fa4c54c5a478264faff7a49cd2, type: 2}
-        death: {fileID: 0}
-        group: 
-        position: {x: 10, y: 1}
-        worldSpace: 1
-        layout:
-          rid: 8540147884264521959
-        rotation:
-          rid: -2
-        direction:
-          rid: -2
-        tracked: 1
-        beamRange: 0
-        beamDuration: 0
-        beamWidth: 0
+        tree: {fileID: 11400000, guid: f774903b65e9b13498b6087c22238c3f, type: 2}
+        arguments:
+          values:
+          - name: position
+            kind: 3
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 10, y: 1}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            bindToParent: 
+          - name: motion
+            kind: 5
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 11400000, guid: b5f0b07b41e99bf46b5df61f99586fb5, type: 2}
+              steps: []
+            bindToParent: 
+          - name: attack
+            kind: 4
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 11400000, guid: aa86b9fa4c54c5a478264faff7a49cd2, type: 2}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            bindToParent: 
     - rid: 8540147884264521946
       type: {class: Spawn, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -267,24 +337,48 @@ MonoBehaviour:
         graphPosition: {x: 2152, y: 938}
         comment: 
         prefab: {fileID: 7074045735317373604, guid: 1ab2b477ae421914fa3a2e97f055ccaa, type: 3}
-        behavior: {fileID: 11400000, guid: f774903b65e9b13498b6087c22238c3f, type: 2}
-        motionPreset: {fileID: 11400000, guid: e25f561f24b240148a0d4d1b0be41578, type: 2}
-        motion: []
-        attack: {fileID: 11400000, guid: b16ed1230543861439c4559adeb76726, type: 2}
-        death: {fileID: 0}
-        group: 
-        position: {x: 10, y: 4}
-        worldSpace: 1
-        layout:
-          rid: 8540147884264521960
-        rotation:
-          rid: -2
-        direction:
-          rid: -2
-        tracked: 1
-        beamRange: 0
-        beamDuration: 0
-        beamWidth: 0
+        tree: {fileID: 11400000, guid: f774903b65e9b13498b6087c22238c3f, type: 2}
+        arguments:
+          values:
+          - name: position
+            kind: 3
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 10, y: 4}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            bindToParent: 
+          - name: motion
+            kind: 5
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 11400000, guid: e25f561f24b240148a0d4d1b0be41578, type: 2}
+              steps: []
+            bindToParent: 
+          - name: attack
+            kind: 4
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 11400000, guid: b16ed1230543861439c4559adeb76726, type: 2}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            bindToParent: 
     - rid: 8540147884264521947
       type: {class: Spawn, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -292,24 +386,48 @@ MonoBehaviour:
         graphPosition: {x: 1473, y: 938}
         comment: 
         prefab: {fileID: 4297390315958139425, guid: f315b77111c7664438dab49f85321e1d, type: 3}
-        behavior: {fileID: 11400000, guid: f774903b65e9b13498b6087c22238c3f, type: 2}
-        motionPreset: {fileID: 11400000, guid: b5f0b07b41e99bf46b5df61f99586fb5, type: 2}
-        motion: []
-        attack: {fileID: 11400000, guid: aa86b9fa4c54c5a478264faff7a49cd2, type: 2}
-        death: {fileID: 0}
-        group: 
-        position: {x: 10, y: -2}
-        worldSpace: 1
-        layout:
-          rid: 8540147884264521961
-        rotation:
-          rid: -2
-        direction:
-          rid: -2
-        tracked: 1
-        beamRange: 0
-        beamDuration: 0
-        beamWidth: 0
+        tree: {fileID: 11400000, guid: f774903b65e9b13498b6087c22238c3f, type: 2}
+        arguments:
+          values:
+          - name: position
+            kind: 3
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 10, y: -2}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            bindToParent: 
+          - name: motion
+            kind: 5
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 11400000, guid: b5f0b07b41e99bf46b5df61f99586fb5, type: 2}
+              steps: []
+            bindToParent: 
+          - name: attack
+            kind: 4
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 11400000, guid: aa86b9fa4c54c5a478264faff7a49cd2, type: 2}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            bindToParent: 
     - rid: 8540147884264521948
       type: {class: Spawn, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -317,24 +435,48 @@ MonoBehaviour:
         graphPosition: {x: 2831, y: 938}
         comment: 
         prefab: {fileID: 4297390315958139425, guid: f315b77111c7664438dab49f85321e1d, type: 3}
-        behavior: {fileID: 11400000, guid: f774903b65e9b13498b6087c22238c3f, type: 2}
-        motionPreset: {fileID: 11400000, guid: 83b621049af37c544bed38f7d2114f28, type: 2}
-        motion: []
-        attack: {fileID: 11400000, guid: 961137a7bf245f642a9753fded6b1e5c, type: 2}
-        death: {fileID: 0}
-        group: 
-        position: {x: 10, y: -1}
-        worldSpace: 1
-        layout:
-          rid: 8540147884264521962
-        rotation:
-          rid: -2
-        direction:
-          rid: -2
-        tracked: 1
-        beamRange: 0
-        beamDuration: 0
-        beamWidth: 0
+        tree: {fileID: 11400000, guid: f774903b65e9b13498b6087c22238c3f, type: 2}
+        arguments:
+          values:
+          - name: position
+            kind: 3
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 10, y: -1}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            bindToParent: 
+          - name: motion
+            kind: 5
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 11400000, guid: 83b621049af37c544bed38f7d2114f28, type: 2}
+              steps: []
+            bindToParent: 
+          - name: attack
+            kind: 4
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 11400000, guid: 961137a7bf245f642a9753fded6b1e5c, type: 2}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            bindToParent: 
     - rid: 8540147884264521952
       type: {class: Loop, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -371,30 +513,6 @@ MonoBehaviour:
         frames:
           value: 18601
           param: 
-    - rid: 8540147884264521957
-      type: {class: SingleLayout, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        offset: {x: 0, y: 0}
-    - rid: 8540147884264521958
-      type: {class: SingleLayout, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        offset: {x: 0, y: 0}
-    - rid: 8540147884264521959
-      type: {class: SingleLayout, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        offset: {x: 0, y: 0}
-    - rid: 8540147884264521960
-      type: {class: SingleLayout, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        offset: {x: 0, y: 0}
-    - rid: 8540147884264521961
-      type: {class: SingleLayout, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        offset: {x: 0, y: 0}
-    - rid: 8540147884264521962
-      type: {class: SingleLayout, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        offset: {x: 0, y: 0}
     - rid: 8540147884264521963
       type: {class: SpriteBeam, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -438,24 +556,48 @@ MonoBehaviour:
         graphPosition: {x: -1832, y: 1465}
         comment: 
         prefab: {fileID: 1536075852423867549, guid: c8680f219e1935349b3e6d1287dce8b5, type: 3}
-        behavior: {fileID: 11400000, guid: f774903b65e9b13498b6087c22238c3f, type: 2}
-        motionPreset: {fileID: 11400000, guid: f238c05132e85ce41ac9c8e70261d5fc, type: 2}
-        motion: []
-        attack: {fileID: 11400000, guid: ffda926eedbbd704281640149fc3c7ba, type: 2}
-        death: {fileID: 0}
-        group: 
-        position: {x: 0, y: 0}
-        worldSpace: 0
-        layout:
-          rid: 8540147884264521991
-        rotation:
-          rid: 8540147884264521992
-        direction:
-          rid: 8540147884264521993
-        tracked: 1
-        beamRange: 0
-        beamDuration: 0
-        beamWidth: 0
+        tree: {fileID: 11400000, guid: 85bacf3634df199499a6621815e9faa5, type: 2}
+        arguments:
+          values:
+          - name: position
+            kind: 3
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            bindToParent: 
+          - name: motion
+            kind: 5
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 11400000, guid: f238c05132e85ce41ac9c8e70261d5fc, type: 2}
+              steps: []
+            bindToParent: 
+          - name: attack
+            kind: 4
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 11400000, guid: ffda926eedbbd704281640149fc3c7ba, type: 2}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            bindToParent: 
     - rid: 8540147884264521969
       type: {class: Delay, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -496,24 +638,48 @@ MonoBehaviour:
         graphPosition: {x: -5182, y: 1465}
         comment: 
         prefab: {fileID: 1536075852423867549, guid: c8680f219e1935349b3e6d1287dce8b5, type: 3}
-        behavior: {fileID: 11400000, guid: f774903b65e9b13498b6087c22238c3f, type: 2}
-        motionPreset: {fileID: 11400000, guid: f238c05132e85ce41ac9c8e70261d5fc, type: 2}
-        motion: []
-        attack: {fileID: 11400000, guid: ffda926eedbbd704281640149fc3c7ba, type: 2}
-        death: {fileID: 0}
-        group: 
-        position: {x: 0, y: 0}
-        worldSpace: 0
-        layout:
-          rid: 8540147884264522001
-        rotation:
-          rid: 8540147884264522002
-        direction:
-          rid: 8540147884264522003
-        tracked: 1
-        beamRange: 0
-        beamDuration: 0
-        beamWidth: 0
+        tree: {fileID: 11400000, guid: 85bacf3634df199499a6621815e9faa5, type: 2}
+        arguments:
+          values:
+          - name: position
+            kind: 3
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            bindToParent: 
+          - name: motion
+            kind: 5
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 11400000, guid: f238c05132e85ce41ac9c8e70261d5fc, type: 2}
+              steps: []
+            bindToParent: 
+          - name: attack
+            kind: 4
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 11400000, guid: ffda926eedbbd704281640149fc3c7ba, type: 2}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            bindToParent: 
     - rid: 8540147884264521977
       type: {class: Delay, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -543,24 +709,48 @@ MonoBehaviour:
         graphPosition: {x: -3706, y: 1465}
         comment: 
         prefab: {fileID: 1536075852423867549, guid: c8680f219e1935349b3e6d1287dce8b5, type: 3}
-        behavior: {fileID: 11400000, guid: f774903b65e9b13498b6087c22238c3f, type: 2}
-        motionPreset: {fileID: 11400000, guid: f238c05132e85ce41ac9c8e70261d5fc, type: 2}
-        motion: []
-        attack: {fileID: 11400000, guid: ffda926eedbbd704281640149fc3c7ba, type: 2}
-        death: {fileID: 0}
-        group: 
-        position: {x: 0, y: 0}
-        worldSpace: 0
-        layout:
-          rid: 8540147884264522010
-        rotation:
-          rid: 8540147884264522011
-        direction:
-          rid: 8540147884264522012
-        tracked: 1
-        beamRange: 0
-        beamDuration: 0
-        beamWidth: 0
+        tree: {fileID: 11400000, guid: 85bacf3634df199499a6621815e9faa5, type: 2}
+        arguments:
+          values:
+          - name: position
+            kind: 3
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            bindToParent: 
+          - name: motion
+            kind: 5
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 11400000, guid: f238c05132e85ce41ac9c8e70261d5fc, type: 2}
+              steps: []
+            bindToParent: 
+          - name: attack
+            kind: 4
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 11400000, guid: ffda926eedbbd704281640149fc3c7ba, type: 2}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            bindToParent: 
     - rid: 8540147884264521984
       type: {class: Delay, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -594,19 +784,6 @@ MonoBehaviour:
         frames:
           value: 60
           param: 
-    - rid: 8540147884264521991
-      type: {class: SingleLayout, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        offset: {x: 0, y: 0}
-    - rid: 8540147884264521992
-      type: {class: InheritRotation, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data: 
-    - rid: 8540147884264521993
-      type: {class: FixedDirection, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        angle:
-          value: 180
-          param: 
     - rid: 8540147884264521994
       type: {class: Spawn, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -614,24 +791,48 @@ MonoBehaviour:
         graphPosition: {x: -1891, y: 1804}
         comment: 
         prefab: {fileID: 1536075852423867549, guid: c8680f219e1935349b3e6d1287dce8b5, type: 3}
-        behavior: {fileID: 11400000, guid: f774903b65e9b13498b6087c22238c3f, type: 2}
-        motionPreset: {fileID: 11400000, guid: 07e13ccaadcaf644384dc989251770e0, type: 2}
-        motion: []
-        attack: {fileID: 11400000, guid: ffda926eedbbd704281640149fc3c7ba, type: 2}
-        death: {fileID: 0}
-        group: 
-        position: {x: 0, y: 0}
-        worldSpace: 0
-        layout:
-          rid: 8540147884264522020
-        rotation:
-          rid: 8540147884264522021
-        direction:
-          rid: 8540147884264522022
-        tracked: 1
-        beamRange: 0
-        beamDuration: 0
-        beamWidth: 0
+        tree: {fileID: 11400000, guid: 85bacf3634df199499a6621815e9faa5, type: 2}
+        arguments:
+          values:
+          - name: position
+            kind: 3
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            bindToParent: 
+          - name: motion
+            kind: 5
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 11400000, guid: 07e13ccaadcaf644384dc989251770e0, type: 2}
+              steps: []
+            bindToParent: 
+          - name: attack
+            kind: 4
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 11400000, guid: ffda926eedbbd704281640149fc3c7ba, type: 2}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            bindToParent: 
     - rid: 8540147884264521995
       type: {class: Spawn, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -639,24 +840,48 @@ MonoBehaviour:
         graphPosition: {x: -1492, y: 1804}
         comment: 
         prefab: {fileID: 1536075852423867549, guid: c8680f219e1935349b3e6d1287dce8b5, type: 3}
-        behavior: {fileID: 11400000, guid: f774903b65e9b13498b6087c22238c3f, type: 2}
-        motionPreset: {fileID: 11400000, guid: d67cea213feb1e4468c37ac06808b1fc, type: 2}
-        motion: []
-        attack: {fileID: 11400000, guid: ffda926eedbbd704281640149fc3c7ba, type: 2}
-        death: {fileID: 0}
-        group: 
-        position: {x: 0, y: 0}
-        worldSpace: 0
-        layout:
-          rid: 8540147884264522023
-        rotation:
-          rid: 8540147884264522024
-        direction:
-          rid: 8540147884264522025
-        tracked: 1
-        beamRange: 0
-        beamDuration: 0
-        beamWidth: 0
+        tree: {fileID: 11400000, guid: 85bacf3634df199499a6621815e9faa5, type: 2}
+        arguments:
+          values:
+          - name: position
+            kind: 3
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            bindToParent: 
+          - name: motion
+            kind: 5
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 11400000, guid: d67cea213feb1e4468c37ac06808b1fc, type: 2}
+              steps: []
+            bindToParent: 
+          - name: attack
+            kind: 4
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 11400000, guid: ffda926eedbbd704281640149fc3c7ba, type: 2}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            bindToParent: 
     - rid: 8540147884264521996
       type: {class: Spawn, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -664,24 +889,48 @@ MonoBehaviour:
         graphPosition: {x: -1093, y: 1804}
         comment: 
         prefab: {fileID: 1536075852423867549, guid: c8680f219e1935349b3e6d1287dce8b5, type: 3}
-        behavior: {fileID: 11400000, guid: f774903b65e9b13498b6087c22238c3f, type: 2}
-        motionPreset: {fileID: 11400000, guid: 604b5ab75813a7444b2238f2c15d920b, type: 2}
-        motion: []
-        attack: {fileID: 11400000, guid: ffda926eedbbd704281640149fc3c7ba, type: 2}
-        death: {fileID: 0}
-        group: 
-        position: {x: 0, y: 0}
-        worldSpace: 0
-        layout:
-          rid: 8540147884264522026
-        rotation:
-          rid: 8540147884264522027
-        direction:
-          rid: 8540147884264522028
-        tracked: 1
-        beamRange: 0
-        beamDuration: 0
-        beamWidth: 0
+        tree: {fileID: 11400000, guid: 85bacf3634df199499a6621815e9faa5, type: 2}
+        arguments:
+          values:
+          - name: position
+            kind: 3
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            bindToParent: 
+          - name: motion
+            kind: 5
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 11400000, guid: 604b5ab75813a7444b2238f2c15d920b, type: 2}
+              steps: []
+            bindToParent: 
+          - name: attack
+            kind: 4
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 11400000, guid: ffda926eedbbd704281640149fc3c7ba, type: 2}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            bindToParent: 
     - rid: 8540147884264521999
       type: {class: Repeat, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -712,19 +961,6 @@ MonoBehaviour:
           value: 480
           param: 
         indexParam: 
-    - rid: 8540147884264522001
-      type: {class: SingleLayout, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        offset: {x: 0, y: 0}
-    - rid: 8540147884264522002
-      type: {class: InheritRotation, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data: 
-    - rid: 8540147884264522003
-      type: {class: FixedDirection, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        angle:
-          value: 180
-          param: 
     - rid: 8540147884264522004
       type: {class: Spawn, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -732,24 +968,48 @@ MonoBehaviour:
         graphPosition: {x: -5241, y: 1804}
         comment: 
         prefab: {fileID: 1536075852423867549, guid: c8680f219e1935349b3e6d1287dce8b5, type: 3}
-        behavior: {fileID: 11400000, guid: f774903b65e9b13498b6087c22238c3f, type: 2}
-        motionPreset: {fileID: 11400000, guid: 07e13ccaadcaf644384dc989251770e0, type: 2}
-        motion: []
-        attack: {fileID: 11400000, guid: ffda926eedbbd704281640149fc3c7ba, type: 2}
-        death: {fileID: 0}
-        group: 
-        position: {x: 0, y: 0}
-        worldSpace: 0
-        layout:
-          rid: 8540147884264522037
-        rotation:
-          rid: 8540147884264522038
-        direction:
-          rid: 8540147884264522039
-        tracked: 1
-        beamRange: 0
-        beamDuration: 0
-        beamWidth: 0
+        tree: {fileID: 11400000, guid: 85bacf3634df199499a6621815e9faa5, type: 2}
+        arguments:
+          values:
+          - name: position
+            kind: 3
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            bindToParent: 
+          - name: motion
+            kind: 5
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 11400000, guid: 07e13ccaadcaf644384dc989251770e0, type: 2}
+              steps: []
+            bindToParent: 
+          - name: attack
+            kind: 4
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 11400000, guid: ffda926eedbbd704281640149fc3c7ba, type: 2}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            bindToParent: 
     - rid: 8540147884264522005
       type: {class: Spawn, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -757,24 +1017,48 @@ MonoBehaviour:
         graphPosition: {x: -4842, y: 1804}
         comment: 
         prefab: {fileID: 1536075852423867549, guid: c8680f219e1935349b3e6d1287dce8b5, type: 3}
-        behavior: {fileID: 11400000, guid: f774903b65e9b13498b6087c22238c3f, type: 2}
-        motionPreset: {fileID: 11400000, guid: 1b53d287482c0ca409691246981ad460, type: 2}
-        motion: []
-        attack: {fileID: 11400000, guid: ffda926eedbbd704281640149fc3c7ba, type: 2}
-        death: {fileID: 0}
-        group: 
-        position: {x: 0, y: 0}
-        worldSpace: 0
-        layout:
-          rid: 8540147884264522040
-        rotation:
-          rid: 8540147884264522041
-        direction:
-          rid: 8540147884264522042
-        tracked: 1
-        beamRange: 0
-        beamDuration: 0
-        beamWidth: 0
+        tree: {fileID: 11400000, guid: 85bacf3634df199499a6621815e9faa5, type: 2}
+        arguments:
+          values:
+          - name: position
+            kind: 3
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            bindToParent: 
+          - name: motion
+            kind: 5
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 11400000, guid: 1b53d287482c0ca409691246981ad460, type: 2}
+              steps: []
+            bindToParent: 
+          - name: attack
+            kind: 4
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 11400000, guid: ffda926eedbbd704281640149fc3c7ba, type: 2}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            bindToParent: 
     - rid: 8540147884264522006
       type: {class: Spawn, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -782,24 +1066,48 @@ MonoBehaviour:
         graphPosition: {x: -4443, y: 1804}
         comment: 
         prefab: {fileID: 1536075852423867549, guid: c8680f219e1935349b3e6d1287dce8b5, type: 3}
-        behavior: {fileID: 11400000, guid: f774903b65e9b13498b6087c22238c3f, type: 2}
-        motionPreset: {fileID: 11400000, guid: f235242bbf2453f43bbef15d945af357, type: 2}
-        motion: []
-        attack: {fileID: 11400000, guid: ffda926eedbbd704281640149fc3c7ba, type: 2}
-        death: {fileID: 0}
-        group: 
-        position: {x: 0, y: 0}
-        worldSpace: 0
-        layout:
-          rid: 8540147884264522043
-        rotation:
-          rid: 8540147884264522044
-        direction:
-          rid: 8540147884264522045
-        tracked: 1
-        beamRange: 0
-        beamDuration: 0
-        beamWidth: 0
+        tree: {fileID: 11400000, guid: 85bacf3634df199499a6621815e9faa5, type: 2}
+        arguments:
+          values:
+          - name: position
+            kind: 3
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            bindToParent: 
+          - name: motion
+            kind: 5
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 11400000, guid: f235242bbf2453f43bbef15d945af357, type: 2}
+              steps: []
+            bindToParent: 
+          - name: attack
+            kind: 4
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 11400000, guid: ffda926eedbbd704281640149fc3c7ba, type: 2}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            bindToParent: 
     - rid: 8540147884264522009
       type: {class: Repeat, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -815,19 +1123,6 @@ MonoBehaviour:
           value: 120
           param: 
         indexParam: 
-    - rid: 8540147884264522010
-      type: {class: SingleLayout, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        offset: {x: 0, y: 0}
-    - rid: 8540147884264522011
-      type: {class: InheritRotation, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data: 
-    - rid: 8540147884264522012
-      type: {class: FixedDirection, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        angle:
-          value: 180
-          param: 
     - rid: 8540147884264522013
       type: {class: Spawn, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -835,24 +1130,48 @@ MonoBehaviour:
         graphPosition: {x: -3765, y: 1804}
         comment: 
         prefab: {fileID: 1536075852423867549, guid: c8680f219e1935349b3e6d1287dce8b5, type: 3}
-        behavior: {fileID: 11400000, guid: f774903b65e9b13498b6087c22238c3f, type: 2}
-        motionPreset: {fileID: 11400000, guid: 07e13ccaadcaf644384dc989251770e0, type: 2}
-        motion: []
-        attack: {fileID: 11400000, guid: ffda926eedbbd704281640149fc3c7ba, type: 2}
-        death: {fileID: 0}
-        group: 
-        position: {x: 0, y: 0}
-        worldSpace: 0
-        layout:
-          rid: 8540147884264522053
-        rotation:
-          rid: 8540147884264522054
-        direction:
-          rid: 8540147884264522055
-        tracked: 1
-        beamRange: 0
-        beamDuration: 0
-        beamWidth: 0
+        tree: {fileID: 11400000, guid: 85bacf3634df199499a6621815e9faa5, type: 2}
+        arguments:
+          values:
+          - name: position
+            kind: 3
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            bindToParent: 
+          - name: motion
+            kind: 5
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 11400000, guid: 07e13ccaadcaf644384dc989251770e0, type: 2}
+              steps: []
+            bindToParent: 
+          - name: attack
+            kind: 4
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 11400000, guid: ffda926eedbbd704281640149fc3c7ba, type: 2}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            bindToParent: 
     - rid: 8540147884264522014
       type: {class: Spawn, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -860,24 +1179,48 @@ MonoBehaviour:
         graphPosition: {x: -3366, y: 1804}
         comment: 
         prefab: {fileID: 1536075852423867549, guid: c8680f219e1935349b3e6d1287dce8b5, type: 3}
-        behavior: {fileID: 11400000, guid: f774903b65e9b13498b6087c22238c3f, type: 2}
-        motionPreset: {fileID: 11400000, guid: 1b53d287482c0ca409691246981ad460, type: 2}
-        motion: []
-        attack: {fileID: 11400000, guid: ffda926eedbbd704281640149fc3c7ba, type: 2}
-        death: {fileID: 0}
-        group: 
-        position: {x: 0, y: 0}
-        worldSpace: 0
-        layout:
-          rid: 8540147884264522056
-        rotation:
-          rid: 8540147884264522057
-        direction:
-          rid: 8540147884264522058
-        tracked: 1
-        beamRange: 0
-        beamDuration: 0
-        beamWidth: 0
+        tree: {fileID: 11400000, guid: 85bacf3634df199499a6621815e9faa5, type: 2}
+        arguments:
+          values:
+          - name: position
+            kind: 3
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            bindToParent: 
+          - name: motion
+            kind: 5
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 11400000, guid: 1b53d287482c0ca409691246981ad460, type: 2}
+              steps: []
+            bindToParent: 
+          - name: attack
+            kind: 4
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 11400000, guid: ffda926eedbbd704281640149fc3c7ba, type: 2}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            bindToParent: 
     - rid: 8540147884264522015
       type: {class: Spawn, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -885,24 +1228,48 @@ MonoBehaviour:
         graphPosition: {x: -2967, y: 1804}
         comment: 
         prefab: {fileID: 1536075852423867549, guid: c8680f219e1935349b3e6d1287dce8b5, type: 3}
-        behavior: {fileID: 11400000, guid: f774903b65e9b13498b6087c22238c3f, type: 2}
-        motionPreset: {fileID: 11400000, guid: f235242bbf2453f43bbef15d945af357, type: 2}
-        motion: []
-        attack: {fileID: 11400000, guid: ffda926eedbbd704281640149fc3c7ba, type: 2}
-        death: {fileID: 0}
-        group: 
-        position: {x: 0, y: 0}
-        worldSpace: 0
-        layout:
-          rid: 8540147884264522059
-        rotation:
-          rid: 8540147884264522060
-        direction:
-          rid: 8540147884264522061
-        tracked: 1
-        beamRange: 0
-        beamDuration: 0
-        beamWidth: 0
+        tree: {fileID: 11400000, guid: 85bacf3634df199499a6621815e9faa5, type: 2}
+        arguments:
+          values:
+          - name: position
+            kind: 3
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            bindToParent: 
+          - name: motion
+            kind: 5
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 11400000, guid: f235242bbf2453f43bbef15d945af357, type: 2}
+              steps: []
+            bindToParent: 
+          - name: attack
+            kind: 4
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 11400000, guid: ffda926eedbbd704281640149fc3c7ba, type: 2}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            bindToParent: 
     - rid: 8540147884264522018
       type: {class: Repeat, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -933,84 +1300,6 @@ MonoBehaviour:
           value: 300
           param: 
         indexParam: 
-    - rid: 8540147884264522020
-      type: {class: SingleLayout, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        offset: {x: 0, y: 0}
-    - rid: 8540147884264522021
-      type: {class: InheritRotation, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data: 
-    - rid: 8540147884264522022
-      type: {class: FixedDirection, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        angle:
-          value: 180
-          param: 
-    - rid: 8540147884264522023
-      type: {class: SingleLayout, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        offset: {x: 0, y: 0}
-    - rid: 8540147884264522024
-      type: {class: InheritRotation, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data: 
-    - rid: 8540147884264522025
-      type: {class: FixedDirection, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        angle:
-          value: 180
-          param: 
-    - rid: 8540147884264522026
-      type: {class: SingleLayout, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        offset: {x: 0, y: 0}
-    - rid: 8540147884264522027
-      type: {class: InheritRotation, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data: 
-    - rid: 8540147884264522028
-      type: {class: FixedDirection, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        angle:
-          value: 180
-          param: 
-    - rid: 8540147884264522037
-      type: {class: SingleLayout, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        offset: {x: 0, y: 0}
-    - rid: 8540147884264522038
-      type: {class: InheritRotation, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data: 
-    - rid: 8540147884264522039
-      type: {class: FixedDirection, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        angle:
-          value: 180
-          param: 
-    - rid: 8540147884264522040
-      type: {class: SingleLayout, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        offset: {x: 0, y: 0}
-    - rid: 8540147884264522041
-      type: {class: InheritRotation, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data: 
-    - rid: 8540147884264522042
-      type: {class: FixedDirection, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        angle:
-          value: 180
-          param: 
-    - rid: 8540147884264522043
-      type: {class: SingleLayout, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        offset: {x: 0, y: 0}
-    - rid: 8540147884264522044
-      type: {class: InheritRotation, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data: 
-    - rid: 8540147884264522045
-      type: {class: FixedDirection, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        angle:
-          value: 180
-          param: 
     - rid: 8540147884264522052
       type: {class: SubTree, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -1020,45 +1309,6 @@ MonoBehaviour:
         tree: {fileID: 11400000, guid: ea94a2ca0e2f5614ea3baf16605bc220, type: 2}
         treeParam: 
         overrides: []
-    - rid: 8540147884264522053
-      type: {class: SingleLayout, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        offset: {x: 0, y: 0}
-    - rid: 8540147884264522054
-      type: {class: InheritRotation, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data: 
-    - rid: 8540147884264522055
-      type: {class: FixedDirection, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        angle:
-          value: 180
-          param: 
-    - rid: 8540147884264522056
-      type: {class: SingleLayout, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        offset: {x: 0, y: 0}
-    - rid: 8540147884264522057
-      type: {class: InheritRotation, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data: 
-    - rid: 8540147884264522058
-      type: {class: FixedDirection, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        angle:
-          value: 180
-          param: 
-    - rid: 8540147884264522059
-      type: {class: SingleLayout, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        offset: {x: 0, y: 0}
-    - rid: 8540147884264522060
-      type: {class: InheritRotation, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data: 
-    - rid: 8540147884264522061
-      type: {class: FixedDirection, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        angle:
-          value: 180
-          param: 
     - rid: 8540147884264522068
       type: {class: SubTree, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -1075,24 +1325,48 @@ MonoBehaviour:
         graphPosition: {x: -2289, y: 1804}
         comment: UshitoraSecond
         prefab: {fileID: 7649974527098831133, guid: 8e70fc8862db1a34791b2c71ab73b548, type: 3}
-        behavior: {fileID: 11400000, guid: f774903b65e9b13498b6087c22238c3f, type: 2}
-        motionPreset: {fileID: 11400000, guid: 9aae98205c363834ba26e52b7b454e4b, type: 2}
-        motion: []
-        attack: {fileID: 0}
-        death: {fileID: 0}
-        group: 
-        position: {x: 0, y: 0}
-        worldSpace: 0
-        layout:
-          rid: 8540149000000000001
-        rotation:
-          rid: 8540149000000000002
-        direction:
-          rid: 8540149000000000003
-        tracked: 1
-        beamRange: 0
-        beamDuration: 0
-        beamWidth: 0
+        tree: {fileID: 11400000, guid: 85bacf3634df199499a6621815e9faa5, type: 2}
+        arguments:
+          values:
+          - name: position
+            kind: 3
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: -1, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            bindToParent: 
+          - name: motion
+            kind: 5
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 11400000, guid: 9aae98205c363834ba26e52b7b454e4b, type: 2}
+              steps: []
+            bindToParent: 
+          - name: attack
+            kind: 4
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            bindToParent: 
     - rid: 8540147886565097587
       type: {class: Parallel, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -1266,11 +1540,14 @@ MonoBehaviour:
         guid: b9a56a52fe4c43069e45c0e61eb93235
         graphPosition: {x: 2591, y: 616}
         comment: 
-        preset: {fileID: 0}
-        presetParam: 
-        steps:
-        - rid: 8540150000000000050
-        - rid: 8540150000000000049
+        motion:
+          value:
+            source: 1
+            preset: {fileID: 0}
+            steps:
+            - rid: 8540150000000000050
+            - rid: 8540150000000000049
+          param: 
     - rid: 8540147974269042802
       type: {class: Parallel, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -1290,27 +1567,16 @@ MonoBehaviour:
         guid: f445b3ab100044348aac46656a0c3a66
         graphPosition: {x: 3229, y: 956}
         comment: 
-        preset: {fileID: 0}
-        presetParam: 
-        steps:
-        - rid: 8540150000000000055
-        - rid: 8540150000000000054
-        - rid: 8540150000000000053
-        - rid: 8540150000000000052
-        - rid: 8540150000000000051
-    - rid: 8540149000000000001
-      type: {class: SingleLayout, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        offset: {x: -1, y: 0}
-    - rid: 8540149000000000002
-      type: {class: FixedRotation, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        degrees: 0
-    - rid: 8540149000000000003
-      type: {class: FixedDirection, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        angle:
-          value: 180
+        motion:
+          value:
+            source: 1
+            preset: {fileID: 0}
+            steps:
+            - rid: 8540150000000000055
+            - rid: 8540150000000000054
+            - rid: 8540150000000000053
+            - rid: 8540150000000000052
+            - rid: 8540150000000000051
           param: 
     - rid: 8540149000000000004
       type: {class: AimDirection, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}

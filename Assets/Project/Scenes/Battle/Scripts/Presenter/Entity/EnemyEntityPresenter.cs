@@ -21,7 +21,8 @@ namespace Project.Scenes.Battle.Scripts.Presenter.Entity
         [SerializeField] int contactDamage = 10;
         [Tooltip("ONにすると通常攻撃は無効（被ダメージ0）、チャージ攻撃のみ有効")]
         [SerializeField] bool onlyChargeDamageable = false;
-        [SerializeField, Tooltip("秒。0 以下で無制限")] float lifetime = 0f;
+        [SerializeField, Tooltip("秒。0 以下 = 無制限")] float lifetime = 0f;
+        [SerializeField, Tooltip("全滅判定の対象")] bool tracked = true;
 
         [Header("Damage Flash")]
         [SerializeField] float damageFlashInterval = 0.05f;
@@ -46,6 +47,7 @@ namespace Project.Scenes.Battle.Scripts.Presenter.Entity
 
         public EnemyEntityModel Model => model;
         public float LifetimeSeconds => lifetime;
+        public bool Tracked => tracked;
         // 画面外とみなすまでの余白
         public float ScreenMargin
         {

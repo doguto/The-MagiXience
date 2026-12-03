@@ -62,6 +62,7 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
             var row = new VisualElement();
             row.AddToClassList("bt-value");
             row.AddToClassList(BaseField<int>.alignedFieldUssClassName);
+            row.EnableInClassList("bt-value--tall", kind == TreeParameterKind.Motion || TreePreview.IsTreeType(ParameterUtility.ObjectTypeOf(defaultParam)));
 
             var label = new Label(name) { tooltip = ParameterUtility.KindLabel(kind) };
             label.AddToClassList("bt-value__label");
@@ -80,7 +81,9 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
                 onChanged?.Invoke();
             }
 
-            var field = CreateValueField(kind, Write, out show);
+            var field = kind == TreeParameterKind.Motion
+                ? CreateMotionField(so, overridesPath, name, defaultParam, onChanged, out show)
+                : CreateValueField(kind, ParameterUtility.ObjectTypeOf(defaultParam), Write, out show);
             field.AddToClassList("bt-value__field");
             row.Add(field);
 
@@ -102,7 +105,8 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
                 var entry = Find(so, overridesPath, name);
                 var bound = entry?.FindPropertyRelative("bindToParent").stringValue ?? "";
                 var isBound = !string.IsNullOrEmpty(bound);
-                show((entry ?? defaultParam).FindPropertyRelative(valueName));
+                var parameter = entry ?? defaultParam;
+                show(kind == TreeParameterKind.Motion ? parameter : parameter.FindPropertyRelative(valueName));
                 field.style.display = isBound ? DisplayStyle.None : DisplayStyle.Flex;
                 boundLabel.style.display = isBound ? DisplayStyle.Flex : DisplayStyle.None;
                 boundLabel.text = bound;
@@ -139,7 +143,7 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
                 {
                     var parent = p.FindPropertyRelative("name").stringValue;
                     var parentKind = (TreeParameterKind)p.FindPropertyRelative("kind").enumValueIndex;
-                    if (string.IsNullOrEmpty(parent) || !Compatible(kind, parentKind)) continue;
+                    if (string.IsNullOrEmpty(parent) || !ParameterUtility.Compatible(kind, parentKind)) continue;
                     any = true;
                     menu.AddItem(new GUIContent($"{parent}    ({ParameterUtility.KindLabel(parentKind)})"), parent == current, () => Bind(parent));
                 }
@@ -152,7 +156,44 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
             return row;
         }
 
-        static VisualElement CreateValueField(TreeParameterKind kind, Action<Action<SerializedProperty>> write, out Action<SerializedProperty> show)
+        // 移動は値が大きいので、上書きしたときだけその場で編集できるようにする
+        static VisualElement CreateMotionField(SerializedObject so, string overridesPath, string name, SerializedProperty defaultParam, Action onChanged,
+            out Action<SerializedProperty> show)
+        {
+            var container = new VisualElement();
+            var editing = false;
+            show = parameter =>
+            {
+                var isOverride = parameter.serializedObject == so;
+                if (isOverride && editing) return;
+                editing = isOverride;
+                container.Clear();
+                if (isOverride)
+                {
+                    var motion = parameter.FindPropertyRelative("motionValue");
+                    var f = new PropertyField(motion, "");
+                    f.BindProperty(motion);
+                    container.Add(f);
+                    return;
+                }
+
+                var summary = (defaultParam.FindPropertyRelative("motionValue").boxedValue as MotionValue)?.Summary ?? "";
+                var row = new VisualElement { style = { flexDirection = FlexDirection.Row } };
+                row.Add(new Label(summary) { style = { flexGrow = 1, unityTextAlign = TextAnchor.MiddleLeft } });
+                row.Add(new Button(() =>
+                {
+                    so.Update();
+                    var entry = FindOrAdd(so, overridesPath, name, TreeParameterKind.Motion);
+                    ParameterUtility.CopyMotion(defaultParam.FindPropertyRelative("motionValue"), entry.FindPropertyRelative("motionValue"));
+                    so.ApplyModifiedProperties();
+                    onChanged?.Invoke();
+                }) { text = "上書き" });
+                container.Add(row);
+            };
+            return container;
+        }
+
+        static VisualElement CreateValueField(TreeParameterKind kind, Type objectType, Action<Action<SerializedProperty>> write, out Action<SerializedProperty> show)
         {
             switch (kind)
             {
@@ -183,6 +224,26 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
                     f.RegisterValueChangedCallback(e => write(p => p.vector2Value = e.newValue));
                     show = p => f.SetValueWithoutNotify(p.vector2Value);
                     return f;
+                }
+                case TreeParameterKind.Object when objectType != null:
+                {
+                    var f = new AssetPickerField(objectType.Name, () => AssetPicker.WithNone(AssetPicker.AssetEntries(objectType)),
+                        e => write(p => p.objectReferenceValue = e.Value as Object));
+                    if (!TreePreview.IsTreeType(objectType))
+                    {
+                        show = p => f.SetText(AssetPicker.Label(p.objectReferenceValue));
+                        return f;
+                    }
+                    var container = new VisualElement();
+                    container.Add(f);
+                    var preview = new TreePreview();
+                    container.Add(preview);
+                    show = p =>
+                    {
+                        f.SetText(AssetPicker.Label(p.objectReferenceValue));
+                        preview.SetTree(p.objectReferenceValue as BehaviorTreeAsset);
+                    };
+                    return container;
                 }
                 default:
                 {
@@ -227,9 +288,6 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
             return label;
         }
 
-        static bool Compatible(TreeParameterKind a, TreeParameterKind b) =>
-            a == b || (a is TreeParameterKind.Int or TreeParameterKind.Float && b is TreeParameterKind.Int or TreeParameterKind.Float);
-
         static SerializedProperty Find(SerializedObject so, string overridesPath, string name)
         {
             var array = so.FindProperty(overridesPath);
@@ -250,12 +308,7 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
                 array.arraySize++;
                 entry = array.GetArrayElementAtIndex(array.arraySize - 1);
                 entry.FindPropertyRelative("name").stringValue = name;
-                entry.FindPropertyRelative("floatValue").floatValue = 0f;
-                entry.FindPropertyRelative("intValue").intValue = 0;
-                entry.FindPropertyRelative("boolValue").boolValue = false;
-                entry.FindPropertyRelative("vector2Value").vector2Value = default;
-                entry.FindPropertyRelative("objectValue").objectReferenceValue = null;
-                entry.FindPropertyRelative("bindToParent").stringValue = "";
+                ParameterUtility.ResetValues(entry);
             }
             entry.FindPropertyRelative("kind").enumValueIndex = (int)kind;
             return entry;

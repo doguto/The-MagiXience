@@ -5,13 +5,13 @@ using UnityEngine;
 
 namespace Project.Scenes.Battle.Scripts.BehaviorTree
 {
-    [Serializable, NodeInfo("ボスを出して登場の移動を流す。ツリーは StartBossPhase で動き始める", "Action/Boss")]
+    [Serializable, NodeInfo("動き出すのは StartBossPhase から", "Action/Boss")]
     public sealed class SpawnBoss : ActionNode
     {
-        [SerializeField, Tooltip("BossEntityPresenter を持つ Prefab")] GameObject prefab;
+        [SerializeField, Tooltip("BossEntityPresenter 付き")] GameObject prefab;
         [SerializeField] Vector2 position;
-        [SerializeReference, SubclassSelector, Tooltip("登場の移動。戦闘開始時に終わっていなければ終点まで進める")] List<MotionStep> entrance = new();
-        [SerializeField, Tooltip("StartBossPhase で動き始めるツリー")] EnemyTreeAsset tree;
+        [SerializeReference, SubclassSelector, Tooltip("戦闘開始で未完なら終点へ")] List<MotionStep> entrance = new();
+        [SerializeField, Tooltip("StartBossPhase で開始")] EnemyTreeAsset tree;
 
         public EnemyTreeAsset Tree => tree;
 

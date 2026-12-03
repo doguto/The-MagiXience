@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Project.Scenes.Battle.Scripts.BehaviorTree
 {
-    [Serializable, NodeInfo("開始時に条件を 1 回判定し、成立なら 1 番目の子、不成立なら 2 番目の子を実行する (2 番目がなければ何もせず Success)")]
+    [Serializable, NodeInfo("開始時に判定。不成立なら 2 番目の子")]
     public sealed class If : CompositeNode
     {
         [SerializeReference, SubclassSelector] Condition condition;

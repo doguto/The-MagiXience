@@ -4,14 +4,14 @@ using UnityEngine;
 
 namespace Project.Scenes.Battle.Scripts.BehaviorTree
 {
-    [Serializable, NodeInfo("予測線を出して待ってから、子のビームを撃つ。予測線とビームの位置・向きは開始時に 1 回だけ決めて揃える", "Decorator")]
+    [Serializable, NodeInfo("予測線のあと子のビーム", "Decorator")]
     public sealed class WarningLine : DecoratorNode
     {
-        [SerializeField, Tooltip("予測線の Prefab。未指定なら予測線を出さずに待つだけ")] GameObject prefab;
-        [SerializeField, Min(0), Tooltip("子のビームを撃つまでのフレーム数")] int frames = 60;
-        [SerializeField, Min(0), Tooltip("予測線を表示するフレーム数。0 なら Frames と同じ")] int displayFrames;
-        [SerializeField, Min(0f), Tooltip("予測線の太さ。0 なら Prefab の値")] float width;
-        [SerializeField, Tooltip("ON: ビームを撃つまで Running (後ろのノードを待たせる)。OFF: 予測線を出したらすぐ完了し、ビームは予約で撃つ (途中で打ち切られても撃つ)")]
+        [SerializeField, Tooltip("空 = 待つだけ")] GameObject prefab;
+        [SerializeField, Min(0), Tooltip("ビームまで")] int frames = 60;
+        [SerializeField, Min(0), Tooltip("0 = Frames")] int displayFrames;
+        [SerializeField, Min(0f), Tooltip("0 = Prefab の値")] float width;
+        [SerializeField, Tooltip("OFF = 予測線を出したら完了 (ビームは中断されても撃つ)")]
         bool waitForBeam = true;
 
         [NonSerialized] IBeam beam;

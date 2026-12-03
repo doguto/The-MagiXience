@@ -13,12 +13,47 @@ MonoBehaviour:
   m_Name: S2_2_WayAzuma
   m_EditorClassIdentifier: 
   root:
-    rid: 8540147884261901038
+    rid: 4780115880508653656
   detachedNodes: []
-  parameters: []
+  parameters:
+  - name: position
+    kind: 3
+    floatValue: 0
+    intValue: 0
+    boolValue: 0
+    vector2Value: {x: 0, y: 0}
+    objectValue: {fileID: 0}
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    bindToParent: 
   references:
     version: 2
     RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 4780115880508653656
+      type: {class: Sequence, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 1458256111934b1da0e2646671f81ec2
+        graphPosition: {x: 690, y: -10}
+        comment: 
+        children:
+        - rid: 4780115880508653657
+        - rid: 8540147884261901038
+    - rid: 4780115880508653657
+      type: {class: Place, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: a383faf1bedb4dcdb69eff48d67a4832
+        graphPosition: {x: 450, y: 150}
+        comment: 
+        position:
+          value: {x: 0, y: 0}
+          param: position
+        origin: 0
+        rotation:
+          rid: -2
     - rid: 8540147884261901038
       type: {class: Sequence, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -559,10 +594,13 @@ MonoBehaviour:
         guid: 8a03c2a265a741138efa1d9fc512e0f6
         graphPosition: {x: 0, y: 460}
         comment: 
-        preset: {fileID: 0}
-        presetParam: 
-        steps:
-        - rid: 8540147884261901041
+        motion:
+          value:
+            source: 1
+            preset: {fileID: 0}
+            steps:
+            - rid: 8540147884261901041
+          param: 
     - rid: 8540147974269042763
       type: {class: Parallel, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -582,20 +620,26 @@ MonoBehaviour:
         guid: 8ec77772b47e4a47af60e2582fef4a5d
         graphPosition: {x: 2070, y: 750}
         comment: 
-        preset: {fileID: 0}
-        presetParam: 
-        steps:
-        - rid: 8540147884261901059
+        motion:
+          value:
+            source: 1
+            preset: {fileID: 0}
+            steps:
+            - rid: 8540147884261901059
+          param: 
     - rid: 8540147974269042765
       type: {class: Move, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: 1825d076f542433da882f391550e967a
         graphPosition: {x: 2300, y: 760}
         comment: 
-        preset: {fileID: 0}
-        presetParam: 
-        steps:
-        - rid: 8540147884261901057
+        motion:
+          value:
+            source: 1
+            preset: {fileID: 0}
+            steps:
+            - rid: 8540147884261901057
+          param: 
     - rid: 8540147974269042766
       type: {class: Parallel, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -628,20 +672,26 @@ MonoBehaviour:
         guid: 292a5fb5ba9445f6ab59e0fc971e71d4
         graphPosition: {x: 1150, y: 1360}
         comment: 
-        preset: {fileID: 0}
-        presetParam: 
-        steps:
-        - rid: 8540147884261901083
+        motion:
+          value:
+            source: 1
+            preset: {fileID: 0}
+            steps:
+            - rid: 8540147884261901083
+          param: 
     - rid: 8540147974269042769
       type: {class: Move, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: a2ab51f66b8040c69412dc2df4c006cf
         graphPosition: {x: 1380, y: 1360}
         comment: 
-        preset: {fileID: 0}
-        presetParam: 
-        steps:
-        - rid: 8540147884261901084
+        motion:
+          value:
+            source: 1
+            preset: {fileID: 0}
+            steps:
+            - rid: 8540147884261901084
+          param: 
     - rid: 8540152000000000004
       type: {class: Cycle, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:

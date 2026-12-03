@@ -7,16 +7,16 @@ using UnityEngine;
 namespace Project.Scenes.Battle.Scripts.BehaviorTree
 {
     // 撃つ攻撃ではないので ShotNode に乗せない (向き・弾の動き・ダメージの欄は使わない)
-    [Serializable, NodeInfo("周囲に弾を並べ、渦を巻きながら中心へ集める溜めの演出", "Action/Effect")]
+    [Serializable, NodeInfo("溜め演出", "Action/Effect")]
     public sealed class ChargeEffect : ActionNode
     {
         [SerializeField] BulletEntityPresenter prefab;
-        [SerializeField, Tooltip("ツリーの Object パラメータ名。指定すると Prefab の代わりにその値を使う")] string prefabParam;
+        [SerializeField, Tooltip("Prefab の代わりの Object パラメータ")] string prefabParam;
         [SerializeField] BtInt count = 16;
         [SerializeField] BtFloat radius = 1.5f;
         [SerializeField] BtFloat targetRadius = 0f;
         [SerializeField] BtInt gatherFrames = 60;
-        [SerializeField, Tooltip("度/秒。負で時計回り")] BtFloat rotationSpeed = 480f;
+        [SerializeField, Tooltip("度/秒。負 = 時計回り")] BtFloat rotationSpeed = 480f;
         [SerializeField] SeType se;
 
         [NonSerialized] BulletConfig spec;
