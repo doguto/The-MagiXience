@@ -3,22 +3,15 @@ using UnityEngine;
 
 namespace Project.Scenes.Battle.Scripts.BehaviorTree
 {
-    [Serializable, NodeInfo("出ているボスにツリーを付けて戦闘を始め、撃破演出が終わるまで待つ", "Action/Boss")]
+    [Serializable, NodeInfo("SpawnBoss で出したボスのツリーを動かして戦闘を始め、撃破演出が終わるまで待つ", "Action/Boss")]
     public sealed class BossBattle : ActionNode
     {
-        [SerializeField, Tooltip("未指定なら BossDefinition のツリー")] EnemyTreeAsset tree;
-
         [NonSerialized] bool started;
-
-        public EnemyTreeAsset Tree => tree;
-
-        public override string Summary => tree ? tree.name : "(BossDefinition のツリー)";
 
         protected override void OnEnter(BattleContext ctx)
         {
             var host = ctx.Services.BossHost;
-            var resolved = tree != null ? tree : host?.Current != null ? host.Current.Tree : null;
-            started = host != null && host.Current != null && host.StartBattle(resolved) != null;
+            started = host != null && host.StartBattle() != null;
             if (!started) Debug.LogWarning("[BehaviorTree] BossBattle: ボスが出ていないか、ツリーがありません");
         }
 

@@ -15,7 +15,7 @@ StageData.asset
                                           ├─ Section "Way"  … 道中
                                           └─ Section "Boss" … 会話 → ボス戦 → 撃破後の会話
                                                ├─ PlayScenario ──► ScenarioData (会話)
-                                               └─ SpawnBoss / BossBattle ──► Stage{N}_Boss.asset (BossDefinition)
+                                               └─ SpawnBoss ──► ボス Prefab / Stage{N}Boss_Tree (EnemyTreeAsset)
                                                                               └─ tree ──► Stage{N}Boss_Tree.asset (ボス自身が実行)
 
 BattleScenePresenter (IScenarioService を実装)
@@ -53,7 +53,7 @@ BT の適用範囲は次の 3 層である。
 | `.../BehaviorTree/Decorator/` | 子を 1 つ持つノード |
 | `.../BehaviorTree/Condition/` | 条件（`Condition` の派生） |
 | `.../BehaviorTree/Action/` | 子を持たないノード |
-| `.../BehaviorTree/Parts/` | ノードではない部品（撃ち方・方向・弾の設定・出現の並びなど）と `BossDefinition` |
+| `.../BehaviorTree/Parts/` | ノードではない部品（撃ち方・方向・弾の設定・出現の並びなど） |
 | `Assets/Project/Scenes/Battle/Scripts/Runtime/` | ツリーの実行基盤（`BattleWorld` / `BattleClock` / `BattleFlow`、敵と弾の `IAgent`、出現・プール、消えるとき、合図） |
 | `.../Runtime/Stage/` | ステージサービスと外力の受け口 |
 | `.../Runtime/Motion/` | `MotionStep` と各ステップ、実行器、`MotionPreset` / `EaseCurveAsset` |
@@ -101,7 +101,7 @@ BT の適用範囲は次の 3 層である。
 | 種類 | Create メニュー | 使う場所 | 置けるノード | SubTree で使えるツリー |
 |---|---|---|---|---|
 | `StageTreeAsset` | `Battle > Behavior Tree > Stage` | `BattleStageAsset.tree` | `EnemyActionNode` 以外 | Common と Stage |
-| `EnemyTreeAsset` | `Battle > Behavior Tree > Enemy` | `Spawn.behavior` / `BossDefinition.tree` / `BossBattle.tree` | すべて | Common と Enemy |
+| `EnemyTreeAsset` | `Battle > Behavior Tree > Enemy` | `Spawn.behavior` / `SpawnBoss.tree` | すべて | Common と Enemy |
 | `BulletTreeAsset` | `Battle > Behavior Tree > Bullet` | `BulletConfig.behavior` | `EnemyActionNode` 以外 | Common と Bullet |
 | `CommonTreeAsset` | `Battle > Behavior Tree > Common` | どの種類からも SubTree で使う（`BT/Attack/` の攻撃、撃破時のツリーなど） | `EnemyActionNode` 以外 | Common だけ |
 
@@ -126,16 +126,16 @@ BT の適用範囲は次の 3 層である。
 | `services` | `List<StageServiceDefinition>` (`[SerializeReference]`)。このステージでだけ有効な機能（風など） |
 | `tree` | ステージツリー。ルートは Stage ノードにする。Success で完了するとステージクリア |
 
-### 3.4 BossDefinition
+### 3.4 ボスの設定 (SpawnBoss ノード)
 
-`Battle/BossDefinition.cs`（`Create > Battle > Boss Definition`）。ボス 1 体を出すのに必要なものをまとめ、SpawnBoss / BossBattle ノードから参照する。
+ボス 1 体を出すのに必要なものは SpawnBoss ノードにだけ置く。BossBattle は設定を持たず、直前の SpawnBoss で出したボスのツリーを動かす。
 
 | フィールド | 説明 |
 |---|---|
 | `prefab` | `BossEntityPresenter` を持つ Prefab |
-| `spawnPosition` | 生成位置 |
+| `position` | 生成位置 |
 | `entrance` | 登場の移動 (`List<MotionStep>`)。戦闘開始時に終わっていなければ終点まで進める |
-| `tree` | ボス自身が実行するツリー。BossBattle で別のツリーを指定しなければこれを使う |
+| `tree` | ボス自身が実行するツリー。BossBattle で動き始める |
 
 ### 3.5 BattleContext
 
@@ -404,8 +404,8 @@ BGM と会話はサービス経由で Presenter が直接受ける。
 
 `BattleFlow` が `IBossHost` を実装する。
 
-- `Spawn(BossDefinition)`: Prefab を `spawnPosition` に生成し、`entrance` を `MotionTickable` として流す。ボスは同時に 1 体まで。
-- `StartBattle(tree)`: 登場移動を終点まで一気に進めて止め、`EnemyAgent` を付けて `Services.Boss` に登録する。
+- `Spawn(prefab, position, entrance, tree)`: Prefab を `position` に生成し、`entrance` を `MotionTickable` として流す。`tree` は戦闘開始まで持っておく。ボスは同時に 1 体まで。
+- `StartBattle()`: 登場移動を終点まで一気に進めて止め、Spawn で受け取ったツリーで `EnemyAgent` を付けて `Services.Boss` に登録する。
 - ボス死亡 (`OnDeath`) で `Services.Boss.Stop()`、撃破演出完了 (`OnDeathSequenceCompleted`) で `IsDefeated` が true になり、BossBattle ノードが Success を返す。
 - ボス戦の勝敗はボスツリーの結果ではなくボスの撃破で決まる。ボスツリーが先に完了しても BossBattle は終わらない。
 
@@ -419,7 +419,7 @@ BGM と会話はサービス経由で Presenter が直接受ける。
 
 - Retry / タイトル戻り / ステージ完了では `flow.Stop()` が呼ばれ、ステージツリーの Abort（実行中の会話も閉じる）、ボスの破棄、弾の消去、`BattleClock.End()` → `BattleWorld.Clear()`（tickables・予約の破棄、`SetStage(null)` によるサービスの End）を行う。次の開始時に新しい `BattleWorld` が作られる。`EnemyPool` と弾の共有プールは作り直さず使い回す。
 - リトライは `CheckpointSection` の Section から `resume = true` で再開する。その Section の `skipOnResume` が ON の Scenario は会話を出さず、コマンドだけを順に即実行する（ボス前の会話を飛ばしてもボスは出る）。
-- `Tools/Battle Debug Launcher` は、ステージのツリーを SubTree とボスのツリー（`BossBattle` のツリー、未指定なら直前の `SpawnBoss` の `BossDefinition.Tree`）の中まで展開して表示し、選んだノードから起動する。`DebugRuntimeModelInitializer` には `stageNumber`・`startSection`（Stage 直下の並び順）・`startNodePath`（ルートから選んだノードまでの `Node.Guid` を `,` でつないだもの）・`bossStartHpPercent` を渡す。途中の Section から始めた場合は resume 扱いで会話を飛ばす。
+- `Tools/Battle Debug Launcher` は、ステージのツリーを SubTree とボスのツリー（`BossBattle` では直前の `SpawnBoss` の `tree`）の中まで展開して表示し、選んだノードから起動する。`DebugRuntimeModelInitializer` には `stageNumber`・`startSection`（Stage 直下の並び順）・`startNodePath`（ルートから選んだノードまでの `Node.Guid` を `,` でつないだもの）・`bossStartHpPercent` を渡す。途中の Section から始めた場合は resume 扱いで会話を飛ばす。
 - 経路は `BattleServices.Jump`（`NodeJump`）がたどる。`Node.Tick` で `OnEnter` の直前に `Arrive` を呼び、直前に着いたノードの子（SubTree / BossBattle ならその先のツリーのルート）で Guid が経路と一致すれば先へ進める。選んだノードに着いたら `Jump` は null に戻り、以降は普通に実行する。
 - 経路上の親は `JumpTarget` で経路が続く子から始める: Stage / Sequence / Selector / Cycle はその子の位置から、If / RandomSelect はその子を選び、HpSections はその段階に入る区切りまで HP を下げ、PlayScenario は会話を飛ばしてコマンドだけ流す。Parallel / Loop / Repeat / Delay などは変えない（並ぶ子とのタイミングを保つため）。
 - Sequence / Cycle で飛ばした前の子には `Node.FastForward` を呼び、実行はせずに後のノードが前提にする状態だけ進める。既定は子へ順に呼ぶだけで、Until / Phase / WaitUntil は条件の `FastForward`（BGM の位置）、PlayBgm は BGM の再生、SpawnBoss はボスの登場を行う。If は条件で選ぶ方の子だけに呼ぶ。`BossBattle` より後のノードから始めることはできない（警告を出す）。

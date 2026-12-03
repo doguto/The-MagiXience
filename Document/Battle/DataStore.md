@@ -5,7 +5,7 @@
 `DataStore` は ScriptableObject を使ったマスターデータ・ステージ進行データの置き場である。データは大きく分けて以下の3系統から成る。
 
 - **マスターデータ系**（`BgmData` / `SeData` / `CharacterData` / `StageData`）: 単純な `List<T>` を持つだけの ScriptableObject。
-- **バトル進行系**（`Commons/BT/` と `Stage{N}/BT/` 配下の `BattleStageAsset` / `BossDefinition` / ツリー（`StageTreeAsset` / `EnemyTreeAsset` / `BulletTreeAsset` / `CommonTreeAsset`）/ `MotionPreset` / `BulletPreset` / `EaseCurveAsset`）: BehaviorTree 形式のステージ・ボス・敵・攻撃データ。ノードは `SerializeReference + SubclassSelector` によるポリモーフィックな構成で保存される。
+- **バトル進行系**（`Commons/BT/` と `Stage{N}/BT/` 配下の `BattleStageAsset` / ツリー（`StageTreeAsset` / `EnemyTreeAsset` / `BulletTreeAsset` / `CommonTreeAsset`）/ `MotionPreset` / `BulletPreset` / `EaseCurveAsset`）: BehaviorTree 形式のステージ・ボス・敵・攻撃データ。ノードは `SerializeReference + SubclassSelector` によるポリモーフィックな構成で保存される。
 - **シナリオ系**（`Stage{N}/Scenario/` 配下の `ScenarioData`）: 会話・演出イベントを `function` / `args` という汎用コマンド列で表現する簡易スクリプト形式。
 
 これに加えて、開発用の `Test` フォルダが存在する。
@@ -24,7 +24,7 @@ StageData.asset
                                    │    ├─ attack    ──► Stage{N}/BT/Attack/*.asset (敵に渡す攻撃ツリー)
                                    │    └─ death     ──► 撃破時のツリー
                                    ├─ PlayScenario ノード ──► Stage{N}/Scenario/Stage{N}WayScenario.asset / Stage{N}BossScenario.asset
-                                   └─ SpawnBoss / BossBattle ノード ──► Stage{N}/BT/Stage{N}_Boss.asset (BossDefinition)
+                                   └─ SpawnBoss ノード ──► ボス Prefab / Stage{N}/BT/Stage/Stage{N}Boss_Tree.asset
                                         ├─ prefab / spawnPosition / entrance (MotionStep[])
                                         └─ tree ──► Stage{N}/BT/Stage/Stage{N}Boss_Tree.asset
                                                      ├─ SubTree ノード ──► Stage{N}/BT/Attack/*.asset
@@ -110,7 +110,6 @@ Assets/Project/DataStore/Commons/BT/
 
 Assets/Project/DataStore/Stage{N}/BT/
 ├── Stage{N}_BT.asset       # BattleStageAsset (StageData.stageAddress の参照先)
-├── Stage{N}_Boss.asset     # BossDefinition (SpawnBoss / BossBattle ノードの参照先)
 ├── Stage/                  # ステージツリー Stage{N}_Tree (StageTreeAsset) とボスのツリー Stage{N}Boss_Tree (EnemyTreeAsset)
 ├── Attack/                 # 攻撃パターンのツリー S{N}_* (CommonTreeAsset)。雑魚の attack パラメータやボスの SubTree から参照
 ├── Motion/                 # MotionPreset (移動ステップ列)。Spawn.motionPreset (敵の移動)、Move、弾の移動に使う
@@ -133,18 +132,18 @@ Assets/Project/DataStore/Stage{N}/BT/
 | `services` | `List<StageServiceDefinition>` | このステージでだけ有効な機能（例: `WindServiceDefinition`） |
 | `tree` | `StageTreeAsset` | ステージツリー（`Stage/Stage{N}_Tree`）。Success で完了するとステージクリア |
 
-Addressables には「アドレス = アセットパス」で Default Local Group に登録する。`StageData.stageAddress` にそのパスを書く。ツリー・BossDefinition・会話など、ここから参照されるアセットは依存として一緒に読み込まれるので個別の登録は要らない。
+Addressables には「アドレス = アセットパス」で Default Local Group に登録する。`StageData.stageAddress` にそのパスを書く。ツリー・ボス Prefab・会話など、ここから参照されるアセットは依存として一緒に読み込まれるので個別の登録は要らない。
 
-### BossDefinition（`Stage{N}_Boss.asset`）
+### ボスの設定（ステージツリーの SpawnBoss ノード）
 
-- 定義: `Assets/Project/Scenes/Battle/Scripts/BehaviorTree/Parts/BossDefinition.cs`（`Create > Battle > Boss Definition`）
+ボス用のアセットは作らず、ステージツリーの SpawnBoss ノードに直接書く。BossBattle ノードは設定を持たない。
 
 | フィールド | 型 | 説明 |
 |---|---|---|
 | `prefab` | `GameObject` | ボス Prefab（`BossEntityPresenter` 必須） |
-| `spawnPosition` | `Vector3` | 生成位置 |
+| `position` | `Vector2` | 生成位置 |
 | `entrance` | `List<MotionStep>` | 登場の移動（秒指定）。戦闘開始時に終わっていなければ終点まで進める |
-| `tree` | `EnemyTreeAsset` | ボス自身が実行するツリー（`Stage/Stage{N}Boss_Tree`）。BossBattle ノードで別のツリーを指定しなければこれを使う |
+| `tree` | `EnemyTreeAsset` | ボス自身が実行するツリー（`Stage/Stage{N}Boss_Tree`）。BossBattle ノードで動き始める |
 
 ### BehaviorTreeAsset（`Commons/BT/Enemy` と `Stage/` `Attack/` `Enemy/`）
 

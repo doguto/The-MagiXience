@@ -21,6 +21,21 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+    - rid: 4780115880508653645
+      type: {class: MoveToMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
+      data:
+        targetOffset: {x: 3.7, y: 0, z: 0}
+        isRelative: 0
+        duration: 2
+        ease:
+          easeValue: 6
+          customCurve:
+            serializedVersion: 2
+            m_Curve: []
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+          curvePreset: {fileID: 0}
     - rid: 8540147960821842032
       type: {class: Stage, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -117,7 +132,6 @@ MonoBehaviour:
         guid: 93d126ed8c2a4b9e9530271e9ba2c95e
         graphPosition: {x: 1099, y: 619}
         comment: 
-        tree: {fileID: 0}
     - rid: 8540147960821842042
       type: {class: Wait, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -632,7 +646,11 @@ MonoBehaviour:
         guid: 96fa64498c0f46e686f8514fa9734442
         graphPosition: {x: 679, y: 959}
         comment: 
-        boss: {fileID: 11400000, guid: be4554accaab95640b2b09156f42d093, type: 2}
+        prefab: {fileID: 5806677969891141097, guid: c0649156baeca8740b78c7a7fc736c8a, type: 3}
+        position: {x: 10, y: 0}
+        entrance:
+        - rid: 4780115880508653645
+        tree: {fileID: 11400000, guid: 90a14348bcb9bdd4393689e8f04cc21b, type: 2}
     - rid: 8540147960821842095
       type: {class: PlayBgm, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:

@@ -1,28 +1,33 @@
 using System;
+using System.Collections.Generic;
+using Project.Scenes.Battle.Scripts.Runtime.Motion;
 using UnityEngine;
 
 namespace Project.Scenes.Battle.Scripts.BehaviorTree
 {
-    // ---------- ボス ----------
-
-    [Serializable, NodeInfo("ボスを出して登場の移動を流す。ツリーはまだ付けない (BossBattle で付ける)", "Action/Boss")]
+    [Serializable, NodeInfo("ボスを出して登場の移動を流す。ツリーは BossBattle で動き始める", "Action/Boss")]
     public sealed class SpawnBoss : ActionNode
     {
-        [SerializeField] BossDefinition boss;
+        [SerializeField, Tooltip("BossEntityPresenter を持つ Prefab")] GameObject prefab;
+        [SerializeField] Vector2 position;
+        [SerializeReference, SubclassSelector, Tooltip("登場の移動。戦闘開始時に終わっていなければ終点まで進める")] List<MotionStep> entrance = new();
+        [SerializeField, Tooltip("BossBattle で動き始めるツリー")] EnemyTreeAsset tree;
 
-        public BossDefinition Boss => boss;
+        public EnemyTreeAsset Tree => tree;
 
-        public override string Summary => boss ? boss.name : "(ボス未設定)";
+        public override string Summary =>
+            (prefab ? prefab.name : "(未設定)") + (tree ? $" / {tree.name}" : " / (ツリー未設定)")
+            + (entrance.Count > 0 ? $" / 登場: {MotionStep.Describe(entrance)}" : "");
 
         protected override NodeStatus OnTick(BattleContext ctx)
         {
             var host = ctx.Services.BossHost;
-            if (host == null || boss == null)
+            if (host == null)
             {
-                Debug.LogWarning("[BehaviorTree] SpawnBoss: BossHost または BossDefinition がありません");
+                Debug.LogWarning("[BehaviorTree] SpawnBoss: BossHost がありません");
                 return NodeStatus.Failure;
             }
-            return host.Spawn(boss) ? NodeStatus.Success : NodeStatus.Failure;
+            return host.Spawn(prefab, position, entrance, tree) ? NodeStatus.Success : NodeStatus.Failure;
         }
 
         // 後の BossBattle が出ているボスを前提にするため、飛ばしても出しておく

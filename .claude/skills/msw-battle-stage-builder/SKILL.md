@@ -1,6 +1,6 @@
 ---
 name: msw-battle-stage-builder
-description: Magic-science-world（Unity製2Dシューティング）のBattle Sceneで、ステージ（道中・会話・ボス戦）や敵・ボスの攻撃/移動を BehaviorTree で実装・修正するためのスキル。BattleStageAsset・BossDefinition・BehaviorTree（Stage / Enemy / Bullet / Common）・MotionPreset の作成、ステージ固有サービス（風など）の宣言、StageData/Addressables への登録、BGM・会話の接続、再生確認までをガイドする。ユーザーが「新ステージ」「ステージ3を実装」「道中を追加」「ボス戦を作りたい」「弾幕を追加」「敵の攻撃パターンを作りたい」「中ボスを作る」「発狂(Strong)フェーズを追加」「BT/ツリーを組みたい」「ビームを撃たせたい」のように言った場合、たとえ「ステージ」という単語を使っていなくても必ずこのスキルを参照すること。Battle Scene 関連のアセット作業だと判断したら真っ先にこのスキルを読むこと。
+description: Magic-science-world（Unity製2Dシューティング）のBattle Sceneで、ステージ（道中・会話・ボス戦）や敵・ボスの攻撃/移動を BehaviorTree で実装・修正するためのスキル。BattleStageAsset・BehaviorTree（Stage / Enemy / Bullet / Common）・MotionPreset の作成、ステージ固有サービス（風など）の宣言、StageData/Addressables への登録、BGM・会話の接続、再生確認までをガイドする。ユーザーが「新ステージ」「ステージ3を実装」「道中を追加」「ボス戦を作りたい」「弾幕を追加」「敵の攻撃パターンを作りたい」「中ボスを作る」「発狂(Strong)フェーズを追加」「BT/ツリーを組みたい」「ビームを撃たせたい」のように言った場合、たとえ「ステージ」という単語を使っていなくても必ずこのスキルを参照すること。Battle Scene 関連のアセット作業だと判断したら真っ先にこのスキルを読むこと。
 ---
 
 # Battle Stage Builder（BehaviorTree 版）
@@ -34,12 +34,10 @@ StageData.asset (stageNumber ごとに stageAddress)
             Stage
               ├─ Section "Way"  [Way]  : Sequence[ PlayBgm(BattleWay), Wave..., Wait 120 ]
               └─ Section "Boss" [Boss] : Sequence[ PlayScenario(ボス前の会話, skipOnResume=ON)
-                                                     ├─ OnCommand "SpawnBoss"   → SpawnBoss(Stage{N}_Boss)
+                                                     ├─ OnCommand "SpawnBoss"   → SpawnBoss(Prefab / 出現位置 / 登場移動 / Stage{N}Boss_Tree)
                                                      └─ OnCommand "PlayBossBgm" → PlayBgm(BattleBoss)
                                                   , BossBattle, Wait 120
                                                   , PlayScenario(撃破後の会話, skipOnResume=OFF, restorePlayerControl=OFF) ]
-
-BossDefinition (Stage{N}_Boss)  … Prefab / 出現位置 / 登場移動 / ボスのツリー (Stage{N}Boss_Tree)
 
 Commons/BT/Enemy  … 全ステージ共通の雑魚ツリー (EnemyTreeAsset。パラメータは attack / death)
   Parallel(All)[ MoveSelf, Sequence[ SetDespawnBehavior($death), SubTree($attack) ] ]
@@ -47,7 +45,7 @@ Commons/BT/Enemy  … 全ステージ共通の雑魚ツリー (EnemyTreeAsset。
 
 BehaviorTreeAsset (抽象。実体は種類ごとに作る)
   ├─ StageTreeAsset  … Create > Battle > Behavior Tree > Stage   (BattleStageAsset.tree)
-  ├─ EnemyTreeAsset  … Create > Battle > Behavior Tree > Enemy   (Spawn.behavior / BossDefinition.tree / BossBattle.tree)
+  ├─ EnemyTreeAsset  … Create > Battle > Behavior Tree > Enemy   (Spawn.behavior / SpawnBoss.tree)
   ├─ BulletTreeAsset … Create > Battle > Behavior Tree > Bullet  (BulletConfig.behavior)
   └─ CommonTreeAsset … Create > Battle > Behavior Tree > Common  (Attack/ の攻撃、撃破時のツリーなど SubTree で使い回すもの)
   中身: Root: Node / Parameters: $名前 で参照できる値 (SubTree・BulletConfig から上書き可。attack / death は Spawn の同名の欄で渡す)
@@ -70,7 +68,7 @@ BehaviorTreeAsset (抽象。実体は種類ごとに作る)
 3. **下から作る**（[authoring.md](references/authoring.md)）:
    1. `MotionPreset` / `EaseCurve`（必要なものだけ）
    2. 攻撃ツリー（`Attack/`、`CommonTreeAsset`）。特殊な敵がいるときだけ専用ツリー（`Enemy/`、`EnemyTreeAsset`）
-   3. ボスのツリー（`Stage/Stage{N}Boss_Tree`、`EnemyTreeAsset`）と `BossDefinition`（`Stage{N}_Boss`）
+   3. ボスのツリー（`Stage/Stage{N}Boss_Tree`、`EnemyTreeAsset`）
    4. ステージツリー（`Stage/Stage{N}_Tree`、`StageTreeAsset`）。Stage → Section を組み、会話は PlayScenario ノードで参照して OnCommand を付ける
    5. `BattleStageAsset`（`Stage{N}_BT`）。必要ならサービスを宣言する
 4. **登録**: `StageData.stageAddress` と Addressables を設定し、BGM の登録を確認する → [stage-registration.md](references/stage-registration.md)

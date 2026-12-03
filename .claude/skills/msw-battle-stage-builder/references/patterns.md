@@ -51,7 +51,7 @@ Stage{N}/BT/Attack/S{N}_xxx (攻撃ツリー。CommonTreeAsset)
 - 撃破時のツリーは敵からも弾からも使えるよう `CommonTreeAsset` で作る。
 - ツリーが終わっても雑魚は消えない。撃破・寿命・画面外（一度画面に入ってから出たとき）で消える。
 
-## ボスツリー（`BossDefinition.Tree`、ボス自身が実行）
+## ボスツリー（`SpawnBoss.tree`、ボス自身が実行）
 
 BGM の区切りでフェーズを進める例:
 ```

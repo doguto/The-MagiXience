@@ -209,12 +209,12 @@ namespace Project.Editor
     {
         public static StartNodeEntry Build(StageTreeAsset tree)
         {
-            BossDefinition lastBoss = null;
-            return Visit(tree.Root, null, null, new List<string>(), new HashSet<BehaviorTreeAsset> { tree }, ref lastBoss);
+            EnemyTreeAsset lastBossTree = null;
+            return Visit(tree.Root, null, null, new List<string>(), new HashSet<BehaviorTreeAsset> { tree }, ref lastBossTree);
         }
 
         // Section の番号は、親が Stage (深さ 0) のとき子として何番目か。実行時と同じく null の子は数えない
-        static StartNodeEntry Visit(BtNode node, string treeName, StartNodeEntry parent, List<string> path, HashSet<BehaviorTreeAsset> visiting, ref BossDefinition lastBoss)
+        static StartNodeEntry Visit(BtNode node, string treeName, StartNodeEntry parent, List<string> path, HashSet<BehaviorTreeAsset> visiting, ref EnemyTreeAsset lastBossTree)
         {
             path.Add(node.Guid);
             var label = LabelOf(node);
@@ -228,18 +228,18 @@ namespace Project.Editor
             };
             entry.Breadcrumb = parent == null ? label : parent.Breadcrumb + "  >  " + label;
 
-            if (node is SpawnBoss spawn && spawn.Boss != null) lastBoss = spawn.Boss;
+            if (node is SpawnBoss spawn) lastBossTree = spawn.Tree;
 
             foreach (var child in node.Children)
             {
                 if (child == null) continue;
-                entry.Children.Add(Visit(child, null, entry, path, visiting, ref lastBoss));
+                entry.Children.Add(Visit(child, null, entry, path, visiting, ref lastBossTree));
             }
 
-            var inner = InnerTree(node, lastBoss);
+            var inner = InnerTree(node, lastBossTree);
             if (inner != null && visiting.Add(inner))
             {
-                entry.Children.Add(Visit(inner.Root, inner.name, entry, path, visiting, ref lastBoss));
+                entry.Children.Add(Visit(inner.Root, inner.name, entry, path, visiting, ref lastBossTree));
                 visiting.Remove(inner);
             }
 
@@ -248,12 +248,12 @@ namespace Project.Editor
         }
 
         // 実行時に子ではなく別のツリーへ続くノード。treeParam で実行時に決まる SubTree はたどれない
-        static BehaviorTreeAsset InnerTree(BtNode node, BossDefinition lastBoss)
+        static BehaviorTreeAsset InnerTree(BtNode node, EnemyTreeAsset lastBossTree)
         {
             BehaviorTreeAsset tree = node switch
             {
                 SubTree sub when string.IsNullOrEmpty(sub.TreeParam) => sub.Tree,
-                BossBattle battle => battle.Tree != null ? battle.Tree : lastBoss != null ? lastBoss.Tree : null,
+                BossBattle => lastBossTree,
                 _ => null,
             };
             return tree != null && tree.Root != null ? tree : null;

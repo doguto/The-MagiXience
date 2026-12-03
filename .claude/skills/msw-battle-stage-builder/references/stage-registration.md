@@ -8,7 +8,6 @@
 Assets/Project/DataStore/Stage{N}/
 ├─ BT/
 │   ├─ Stage{N}_BT.asset       # BattleStageAsset (StageData.stageAddress の参照先。1 ステージに 1 つ)
-│   ├─ Stage{N}_Boss.asset     # BossDefinition (SpawnBoss / BossBattle ノードから参照)
 │   ├─ Stage/                  # ステージツリー Stage{N}_Tree (Stage) とボスのツリー Stage{N}Boss_Tree (Enemy)
 │   ├─ Attack/                 # 攻撃ツリー S{N}_* (Common。雑魚の attack パラメータ、ボスの SubTree から参照)
 │   ├─ Motion/                 # MotionPreset (敵・ボス・弾の移動。雑魚は Spawn の motionPreset)
@@ -29,11 +28,11 @@ Assets/Project/DataStore/Stage{N}/
 | Services | このステージでだけ有効な機能（`WindService` など）。ステージ単位で、道中からボス戦まで続く。宣言しないものは存在しない扱い |
 | Tree | ステージツリー。ルートは Stage ノード。Success で完了するとステージクリア |
 
-`BossDefinition`（`.../BehaviorTree/Parts/BossDefinition.cs`）の項目:
+ボスの設定はステージツリーの `SpawnBoss` ノードにだけ書く（ボス用のアセットは作らない。`BossBattle` は設定を持たない）:
 
 | 項目 | 内容 |
 |---|---|
-| Prefab / Spawn Position | ボス（`BossEntityPresenter` 付き Prefab）と出現位置 |
+| Prefab / Position | ボス（`BossEntityPresenter` 付き Prefab）と出現位置 |
 | Entrance | 登場時の移動（`MotionStep` の列）。BossBattle の開始時に終わっていなければ終点まで進める |
 | Tree | ボス自身が実行するツリー。BossBattle で開始し、ボス撃破（撃破演出の完了）で BossBattle が完了する |
 
@@ -89,5 +88,5 @@ soundManager.PlayBGMAsync(sceneType, bgmType).Forget();
 
 - 既存の `Stage{N}_BT` は Default Local Group に、アドレス = アセットパスで登録済み。
 - 新しい `BattleStageAsset` を作ったら、Addressables Groups ウィンドウで Default Local Group に追加し、アドレスをアセットパスにする。MCP から行う場合は `AddressableAssetSettingsDefaultObject.Settings.CreateOrMoveEntry(guid, settings.DefaultGroup)` で登録し、`entry.address` にパスを入れる。
-- `BattleStageAsset` から参照されるツリー・`BossDefinition`・`MotionPreset`・会話は、依存関係として一緒に読み込まれるので個別の登録は要らない。
+- `BattleStageAsset` から参照されるツリー・ボス Prefab・`MotionPreset`・会話は、依存関係として一緒に読み込まれるので個別の登録は要らない。
 - ステージ開始時に、`BattleStageAsset` から参照をたどって見つかった弾 Prefab（1 種類 30 発）とプール対象の敵 Prefab（1 種類 4 体）が事前生成される（`StagePrefabCollector`）。Prefab の中身はたどらないので、Prefab の中からだけ参照される弾や敵は事前生成されない（初回の使用時に生成される）。
