@@ -12,8 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad8d74a6da2b57c4288abee5efee3baf, type: 3}
   m_Name: Stage7_BT
   m_EditorClassIdentifier: 
-  services: []
+  services:
+  - rid: 78022660904714314
   tree: {fileID: 11400000, guid: 5b33c2502a5ae3744936bc31c33ae442, type: 2}
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 78022660904714314
+      type: {class: BossRegenServiceDefinition, ns: Project.Scenes.Battle.Scripts.Runtime, asm: Presenter}
+      data:
+        initialHpPerSecond: 0
+        capAtHpBreak: 0

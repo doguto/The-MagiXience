@@ -48,7 +48,7 @@ namespace Project.Scenes.Battle.Scripts.Model.Entity
 
         protected void SetCurrentHp(int value)
         {
-            currentHp.Value = Mathf.Max(0, value);
+            currentHp.Value = Mathf.Clamp(value, 0, MaxHp);
 
             if (currentHp.Value <= 0)
             {
