@@ -1,0 +1,177 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 205a3f5b8fdb98048b6364dba0cb2d0a, type: 3}
+  m_Name: Stage6_Tree
+  m_EditorClassIdentifier: 
+  root:
+    rid: 4780116026295320651
+  detachedNodes: []
+  parameters: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 4780116026295320651
+      type: {class: Stage, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 239fb0d957b844bcb6a36052b4417621
+        graphPosition: {x: -120, y: 125}
+        comment: 
+        children:
+        - rid: 4780116026295320652
+        - rid: 4780116026295320653
+    - rid: 4780116026295320652
+      type: {class: Section, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 07492785328e490ba65fdc712fa64471
+        graphPosition: {x: -584, y: 295}
+        comment: "\u9053\u4E2D"
+        child:
+          rid: 4780116026295320654
+        label: Way
+        situation: 0
+    - rid: 4780116026295320653
+      type: {class: Section, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: da4c9ccbee954b629ccaf1685006ffb7
+        graphPosition: {x: 344, y: 295}
+        comment: "\u30DC\u30B9\u6226"
+        child:
+          rid: 4780116026295320655
+        label: Boss
+        situation: 1
+    - rid: 4780116026295320654
+      type: {class: Sequence, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 005d50440b374deaa066dff1540a6182
+        graphPosition: {x: -584, y: 465}
+        comment: 
+        children:
+        - rid: 4780116026295320656
+        - rid: 4780116026295320657
+    - rid: 4780116026295320655
+      type: {class: Sequence, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 4ac5d8608a8944bcab626f0581a8d5ab
+        graphPosition: {x: 344, y: 465}
+        comment: 
+        children:
+        - rid: 4780116026295320663
+        - rid: 4780116026295320660
+        - rid: 4780116026295320661
+        - rid: 4780116026295320664
+    - rid: 4780116026295320656
+      type: {class: PlayBgm, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 8f93f11203504d8f977ab26fd346c8ab
+        graphPosition: {x: -724, y: 619}
+        comment: 
+        bgm: 1
+    - rid: 4780116026295320657
+      type: {class: Wait, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 27904b642ab946118489352be1c62a84
+        graphPosition: {x: -444, y: 619}
+        comment: "\u4EEE: \u9053\u4E2D\u672A\u5B9F\u88C5"
+        frames:
+          value: 120
+          param: 
+    - rid: 4780116026295320658
+      type: {class: SpawnBoss, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: c4b75287986141288d080c0485ec02aa
+        graphPosition: {x: -164, y: 619}
+        comment: 
+        prefab: {fileID: 5806677969891141097, guid: c519a659afdc99e4bb138059d319ef2e, type: 3}
+        position: {x: 10, y: 0}
+        entrance:
+          source: 1
+          preset: {fileID: 0}
+          steps:
+          - rid: 4780116026295320662
+        tree: {fileID: 11400000, guid: 5d1a16d6996771841bc5c194749e1efd, type: 2}
+    - rid: 4780116026295320659
+      type: {class: PlayBgm, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 0462652c7ce34124b26522adbd01a999
+        graphPosition: {x: 233, y: 619}
+        comment: 
+        bgm: 2
+    - rid: 4780116026295320660
+      type: {class: StartBossPhase, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: da8c155ca2094c7387fb52fde3ae93d1
+        graphPosition: {x: 513, y: 619}
+        comment: 
+    - rid: 4780116026295320661
+      type: {class: Wait, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 194b18643c0943308d866f11a248fbb4
+        graphPosition: {x: 793, y: 619}
+        comment: 
+        frames:
+          value: 120
+          param: 
+    - rid: 4780116026295320662
+      type: {class: MoveToMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
+      data:
+        targetOffset: {x: 3.7, y: 0, z: 0}
+        isRelative: 0
+        duration: 2
+        ease:
+          easeValue: 6
+          customCurve:
+            serializedVersion: 2
+            m_Curve: []
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+          curvePreset: {fileID: 0}
+    - rid: 4780116026295320663
+      type: {class: PlayScenario, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: c89805bc98e948cba67e9cea515f8197
+        graphPosition: {x: 0, y: 0}
+        comment: "\u30DC\u30B9\u524D\u306E\u4F1A\u8A71"
+        children:
+        - rid: 4780116026295320665
+        - rid: 4780116026295320666
+        scenario: {fileID: 11400000, guid: 2d501e094b885df4ea3f7dcf31205e4f, type: 2}
+        skipOnResume: 1
+        restorePlayerControl: 1
+    - rid: 4780116026295320664
+      type: {class: PlayScenario, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 070c233615e9413383e7fd38f2c94dfb
+        graphPosition: {x: 0, y: 0}
+        comment: "\u6483\u7834\u5F8C\u306E\u4F1A\u8A71"
+        children: []
+        scenario: {fileID: 11400000, guid: 67d5f20fb94c03649a4617c0f3ece793, type: 2}
+        skipOnResume: 0
+        restorePlayerControl: 0
+    - rid: 4780116026295320665
+      type: {class: OnCommand, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: ff00345b21ad43aaaafedffb20a5bf82
+        graphPosition: {x: 0, y: 0}
+        comment: 
+        child:
+          rid: 4780116026295320658
+        command: SpawnBoss
+    - rid: 4780116026295320666
+      type: {class: OnCommand, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: b417eab8fd03459094e5615efc41ab83
+        graphPosition: {x: 0, y: 0}
+        comment: 
+        child:
+          rid: 4780116026295320659
+        command: PlayBossBgm
