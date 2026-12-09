@@ -42,6 +42,7 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
                     Group = bullet.group,
                     AttackTime = e.AttackTime,
                     AffectedByForce = bullet.affectedByForce,
+                    KeepOffScreen = bullet.keepOffScreen,
                 });
             }, owner);
         }
