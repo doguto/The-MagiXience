@@ -57,6 +57,8 @@ namespace Project.Scenes.Battle.Scripts.Runtime
             b.AttackTime = spawn.AttackTime;
             b.DelayFrames = Mathf.Max(0, spawn.StartDelayFrames);
             b.LifetimeFrames = Mathf.Max(0, spawn.LifetimeFrames);
+            // 寿命が無いと消えなくなるので、寿命があるときだけ画面外でも残す
+            b.KeepOffScreen = spawn.KeepOffScreen && b.LifetimeFrames > 0;
             b.ElapsedFrames = 0;
             b.TravelOrigin = spawn.Position;
             b.TravelAxis = spawn.Direction.normalized;
@@ -169,7 +171,7 @@ namespace Project.Scenes.Battle.Scripts.Runtime
 
             if (b.LifetimeFrames > 0 && b.ElapsedFrames >= b.LifetimeFrames) MarkDespawn(b, DespawnReason.Expired);
             else if (HasReachedRange(b)) MarkDespawn(b, DespawnReason.Expired);
-            else if (IsOutOfScreen(b)) MarkDespawn(b, DespawnReason.OutOfScreen);
+            else if (!b.KeepOffScreen && IsOutOfScreen(b)) MarkDespawn(b, DespawnReason.OutOfScreen);
         }
 
         static void TickTree(BulletAgent b)

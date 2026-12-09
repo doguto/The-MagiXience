@@ -20,6 +20,7 @@ namespace Project.Scenes.Battle.Scripts.Runtime
         internal int LastTickFrame;
         internal int DelayFrames;
         internal int LifetimeFrames;
+        internal bool KeepOffScreen;
         internal int ElapsedFrames;
         internal Vector3 TravelOrigin;
         internal Vector2 TravelAxis;

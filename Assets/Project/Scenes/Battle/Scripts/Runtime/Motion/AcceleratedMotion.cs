@@ -24,6 +24,8 @@ namespace Project.Scenes.Battle.Scripts.Runtime.Motion
         {
             var v = Vector3.zero;
             var dir = Vector3.zero;
+            // 発射方向に沿った符号付きの速さ。ベクトルを正規化し直すと誤差で向きがずれるので、通常モードはスカラーで持つ
+            var speed = 0f;
             return new DelegatePullRunner(duration, false, (r, dt) =>
             {
                 if (useWorldAcceleration)
@@ -33,15 +35,15 @@ namespace Project.Scenes.Battle.Scripts.Runtime.Motion
                     v += g * dt;
                     return;
                 }
-                v += dir * acceleration * dt;
-                var speed = v.magnitude;
-                if (maxSpeed > 0f && speed > maxSpeed) v = v.normalized * maxSpeed;
-                if (speed < minSpeed) v = speed > 0f ? v.normalized * minSpeed : dir * minSpeed;
-                r.Target.Position += v * dt;
+                speed += acceleration * dt;
+                if (maxSpeed > 0f && Mathf.Abs(speed) > maxSpeed) speed = Mathf.Sign(speed) * maxSpeed;
+                if (Mathf.Abs(speed) < minSpeed) speed = speed < 0f ? -minSpeed : minSpeed;
+                r.Target.Position += dir * speed * dt;
             }, r =>
             {
                 dir = ((Vector3)(!useConfiguredDirection && r.LaunchDirection != Vector2.zero ? r.LaunchDirection : direction)).normalized;
                 v = dir * initialSpeed;
+                speed = initialSpeed;
             });
         }
     }

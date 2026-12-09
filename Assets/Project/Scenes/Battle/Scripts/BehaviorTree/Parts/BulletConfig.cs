@@ -21,6 +21,7 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
         [Tooltip("0 = 無制限")] public float range;
         [Min(0), Tooltip("フレーム。0 = 無制限")] public int lifetime;
         [Tooltip("風など")] public bool affectedByForce = true;
+        [Tooltip("画面外に出ても消さず、寿命で消す。画面に戻ってくる弾用。寿命 0 のときは無効")] public bool keepOffScreen;
         [Tooltip("空 = 移動だけ")] public BulletTreeAsset behavior;
         public List<TreeParameter> overrides = new();
         [Tooltip("合図の宛先グループ")] public string group;
