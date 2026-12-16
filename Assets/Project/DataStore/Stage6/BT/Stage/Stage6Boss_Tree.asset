@@ -24,9 +24,9 @@ MonoBehaviour:
       data:
         guid: 3acaa1cad4154259a432060bf08dc3de
         graphPosition: {x: -120, y: 125}
-        comment: "\u4EEE: \u653B\u6483\u30D1\u30BF\u30FC\u30F3\u672A\u5B9F\u88C5"
+        comment: "\u4EEE: \u9B54\u6CD5\u9663\u3092\u51FA\u3057\u3066\u5F85\u3064"
         child:
-          rid: 4780116026295320650
+          rid: 4780116181825618007
         count:
           value: 0
           param: 
@@ -38,5 +38,23 @@ MonoBehaviour:
         graphPosition: {x: -120, y: 297}
         comment: 
         frames:
-          value: 60
+          value: 240
           param: 
+    - rid: 4780116181825618007
+      type: {class: Sequence, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 5783bbda61e143448ece09b346a25277
+        graphPosition: {x: 0, y: 0}
+        comment: 
+        children:
+        - rid: 4780116181825618008
+        - rid: 4780116026295320650
+    - rid: 4780116181825618008
+      type: {class: SubTree, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 0e7bf4843a9a45bdad485c1b5ade6913
+        graphPosition: {x: 0, y: 0}
+        comment: 
+        tree: {fileID: 11400000, guid: 2a38bf523b213ef4f9ae939e40c5894d, type: 2}
+        treeParam: 
+        overrides: []
