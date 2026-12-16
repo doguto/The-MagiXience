@@ -15,7 +15,20 @@ MonoBehaviour:
   root:
     rid: 4780115864700321867
   detachedNodes: []
-  parameters: []
+  parameters:
+  - name: angle
+    kind: 0
+    floatValue: 180
+    intValue: 0
+    boolValue: 0
+    vector2Value: {x: 0, y: 0}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    bindToParent: 
   references:
     version: 2
     RefIds:
@@ -31,7 +44,7 @@ MonoBehaviour:
         frames: 60
         displayFrames: 0
         width: 0
-        waitForBeam: 1
+        waitForBeam: 0
     - rid: 4780115864700321868
       type: {class: PillarBeam, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -65,6 +78,7 @@ MonoBehaviour:
           range: 0
           lifetime: 0
           affectedByForce: 1
+          keepOffScreen: 0
           behavior: {fileID: 11400000, guid: 23df3ddb020f30e429ddf8d3b06ce6ae, type: 2}
           overrides: []
           group: 
@@ -74,7 +88,7 @@ MonoBehaviour:
       data:
         angle:
           value: 180
-          param: 
+          param: angle
     - rid: 4780115864700321870
       type: {class: SinglePattern, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data: 
