@@ -7,10 +7,17 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
 {
     // 撃つ向きに一列に並べ、後ろの弾ほど強く加速させて、先頭が convergeDistance 進んだ地点で全弾を重ねる。
     // 先頭の弾が発射位置、2 発目以降は spacing ずつ後ろに並ぶ。弾の移動は BulletConfig ではなくここで作る。
-    // rows > 1 なら同じ列を向きと直角に rowSpacing 間隔で並べ、発射位置を中央にする
+    // rows > 1 なら同じ列を向きと直角に rowSpacing 間隔で並べ、発射位置を中央にする。
+    // 弾ごとに移動が違うので ShotPattern ではなく、ConvergingRowShot 専用の部品にしている
     [Serializable]
-    public sealed class ConvergingRowPattern : ShotPattern
+    public sealed class ConvergingRowPattern
     {
+        public struct Entry
+        {
+            public Vector2 Offset;
+            public IReadOnlyList<MotionStep> Motion;
+        }
+
         [SerializeField] BtInt count = 5;
         [SerializeField, Tooltip("並ぶ間隔")] BtFloat spacing = 0.75f;
         [SerializeField, Tooltip("全弾の初速")] BtFloat initialSpeed = 1f;
@@ -19,7 +26,7 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
         [SerializeField, Tooltip("列の数。向きと直角に並べる")] BtInt rows = 1;
         [SerializeField, Tooltip("列の間隔")] BtFloat rowSpacing = 1f;
 
-        public override void Build(Vector2 baseDirection, List<Shot> shots)
+        public void Build(Vector2 baseDirection, List<Entry> entries)
         {
             var n = Mathf.Max(1, count.value);
             var gap = spacing.value;
@@ -43,9 +50,8 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
                 var rowOffset = side * ((r - (rowCount - 1) / 2f) * rowSpacing.value);
                 for (var i = 0; i < n; i++)
                 {
-                    shots.Add(new Shot
+                    entries.Add(new Entry
                     {
-                        Direction = baseDirection,
                         Offset = rowOffset + back * (gap * i),
                         Motion = motions[i],
                     });
@@ -63,10 +69,10 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
             return t > 0f ? t : 0f;
         }
 
-        public override string Summary =>
+        public string Summary =>
             (rows.value > 1 || !string.IsNullOrEmpty(rows.param) ? $"{rows} 列 (間隔 {rowSpacing}) × " : "") + $"{count} 発一列 間隔 {spacing} / {convergeDistance} 先で重なる";
 
-        public override ShotPattern Resolve(TreeScope scope)
+        public ConvergingRowPattern Resolve(TreeScope scope)
         {
             if (string.IsNullOrEmpty(count.param) && string.IsNullOrEmpty(spacing.param) && string.IsNullOrEmpty(initialSpeed.param)
                 && string.IsNullOrEmpty(acceleration.param) && string.IsNullOrEmpty(convergeDistance.param)

@@ -48,7 +48,7 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
                 Func<EmitContext, Vector2> position = worldOrigin.HasValue
                     ? _ => worldOrigin.Value + offset
                     : at => at.Origin + offset;
-                Emitter.Spawn(ctx, resolvedBullet, muzzleOffset, position, shot.Direction, rot, shot.SpawnDelayFrames, shot.StartDelayFrames, shot.Motion);
+                Emitter.Spawn(ctx, resolvedBullet, muzzleOffset, position, shot.Direction, rot, shot.SpawnDelayFrames, shot.StartDelayFrames);
             }
             return NodeStatus.Success;
         }
