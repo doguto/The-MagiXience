@@ -10,7 +10,7 @@ Battle Scene のステージ進行・敵/ボス/弾の行動は BehaviorTree（�
 
 設計の詳細はリポジトリのドキュメント、各ノードの設定項目はソースを正とする。
 
-- 仕組み: `Document/Battle/BehaviorTree.md`
+- 開発方針（汎用ノードと専用ノードの分け方、ツリーの組み方、移動）: `Document/Battle/BehaviorTree.md`。ノードを追加・拡張する前と、移動を組む前に必ず読む
 - 汎用ノード（Sequence / Repeat / Until / SubTree / 条件など）: `Document/Battle/BehaviorTree-Nodes.md`
 - バトル固有のノード・部品・MotionStep: `Assets/Project/Scenes/Battle/Scripts/BehaviorTree/` と `Scripts/Runtime/Motion/` のソース（フィールドの Tooltip、`Summary`）
 - データ配置: `Document/Battle/DataStore.md`
@@ -18,7 +18,7 @@ Battle Scene のステージ進行・敵/ボス/弾の行動は BehaviorTree（�
 ## 大原則
 
 1. **Unity 形式のファイル（`.asset` / `.prefab` / `.unity` / `.meta`）をテキストとして直接書き換えない。** 作成・変更は Unity Editor 上で行う（ユーザーへの手順案内、または Unity MCP の `execute_code` で Editor API を使う）。詳細は [authoring.md](references/authoring.md)。
-2. **新しい C# ファイルを作る前に必ずユーザーの許可を取る**（`AGENTS.md`）。既存ノードの組み合わせで書けるならコードを足さない。
+2. **新しい C# ファイルを作る前に必ずユーザーの許可を取る**（`AGENTS.md`）。既存ノードの組み合わせで書けるならコードを足さない。足すときは `Document/Battle/BehaviorTree.md` の開発方針に従い、汎用ノードに特殊用のパラメータを足さず専用ノードに隔離する。
 3. ユーザーが「〜したい」と操作方法を聞いている場合は、実装せずに BT エディタでの手順を案内する。
 4. **機械的に展開しない。** 同じ攻撃を Delay で並べる、向きだけ違うアセットを量産する、といった書き方はしない。繰り返しは `Repeat`、本数と角度は `ShotPattern`、共通の攻撃は `SubTree` で表す。[patterns.md](references/patterns.md) の「やってはいけない書き方」を必ず確認する。
 5. **ステージ固有の機能は自機や Presenter に直接実装しない。** `StageServiceDefinition` / `IStageService` としてカプセル化し、使うステージの `BattleStageAsset.Services` にだけ宣言する。サービス側から自機・弾へ働きかけ、自機は汎用の受け口（`IMoveModifier` など）だけを持つ。
