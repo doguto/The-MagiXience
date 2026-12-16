@@ -39,7 +39,7 @@ MonoBehaviour:
       type: {class: Sequence, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: c5aaff1e44054830a34c07a45f07ad8a
-        graphPosition: {x: 160, y: 160}
+        graphPosition: {x: 20, y: 294}
         comment: 
         children:
         - rid: 8540147960821842816
@@ -48,7 +48,7 @@ MonoBehaviour:
       type: {class: SetDespawnBehavior, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: 6d70c7b354464b1982cac15ad4b58818
-        graphPosition: {x: 0, y: 0}
+        graphPosition: {x: -120, y: 445}
         comment: 
         tree: {fileID: 0}
         treeParam: death
@@ -57,7 +57,7 @@ MonoBehaviour:
       type: {class: SubTree, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: f06d4ede45ad4d478742d965259f1561
-        graphPosition: {x: 0, y: 0}
+        graphPosition: {x: 160, y: 446}
         comment: 
         tree: {fileID: 0}
         treeParam: attack
@@ -66,7 +66,7 @@ MonoBehaviour:
       type: {class: Parallel, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: 8d00b4802bf1429a9cd66e6393758d01
-        graphPosition: {x: 0, y: 0}
+        graphPosition: {x: -120, y: 124}
         comment: 
         children:
         - rid: 8540148020670627913
@@ -79,5 +79,5 @@ MonoBehaviour:
       type: {class: MoveSelf, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: 0d5c91ed2705493ab4e7d111193c6afe
-        graphPosition: {x: -160, y: 160}
+        graphPosition: {x: -260, y: 294}
         comment: 

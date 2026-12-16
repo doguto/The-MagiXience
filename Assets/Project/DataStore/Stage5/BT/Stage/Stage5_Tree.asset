@@ -26,7 +26,7 @@ MonoBehaviour:
       type: {class: Stage, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: f8f187bdce234ebcb9bdf07e2df3700e
-        graphPosition: {x: 0, y: 0}
+        graphPosition: {x: -120, y: 124}
         comment: 
         children:
         - rid: 1906881394926420095
@@ -35,7 +35,7 @@ MonoBehaviour:
       type: {class: Section, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: 939c394518f74a19912e887167d1160e
-        graphPosition: {x: 0, y: 0}
+        graphPosition: {x: -400, y: 293}
         comment: 
         child:
           rid: 1906881394926420096
@@ -45,7 +45,7 @@ MonoBehaviour:
       type: {class: Sequence, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: 28ca1afe90704bdcae2b21ddf2172b08
-        graphPosition: {x: 0, y: 0}
+        graphPosition: {x: -400, y: 462}
         comment: 
         children:
         - rid: 1906881394926420105
@@ -55,13 +55,13 @@ MonoBehaviour:
       type: {class: Wave, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: a5187441b6bc4c57b317bea0a2902c8f
-        graphPosition: {x: 0, y: 0}
+        graphPosition: {x: -400, y: 614}
         comment: Phase1
         entries:
         - frame: 15
           spawn:
             rid: 1906881394926420099
-        - frame: 253
+        - frame: 120
           spawn:
             rid: 1906881394926420110
         until:
@@ -70,7 +70,7 @@ MonoBehaviour:
       type: {class: Wait, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: 60a86d457a05417a905641767305f1ab
-        graphPosition: {x: 0, y: 0}
+        graphPosition: {x: -120, y: 614}
         comment: 
         frames:
           value: 120
@@ -81,7 +81,7 @@ MonoBehaviour:
         guid: bbb31399c39a44c1a5463f9fc1f2de2c
         graphPosition: {x: 0, y: 0}
         comment: 
-        prefab: {fileID: 7074045735317373604, guid: 78621f3e2651cc84598d881bd44a6090, type: 3}
+        prefab: {fileID: 1976335400126473575, guid: 38dedda701f7afa479eda50cccf64ec5, type: 3}
         behavior: {fileID: 11400000, guid: f774903b65e9b13498b6087c22238c3f, type: 2}
         motionPreset: {fileID: 0}
         motion:
@@ -98,7 +98,7 @@ MonoBehaviour:
           objectValue: {fileID: 11400000, guid: 2b11bb6aba6c01a479d02bd8c8997e21, type: 2}
           bindToParent: 
         group: 
-        position: {x: 10, y: 2.5}
+        position: {x: 10, y: 4.5}
         worldSpace: 0
         layout:
           rid: 1906881394926420104
@@ -116,8 +116,8 @@ MonoBehaviour:
     - rid: 1906881394926420101
       type: {class: VelocityMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
       data:
-        velocity: {x: -5, y: 0, z: 0}
-        duration: 1
+        velocity: {x: -2.5, y: -1, z: 0}
+        duration: 2
     - rid: 1906881394926420102
       type: {class: WaitMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
       data:
@@ -126,7 +126,7 @@ MonoBehaviour:
     - rid: 1906881394926420103
       type: {class: VelocityMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
       data:
-        velocity: {x: -4, y: 0, z: 0}
+        velocity: {x: 2, y: -1, z: 0}
         duration: 0
     - rid: 1906881394926420104
       type: {class: SingleLayout, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
@@ -136,14 +136,14 @@ MonoBehaviour:
       type: {class: PlayBgm, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: 0cda373b5e384c859793729d862b2479
-        graphPosition: {x: 0, y: 0}
+        graphPosition: {x: -680, y: 614}
         comment: 
         bgm: 1
     - rid: 1906881394926420106
       type: {class: PlayScenario, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: f4ea53cf29524e94acd41791a5352e7f
-        graphPosition: {x: 0, y: 0}
+        graphPosition: {x: 160, y: 614}
         comment: 
         children: []
         scenario: {fileID: 11400000, guid: 5590dd5636846cc4fa433bc1c73c58b5, type: 2}
@@ -153,7 +153,7 @@ MonoBehaviour:
       type: {class: PlayScenario, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: 2421036a79fb4802a5f44b5d6d5ebc34
-        graphPosition: {x: 0, y: 0}
+        graphPosition: {x: 240, y: 124}
         comment: "\u30DC\u30B9\u6483\u7834\u5F8C\u306B\u63A5\u7D9A"
         children: []
         scenario: {fileID: 11400000, guid: 3d6df9bd9f5ee464c86f916289250536, type: 2}
@@ -163,7 +163,7 @@ MonoBehaviour:
       type: {class: Section, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: 78467f0401254429904deda086c9cede
-        graphPosition: {x: 0, y: 0}
+        graphPosition: {x: 160, y: 293}
         comment: 
         child:
           rid: 1906881394926420109
@@ -173,7 +173,7 @@ MonoBehaviour:
       type: {class: Sequence, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: 3e99f328c2c247e5bd02fd7decb3b097
-        graphPosition: {x: 0, y: 0}
+        graphPosition: {x: 160, y: 462}
         comment: 
         children:
         - rid: 1906881394926420106
@@ -183,7 +183,7 @@ MonoBehaviour:
         guid: 3da621cc5fc746f1be8191450282b91a
         graphPosition: {x: 0, y: 0}
         comment: 
-        prefab: {fileID: 7074045735317373604, guid: 78621f3e2651cc84598d881bd44a6090, type: 3}
+        prefab: {fileID: 1976335400126473575, guid: 38dedda701f7afa479eda50cccf64ec5, type: 3}
         behavior: {fileID: 11400000, guid: f774903b65e9b13498b6087c22238c3f, type: 2}
         motionPreset: {fileID: 0}
         motion:
@@ -200,7 +200,7 @@ MonoBehaviour:
           objectValue: {fileID: 11400000, guid: 2b11bb6aba6c01a479d02bd8c8997e21, type: 2}
           bindToParent: 
         group: 
-        position: {x: 10, y: -2.5}
+        position: {x: 10, y: -4.5}
         worldSpace: 0
         layout:
           rid: 1906881394926420114
@@ -215,8 +215,8 @@ MonoBehaviour:
     - rid: 1906881394926420111
       type: {class: VelocityMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
       data:
-        velocity: {x: -5, y: 0, z: 0}
-        duration: 1
+        velocity: {x: -2.5, y: 1, z: 0}
+        duration: 2
     - rid: 1906881394926420112
       type: {class: WaitMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
       data:
@@ -225,7 +225,7 @@ MonoBehaviour:
     - rid: 1906881394926420113
       type: {class: VelocityMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
       data:
-        velocity: {x: -4, y: 0, z: 0}
+        velocity: {x: 2, y: 1, z: 0}
         duration: 0
     - rid: 1906881394926420114
       type: {class: SingleLayout, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}

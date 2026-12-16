@@ -23,7 +23,7 @@ MonoBehaviour:
       type: {class: Sequence, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: bab8ee1146cb4e7794b2bd422001cbce
-        graphPosition: {x: 0, y: 0}
+        graphPosition: {x: -120, y: 124}
         comment: 
         children:
         - rid: 1906881394926420085
@@ -33,22 +33,24 @@ MonoBehaviour:
       type: {class: Wait, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: 0f08fcda0d0f432fad76a3f0d04d5cc8
-        graphPosition: {x: 0, y: 0}
+        graphPosition: {x: -489, y: 276}
         comment: 
         frames:
-          value: 60
+          value: 120
           param: 
     - rid: 1906881394926420086
       type: {class: NWayShot, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: abf5edd2132c4c6c893d8b9eae657526
-        graphPosition: {x: 0, y: 0}
+        graphPosition: {x: -209, y: 276}
         comment: 
         bullet:
+          preset: {fileID: 0}
           prefab: {fileID: 2984416854319300879, guid: 320e3eb2beb2ba840ab0f682b6dea570, type: 3}
           prefabParam: 
           damage: 10
           motionPreset: {fileID: 0}
+          motionPresetParam: 
           motion:
           - rid: 1906881394926420088
           range: 0
@@ -77,13 +79,15 @@ MonoBehaviour:
       type: {class: NWayShot, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: 441c70e355714739a57eedbabab1db57
-        graphPosition: {x: 0, y: 0}
+        graphPosition: {x: 190, y: 276}
         comment: 
         bullet:
+          preset: {fileID: 0}
           prefab: {fileID: 2984416854319300879, guid: 320e3eb2beb2ba840ab0f682b6dea570, type: 3}
           prefabParam: 
           damage: 10
           motionPreset: {fileID: 0}
+          motionPresetParam: 
           motion:
           - rid: 1906881394926420091
           range: 0
