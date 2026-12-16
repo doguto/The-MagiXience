@@ -17,6 +17,10 @@ namespace Project.Scenes.Battle.Scripts.Runtime.Motion
         [SerializeField, Tooltip("放物運動")] bool useWorldAcceleration;
         [SerializeField] Vector2 worldAcceleration = Vector2.down;
 
+        // 発射方向に加速する直線移動をコードから作る (maxSpeed 0 で上限なし)
+        public static AcceleratedMotion Create(float initialSpeed, float acceleration, float maxSpeed = 0f) =>
+            new() { initialSpeed = initialSpeed, acceleration = acceleration, maxSpeed = maxSpeed };
+
         public override string Summary =>
             useWorldAcceleration ? $"放物運動 初速 {initialSpeed:0.##}" : $"加速 {initialSpeed:0.##} → {acceleration:+0.##;-0.##}/s";
 
