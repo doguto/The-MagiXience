@@ -9,7 +9,7 @@ Unity 製 2D 弾幕シューティング。
 
 ### Skills
 
-本体は `.claude/skills/`。Codex 向けの `.agents/skills/` はそこを参照する。
+本体は `.claude/skills/`。Codex 向けの `.agents/skills` はそこへの symlink。
 
 | Name | 用途 |
 |------|------|
