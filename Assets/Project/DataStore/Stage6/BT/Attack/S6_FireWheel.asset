@@ -1,0 +1,143 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1086a0e0fb4aa04cac20f88c0314481, type: 3}
+  m_Name: S6_FireWheel
+  m_EditorClassIdentifier: 
+  root:
+    rid: 4780116181825617993
+  detachedNodes: []
+  parameters:
+  - name: bullet
+    kind: 4
+    floatValue: 0
+    intValue: 0
+    boolValue: 0
+    vector2Value: {x: 0, y: 0}
+    objectValue: {fileID: 11400000, guid: ec190e799f892784380480ff58576e09, type: 2}
+    objectType: Project.Scenes.Battle.Scripts.BehaviorTree.BulletPreset, Presenter
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    bindToParent: 
+  - name: count
+    kind: 1
+    floatValue: 0
+    intValue: 12
+    boolValue: 0
+    vector2Value: {x: 0, y: 0}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    bindToParent: 
+  - name: radius
+    kind: 0
+    floatValue: 1
+    intValue: 0
+    boolValue: 0
+    vector2Value: {x: 0, y: 0}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    bindToParent: 
+  - name: angularSpeed
+    kind: 0
+    floatValue: 240
+    intValue: 0
+    boolValue: 0
+    vector2Value: {x: 0, y: 0}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    bindToParent: 
+  - name: speed
+    kind: 0
+    floatValue: 3.5
+    intValue: 0
+    boolValue: 0
+    vector2Value: {x: 0, y: 0}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    bindToParent: 
+  - name: interval
+    kind: 0
+    floatValue: 60
+    intValue: 0
+    boolValue: 0
+    vector2Value: {x: 0, y: 0}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    bindToParent: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 4780116181825617993
+      type: {class: Repeat, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 0fd496409b7a4ca0950ec1c0294587c4
+        graphPosition: {x: -120, y: 125}
+        comment: 
+        child:
+          rid: 4780116181825617999
+        count:
+          value: 0
+          param: 
+        interval:
+          value: 60
+          param: interval
+        indexParam: 
+    - rid: 4780116181825617999
+      type: {class: WheelShot, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 75839e1c0081406cb39ba76bc606f8a6
+        graphPosition: {x: -147, y: 297}
+        comment: 
+        bullet:
+          value: {fileID: 11400000, guid: ec190e799f892784380480ff58576e09, type: 2}
+          param: bullet
+        direction:
+          rid: 4780116181825618000
+        count:
+          value: 12
+          param: count
+        radius:
+          value: 1
+          param: radius
+        angularSpeed:
+          value: 240
+          param: angularSpeed
+        speed:
+          value: 3.5
+          param: speed
+        se: 0
+    - rid: 4780116181825618000
+      type: {class: AimDirection, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        maxUpAngle: 180
+        maxDownAngle: 180
