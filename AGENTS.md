@@ -9,6 +9,8 @@ Unity 製 2D 弾幕シューティング。
 
 ### Skills
 
+本体は `.claude/skills/`。Codex 向けの `.agents/skills/` はそこを参照する。
+
 | Name | 用途 |
 |------|------|
 | `msw-battle-stage-builder` | Battle シーンのステージ・道中・ボス・弾幕・フェーズ追加。Battle 関連のアセット作業では最初に読む |
