@@ -1,0 +1,124 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1086a0e0fb4aa04cac20f88c0314481, type: 3}
+  m_Name: S6_MagicCircle
+  m_EditorClassIdentifier: 
+  root:
+    rid: 4780116181825618001
+  detachedNodes: []
+  parameters: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 4780116181825618001
+      type: {class: MagicCircle, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: a5c040b4c7304f4185cf86c6434c8b82
+        graphPosition: {x: 0, y: 0}
+        comment: 
+        prefab: {fileID: -4487681364143076941, guid: 73045fc14162d854e905f47e573de0ba, type: 3}
+        prefabParam: 
+        layers:
+        - rid: 4780116181825618002
+        - rid: 4780116181825618003
+        - rid: 4780116181825618004
+        - rid: 4780116181825618005
+        - rid: 4780116181825618006
+        drawFrames:
+          value: 90
+          param: 
+        holdFrames:
+          value: 90
+          param: 
+        se: 0
+    - rid: 4780116181825618002
+      type: {class: RingLayer, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        angularSpeed:
+          value: 20
+          param: 
+        radius:
+          value: 3.1
+          param: 
+        count:
+          value: 72
+          param: 
+        clockwise: 0
+        angle:
+          value: 90
+          param: 
+    - rid: 4780116181825618003
+      type: {class: RadialLayer, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        angularSpeed:
+          value: 20
+          param: 
+        radius:
+          value: 2.7
+          param: 
+        count:
+          value: 12
+          param: 
+        inward: 1
+        angle:
+          value: 105
+          param: 
+    - rid: 4780116181825618004
+      type: {class: RingLayer, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        angularSpeed:
+          value: -30
+          param: 
+        radius:
+          value: 2.3
+          param: 
+        count:
+          value: 52
+          param: 
+        clockwise: 1
+        angle:
+          value: 90
+          param: 
+    - rid: 4780116181825618005
+      type: {class: StarLayer, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        angularSpeed:
+          value: -30
+          param: 
+        radius:
+          value: 2.3
+          param: 
+        points: 6
+        step: 2
+        piecesPerEdge:
+          value: 11
+          param: 
+        angle:
+          value: 90
+          param: 
+    - rid: 4780116181825618006
+      type: {class: StarLayer, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        angularSpeed:
+          value: 60
+          param: 
+        radius:
+          value: 0.8
+          param: 
+        points: 6
+        step: 1
+        piecesPerEdge:
+          value: 4
+          param: 
+        angle:
+          value: 90
+          param: 

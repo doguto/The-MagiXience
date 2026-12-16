@@ -15,6 +15,7 @@ namespace Project.Scenes.Battle.Scripts.Presenter.Entity
         [SerializeField] SpriteRenderer spriteRenderer;
         [SerializeField, Min(0f), Tooltip("ステージの外力の影響の倍率。0で影響なし、1で標準、1より大きいと標準より強く流される")]
         float forceInfluence = 1f;
+        [SerializeField, Tooltip("OFF で飾り。何にも当たらない")] bool hasCollision = true;
 
         void Reset()
         {
@@ -76,7 +77,7 @@ namespace Project.Scenes.Battle.Scripts.Presenter.Entity
 
             isInPool = false;
             view.ResetView();
-            SetCollidersEnabled(true);
+            SetCollidersEnabled(hasCollision);
 
             // 毎フレーム bounds を計算するとコストが高いため生成時に求める
             screenMargin = spriteRenderer.bounds.extents.magnitude + 0.1f;
