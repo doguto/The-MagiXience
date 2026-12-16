@@ -5,20 +5,23 @@ using UnityEngine;
 
 namespace Project.Scenes.Battle.Scripts.BehaviorTree
 {
-    // ---------- 道中 ----------
-
     [Serializable]
     public sealed class WaveEntry
     {
-        [Min(0), Tooltip("Wave の開始から数えたフレーム")] public int frame;
+        [Min(0)] [Tooltip("Wave 開始から")]
+        public int frame;
+
         [SerializeReference] public Spawn spawn = new();
     }
 
-    [Serializable, NodeInfo("出現一覧を時刻どおりに出し、全部出したあと終了条件が成立したら完了する", "Flow")]
+    [Serializable]
+    [NodeInfo("時刻表どおりに出す", "Flow")]
     public sealed class Wave : ActionNode
     {
         [SerializeField] List<WaveEntry> entries = new();
-        [SerializeReference, SubclassSelector, Tooltip("全部出したあとに待つ条件。未設定なら最後の出現で完了")] Condition until;
+
+        [SerializeReference] [SubclassSelector] [Tooltip("全部出したあと待つ。空 = すぐ完了")]
+        Condition until;
 
         [NonSerialized] WaveEntry[] ordered;
         [NonSerialized] int elapsed;
@@ -62,6 +65,7 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
                 ordered[next].spawn.Tick(ctx);
                 next++;
             }
+
             elapsed++;
             if (next < ordered.Length) return NodeStatus.Running;
             return until == null || until.Evaluate(ctx) ? NodeStatus.Success : NodeStatus.Running;

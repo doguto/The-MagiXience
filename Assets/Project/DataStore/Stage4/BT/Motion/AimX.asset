@@ -23,14 +23,18 @@ MonoBehaviour:
         loop: 0
         loopCount: 0
         entries:
-        - preset: {fileID: 0}
-          inlineSteps:
-          - rid: 8540147884264521806
-          - rid: 8540147884264521807
+        - motion:
+            source: 1
+            preset: {fileID: 0}
+            steps:
+            - rid: 8540147884264521806
+            - rid: 8540147884264521807
           repeatCount: 4
-        - preset: {fileID: 0}
-          inlineSteps:
-          - rid: 8540147884264521808
+        - motion:
+            source: 1
+            preset: {fileID: 0}
+            steps:
+            - rid: 8540147884264521808
           repeatCount: 1
     - rid: 8540147884264521806
       type: {class: MoveToPlayerMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}

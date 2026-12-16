@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ca5abebc82188d479a596cebc2214bc, type: 3}
+  m_Name: S7_DecelRotateCCW
+  m_EditorClassIdentifier: 
+  steps:
+  - rid: 78022660904714359
+  references:
+    version: 2
+    RefIds:
+    - rid: 78022660904714359
+      type: {class: RotatingFrameMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
+      data:
+        inner:
+          source: 0
+          preset: {fileID: 11400000, guid: 51cae228e9ac3d147a10dae7ad37bf64, type: 2}
+          steps: []
+        angularSpeed: 10
+        rotateBody: 1

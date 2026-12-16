@@ -4,7 +4,7 @@ using Project.Scenes.Battle.Scripts.Runtime.Motion;
 
 namespace Project.Scenes.Battle.Scripts.BehaviorTree
 {
-    [Serializable, NodeInfo("出現させた側から渡された移動を実行する。移動が終わると完了 (無限の移動は完了しない)", "Action/Move")]
+    [Serializable, NodeInfo("弾の移動 (BulletConfig)", "Action/Move")]
     public sealed class MoveSelf : ActionNode
     {
         [NonSerialized] MotionSequence sequence;

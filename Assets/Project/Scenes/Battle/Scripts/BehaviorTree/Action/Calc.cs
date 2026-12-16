@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Project.Scenes.Battle.Scripts.BehaviorTree
 {
-    [Serializable, NodeInfo("A と B を 1 回計算してパラメータに書き込み、すぐ Success。計算を重ねるときは Calc を並べる")]
+    [Serializable, NodeInfo("計算結果をパラメータへ")]
     public sealed class Calc : ActionNode
     {
         public enum Operator
@@ -14,7 +14,7 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
             Divide,
         }
 
-        [SerializeField, Tooltip("書き込み先のパラメータ")] string resultParam;
+        [SerializeField] string resultParam;
         [SerializeField] BtFloat a;
         [SerializeField] Operator op;
         [SerializeField] BtFloat b;

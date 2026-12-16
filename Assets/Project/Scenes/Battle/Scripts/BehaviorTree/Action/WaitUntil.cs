@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Project.Scenes.Battle.Scripts.BehaviorTree
 {
-    [Serializable, NodeInfo("条件が成立するまで待機する")]
+    [Serializable, NodeInfo("")]
     public sealed class WaitUntil : ActionNode
     {
         [SerializeReference, SubclassSelector] Condition condition;

@@ -49,7 +49,7 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
         }
 
         // 子ではなく別のツリーのルートへ続くノード
-        static bool CrossesTree(Node node) => node is SubTree or BossBattle;
+        static bool CrossesTree(Node node) => node is SubTree or StartBossPhase;
 
         static bool Contains(IReadOnlyList<Node> children, Node node)
         {

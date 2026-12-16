@@ -343,7 +343,7 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
         // 実行したフレームのうちに Success を返すノード
         public static bool IsInstant(BtNode node) =>
             node is ActionNode
-            && node is not (SubTree or Wait or Scripts.BehaviorTree.WaitUntil or Move or MoveTrailFan or MovePath or PlaceAlongPath or Wave or BossBattle);
+            && node is not (SubTree or Wait or Scripts.BehaviorTree.WaitUntil or Move or MoveTrailFan or MovePath or PlaceAlongPath or Wave or StartBossPhase);
 
         const float HorizontalGap = 40f;
         const float VerticalGap = 70f;

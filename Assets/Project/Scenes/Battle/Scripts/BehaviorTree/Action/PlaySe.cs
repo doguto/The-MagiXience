@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Project.Scenes.Battle.Scripts.BehaviorTree
 {
-    [Serializable, NodeInfo("効果音を鳴らす", "Action")]
+    [Serializable, NodeInfo("", "Action")]
     public sealed class PlaySe : ActionNode
     {
         [SerializeField] SeType se;

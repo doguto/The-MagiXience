@@ -12,17 +12,17 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
     }
 
     // 同じ位置・向きへ弾を一定間隔で連射してビームにする。向きと本数は開始時に 1 回だけ決め、Pattern の各方向へ 1 本ずつ出す
-    [Serializable, NodeInfo("同じ向きに弾を連射してビームにする。予測線は WarningLine で包んで出す", "Action/Attack")]
+    [Serializable, NodeInfo("弾の連射でビーム", "Action/Attack")]
     public sealed class BulletBeam : ActionNode, IBeam
     {
-        [SerializeField, Tooltip("Self: 撃つ敵の位置 + Position (連射ごとにその時点の位置) / World: Position をワールド座標として使う")]
+        [SerializeField, Tooltip("Self = 撃つ敵からの相対 (連射ごとに追従)")]
         BeamOrigin origin = BeamOrigin.Self;
         [SerializeField] Vector2 position;
         [SerializeReference, SubclassSelector] DirectionSource direction = new FixedDirection();
-        [SerializeReference, SubclassSelector, Tooltip("ビームの本数と角度")] ShotPattern pattern = new SinglePattern();
+        [SerializeReference, SubclassSelector, Tooltip("本数と角度")] ShotPattern pattern = new SinglePattern();
         [SerializeReference, SubclassSelector] RotationSource rotation = new FixedRotation();
-        [SerializeField, Tooltip("弾の飛距離と予測線の長さ。0 なら弾/予測線 Prefab の値")] float range;
-        [SerializeField, Tooltip("1 回の連射で撃つ弾。複数並べると同じ位置・向きに重ねて撃つ")] List<BulletConfig> bullets = new() { new BulletConfig() };
+        [SerializeField, Tooltip("予測線の長さも兼ねる。0 = Prefab の値")] float range;
+        [SerializeField, Tooltip("複数なら重ねて撃つ")] List<BulletConfig> bullets = new() { new BulletConfig() };
         [SerializeField, Min(1)] int shotCount = 36;
         [SerializeField, Min(1)] int shotIntervalFrames = 5;
         [SerializeField] SeType se;

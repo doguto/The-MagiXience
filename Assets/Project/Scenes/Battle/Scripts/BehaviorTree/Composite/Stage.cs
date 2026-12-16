@@ -7,7 +7,7 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
 {
     // ---------- ステージの進行 ----------
 
-    [Serializable, NodeInfo("ステージツリーの一番上に置く。子の Section を順に実行し、リトライ時は記録した Section から始める", "Flow")]
+    [Serializable, NodeInfo("ステージツリーの一番上", "Flow")]
     public sealed class Stage : CompositeNode
     {
         [NonSerialized] int index;

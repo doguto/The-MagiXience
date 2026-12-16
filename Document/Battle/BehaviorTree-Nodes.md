@@ -20,7 +20,7 @@
 | Decorator | `Scripts/BehaviorTree/Decorator/<型名>.cs` |
 | 条件 | `Scripts/BehaviorTree/Condition/<型名>.cs` |
 | Action | `Scripts/BehaviorTree/Action/<型名>.cs` |
-| 部品 (ShotPattern / DirectionSource / BulletConfig / BossDefinition など) | `Scripts/BehaviorTree/Parts/<型名>.cs` |
+| 部品 (ShotPattern / DirectionSource / BulletConfig など) | `Scripts/BehaviorTree/Parts/<型名>.cs` |
 | MotionStep | `Scripts/Runtime/Motion/<型名>.cs` |
 
 1 ファイルに 1 型。1 つの型からしか使われない enum などの付属型だけ、その型のファイルに同居させる。
@@ -44,17 +44,15 @@
 - 子が Running ならそこで止まり Running。子が Success なら Success。
 - 全て Failure なら Failure。一度 Running になった子が後から Failure しても、次の子へ進む。
 
-### Cycle
+### IntervalSequence
 
 子を `interval` フレームの周期で 1 つずつ順に実行し、最後の子の次は 1 番目に戻る（Repeat の子を複数にしたもの）。`count` 回実行したら完了（0 = 無限）。開始のたびに 1 番目の子から始める。`interval` と `indexParam` の扱いは Repeat と同じ（小数可）。
 
 ```text
-Cycle(72f, ∞)                 … 72f ごとに 2 つのパターンを交互に
-├ Cycle(18f, ×3)[A, B]        → A B A
-└ Cycle(18f, ×3)[B, A]        → B A B
+IntervalSequence(18f, ∞)[A, B, A, Empty, B, A, B, Empty]   → A B A _ B A B _
 ```
 
-向きを交互に変える連射など、同じ周期で中身だけが入れ替わるものを、1 発ずつ並べずに書ける（Stage1 ボスの Chorus）。
+向きを交互に変える連射など、同じ周期で中身だけが入れ替わるものを書ける。休みの周期は Empty で埋める（Stage1 ボスの Chorus）。
 
 ### If
 
@@ -173,6 +171,7 @@ Until / CheckCondition / WaitUntil の `condition` に設定する。
 | `FrameElapsed` | `frames` ($ 可, f) | Reset（Until などの開始）からの経過フレーム ≧ frames |
 | `Compare` | `a` ($ 可)、`op`（≧ > ≦ < = ≠）、`b` ($ 可) | `a op b`。パラメータは判定のたびに読み直す |
 | `Signaled` | `key` | このフレームに自分（`Self`）へ合図 `key` が届いた（SendSignal）。届いたフレームに判定されなかった合図は受け取れない。`Self` が無ければ不成立 |
+| `AllEnemiesXBelow` | `x` ($ 可) | 場にいる敵（`EnemyEntityPresenter` の `tracked` がオン）全ての x 座標（ワールド）≦ x。敵がいなければ成立。Wave の `until` では全部出したあとに判定する |
 | `And` | `conditions` | 全て成立（空なら成立） |
 | `Or` | `conditions` | どれか成立（空なら不成立） |
 | `Not` | `condition` | 中の条件が不成立（未設定なら成立） |
@@ -186,6 +185,10 @@ Until / CheckCondition / WaitUntil の `condition` に設定する。
 |---|---|---|
 
 開始フレーム f から数えて f+frames のフレームで Success。
+
+### Empty
+
+何もせず即 Success。IntervalSequence の休みの周期などに置く。子が無いデコレータや空のツリーの代わりにも使われる。
 
 ### Calc
 

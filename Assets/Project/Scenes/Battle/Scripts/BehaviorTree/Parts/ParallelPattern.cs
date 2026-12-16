@@ -8,7 +8,7 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
     public sealed class ParallelPattern : ShotPattern
     {
         [SerializeField] BtInt count = 3;
-        [SerializeField, Tooltip("隣り合う弾の間隔")] BtFloat spacing = 1f;
+        [SerializeField] BtFloat spacing = 1f;
 
         public override void Build(Vector2 baseDirection, List<Shot> shots)
         {

@@ -4,10 +4,10 @@ using UnityEngine;
 namespace Project.Scenes.Battle.Scripts.BehaviorTree
 {
     // Wait と同じ数え方: frames 目のフレームで子を始める
-    [Serializable, NodeInfo("指定フレーム待ってから子を実行する")]
+    [Serializable, NodeInfo("")]
     public sealed class Delay : DecoratorNode
     {
-        [SerializeField, Tooltip("子を開始するまでの待機フレーム数")] BtInt frames;
+        [SerializeField] BtInt frames;
 
         [NonSerialized] int target;
         [NonSerialized] int elapsed;

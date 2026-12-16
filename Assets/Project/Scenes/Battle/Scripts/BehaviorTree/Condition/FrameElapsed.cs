@@ -6,7 +6,7 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
     [Serializable]
     public sealed class FrameElapsed : Condition
     {
-        [SerializeField, Tooltip("Reset からの経過フレーム数")] BtInt frames;
+        [SerializeField, Tooltip("Reset から")] BtInt frames;
 
         [NonSerialized] int target;
         [NonSerialized] int startFrame;

@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Project.Scenes.Battle.Scripts.BehaviorTree
 {
-    [Serializable, NodeInfo("画面の弾・警告線・ビームを消す。敵も消せる", "Action/Stage")]
+    [Serializable, NodeInfo("弾・警告線・ビーム (敵も可)", "Action/Stage")]
     public sealed class ClearBullets : ActionNode
     {
         [SerializeField] bool clearEnemies;

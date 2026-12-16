@@ -23,6 +23,11 @@ MonoBehaviour:
     boolValue: 0
     vector2Value: {x: 0, y: 0}
     objectValue: {fileID: 11400000, guid: e59bcf9ea176191498b396348b9f6d6e, type: 2}
+    objectType: Project.Scenes.Battle.Scripts.BehaviorTree.TrailPath, Presenter
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
     bindToParent: 
   - name: bullet
     kind: 4
@@ -31,6 +36,12 @@ MonoBehaviour:
     boolValue: 0
     vector2Value: {x: 0, y: 0}
     objectValue: {fileID: -4487681364143076941, guid: d1b918877e4c9a84191c8ecacbd1c714, type: 3}
+    objectType: Project.Scenes.Battle.Scripts.Presenter.Entity.BulletEntityPresenter,
+      Presenter
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
     bindToParent: 
   - name: spacing
     kind: 0
@@ -39,6 +50,11 @@ MonoBehaviour:
     boolValue: 0
     vector2Value: {x: 0, y: 0}
     objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
     bindToParent: 
   - name: fireDelay
     kind: 1
@@ -47,6 +63,11 @@ MonoBehaviour:
     boolValue: 0
     vector2Value: {x: 0, y: 0}
     objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
     bindToParent: 
   references:
     version: 2
@@ -55,7 +76,7 @@ MonoBehaviour:
       type: {class: Parallel, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: 56c4855d55c04916aefd94eb5f2c6232
-        graphPosition: {x: -110, y: 150}
+        graphPosition: {x: -120, y: 125}
         comment: 
         children:
         - rid: 8540147960821842000
@@ -68,7 +89,7 @@ MonoBehaviour:
       type: {class: MovePath, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: 7b7a39990bcc483c992590c5f8201917
-        graphPosition: {x: -240, y: 300}
+        graphPosition: {x: -289, y: 297}
         comment: 
         path:
           value: {fileID: 0}
@@ -77,7 +98,7 @@ MonoBehaviour:
       type: {class: PlaceAlongPath, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: d62263d179a74a06bf8cc7d7ba746f23
-        graphPosition: {x: 20, y: 300}
+        graphPosition: {x: -9, y: 297}
         comment: 
         path:
           value: {fileID: 0}
@@ -87,10 +108,13 @@ MonoBehaviour:
           prefab: {fileID: 0}
           prefabParam: bullet
           damage: 10
-          motionPreset: {fileID: 0}
-          motionPresetParam: 
           motion:
-          - rid: 8540150000000000023
+            value:
+              source: 1
+              preset: {fileID: 0}
+              steps:
+              - rid: 8540150000000000023
+            param: 
           range: 0
           lifetime: 0
           affectedByForce: 1

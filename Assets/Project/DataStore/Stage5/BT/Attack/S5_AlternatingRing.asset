@@ -33,29 +33,33 @@ MonoBehaviour:
       type: {class: Wait, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: 0f08fcda0d0f432fad76a3f0d04d5cc8
-        graphPosition: {x: -489, y: 276}
+        graphPosition: {x: -487, y: 276}
         comment: 
         frames:
-          value: 120
+          value: 121
           param: 
     - rid: 1906881394926420086
       type: {class: NWayShot, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: abf5edd2132c4c6c893d8b9eae657526
-        graphPosition: {x: -209, y: 276}
+        graphPosition: {x: -207, y: 276}
         comment: 
         bullet:
           preset: {fileID: 0}
-          prefab: {fileID: 2984416854319300879, guid: 320e3eb2beb2ba840ab0f682b6dea570, type: 3}
+          prefab: {fileID: 366756060701291069, guid: e192604a61aa32244bfc36de504b00dc, type: 3}
           prefabParam: 
           damage: 10
-          motionPreset: {fileID: 0}
-          motionPresetParam: 
           motion:
-          - rid: 1906881394926420088
+            value:
+              source: 1
+              preset: {fileID: 0}
+              steps:
+              - rid: 2669224281549832200
+            param: 
           range: 0
           lifetime: 225
           affectedByForce: 1
+          keepOffScreen: 0
           behavior: {fileID: 11400000, guid: 9139663290327b649b5e9418399068be, type: 2}
           overrides: []
           group: 
@@ -79,20 +83,24 @@ MonoBehaviour:
       type: {class: NWayShot, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: 441c70e355714739a57eedbabab1db57
-        graphPosition: {x: 190, y: 276}
+        graphPosition: {x: 189, y: 276}
         comment: 
         bullet:
           preset: {fileID: 0}
-          prefab: {fileID: 2984416854319300879, guid: 320e3eb2beb2ba840ab0f682b6dea570, type: 3}
+          prefab: {fileID: 366756060701291069, guid: e192604a61aa32244bfc36de504b00dc, type: 3}
           prefabParam: 
           damage: 10
-          motionPreset: {fileID: 0}
-          motionPresetParam: 
           motion:
-          - rid: 1906881394926420091
+            value:
+              source: 1
+              preset: {fileID: 0}
+              steps:
+              - rid: 2669224281549832201
+            param: 
           range: 0
           lifetime: 225
           affectedByForce: 1
+          keepOffScreen: 0
           behavior: {fileID: 11400000, guid: 3b86d90dc2edeae42b423b91279444f5, type: 2}
           overrides: []
           group: 
@@ -112,11 +120,6 @@ MonoBehaviour:
           radius: 0
           startDelayFrames: 0
           rotationOffset: 30
-    - rid: 1906881394926420088
-      type: {class: VelocityMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
-      data:
-        velocity: {x: -5.6, y: 0, z: 0}
-        duration: 0.35
     - rid: 1906881394926420089
       type: {class: FixedDirection, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -126,11 +129,6 @@ MonoBehaviour:
     - rid: 1906881394926420090
       type: {class: InheritRotation, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data: 
-    - rid: 1906881394926420091
-      type: {class: VelocityMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
-      data:
-        velocity: {x: -5.6, y: 0, z: 0}
-        duration: 0.35
     - rid: 1906881394926420092
       type: {class: FixedDirection, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -140,3 +138,13 @@ MonoBehaviour:
     - rid: 1906881394926420093
       type: {class: InheritRotation, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data: 
+    - rid: 2669224281549832200
+      type: {class: VelocityMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
+      data:
+        velocity: {x: -5.6, y: 0, z: 0}
+        duration: 0.35
+    - rid: 2669224281549832201
+      type: {class: VelocityMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
+      data:
+        velocity: {x: -5.6, y: 0, z: 0}
+        duration: 0.35

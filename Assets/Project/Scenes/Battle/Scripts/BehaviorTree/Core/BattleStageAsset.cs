@@ -9,10 +9,10 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
     [CreateAssetMenu(fileName = "BattleStage", menuName = "Battle/Battle Stage")]
     public class BattleStageAsset : ScriptableObject
     {
-        [SerializeReference, SubclassSelector, Tooltip("このステージでだけ使う機能 (風など)。宣言しないものは存在しない扱いになる")]
+        [SerializeReference, SubclassSelector, Tooltip("ステージ固有の機能 (風など)")]
         List<StageServiceDefinition> services = new();
 
-        [SerializeField, Tooltip("ステージ全体の進行。完了するとステージクリア")] StageTreeAsset tree;
+        [SerializeField, Tooltip("完了でクリア")] StageTreeAsset tree;
 
         public IReadOnlyList<StageServiceDefinition> Services => services;
         public StageTreeAsset Tree => tree;

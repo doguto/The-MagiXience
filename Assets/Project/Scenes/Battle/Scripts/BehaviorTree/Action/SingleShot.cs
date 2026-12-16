@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Project.Scenes.Battle.Scripts.BehaviorTree
 {
-    [Serializable, NodeInfo("基準の向きに 1 発撃つ", "Action/Attack")]
+    [Serializable, NodeInfo("", "Action/Attack")]
     public sealed class SingleShot : ShotNode
     {
         [SerializeField] SinglePattern pattern = new();

@@ -9,5 +9,6 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
         Bool,
         Vector2,
         Object,
+        Motion,
     }
 }

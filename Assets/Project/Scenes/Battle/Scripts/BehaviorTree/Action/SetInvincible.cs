@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Project.Scenes.Battle.Scripts.BehaviorTree
 {
-    [Serializable, NodeInfo("この敵の無敵を切り替える", "Action/Enemy")]
+    [Serializable, NodeInfo("", "Action/Enemy")]
     public sealed class SetInvincible : EnemyActionNode
     {
         [SerializeField] bool invincible = true;

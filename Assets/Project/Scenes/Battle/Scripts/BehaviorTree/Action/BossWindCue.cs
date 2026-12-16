@@ -6,7 +6,7 @@ using UnityEngine;
 namespace Project.Scenes.Battle.Scripts.BehaviorTree
 {
     // 旧 BossWindCue。合図の演出 (IWindCueReceiver を持つ敵のみ) のあと風向きを切り替える
-    [Serializable, NodeInfo("合図のあと風向きを切り替える", "Action/Boss")]
+    [Serializable, NodeInfo("合図で風向きを切り替え", "Action/Boss")]
     public sealed class BossWindCue : EnemyActionNode
     {
         [SerializeField] BossWindCueSettings cue = new() { enabled = true };

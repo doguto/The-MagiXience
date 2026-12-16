@@ -29,6 +29,8 @@ namespace Project.Scenes.Battle.Scripts.Runtime
         public string Group;
         public float AttackTime;
         public bool AffectedByForce;
+        // 画面外に出ても消さない (寿命があるときだけ有効)
+        public bool KeepOffScreen;
         // 自機のチャージ弾。敵の「チャージ攻撃のみ有効」の判定に使う
         public bool IsPlayerChargeBullet;
     }

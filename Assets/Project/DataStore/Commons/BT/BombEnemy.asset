@@ -1,0 +1,139 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ad8c3eac9f5d47448b44b0827100d56, type: 3}
+  m_Name: BombEnemy
+  m_EditorClassIdentifier: 
+  root:
+    rid: 4780115880508653758
+  detachedNodes: []
+  parameters:
+  - name: position
+    kind: 3
+    floatValue: 0
+    intValue: 0
+    boolValue: 0
+    vector2Value: {x: 0, y: 0}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    bindToParent: 
+  - name: motion
+    kind: 5
+    floatValue: 0
+    intValue: 0
+    boolValue: 0
+    vector2Value: {x: 0, y: 0}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    bindToParent: 
+  - name: attack
+    kind: 4
+    floatValue: 0
+    intValue: 0
+    boolValue: 0
+    vector2Value: {x: 0, y: 0}
+    objectValue: {fileID: 0}
+    objectType: Project.Scenes.Battle.Scripts.BehaviorTree.CommonTreeAsset, Presenter
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    bindToParent: 
+  - name: death
+    kind: 4
+    floatValue: 0
+    intValue: 0
+    boolValue: 0
+    vector2Value: {x: 0, y: 0}
+    objectValue: {fileID: 0}
+    objectType: Project.Scenes.Battle.Scripts.BehaviorTree.CommonTreeAsset, Presenter
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    bindToParent: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 4780115880508653758
+      type: {class: Sequence, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 710b4f3128694bd391f8f4dc369fcddf
+        graphPosition: {x: -120, y: 125}
+        comment: 
+        children:
+        - rid: 4780115880508653759
+        - rid: 4780115880508653760
+    - rid: 4780115880508653759
+      type: {class: SetDespawnBehavior, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 9417427ba6244e029bc65614c2060234
+        graphPosition: {x: -260, y: 279}
+        comment: 
+        tree: {fileID: 0}
+        treeParam: death
+        reasons: 1
+    - rid: 4780115880508653760
+      type: {class: SubTree, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 3db269150b8c494587ae73d6cb9f4c38
+        graphPosition: {x: 20, y: 279}
+        comment: 
+        tree: {fileID: 11400000, guid: f774903b65e9b13498b6087c22238c3f, type: 2}
+        treeParam: 
+        overrides:
+        - name: position
+          kind: 3
+          floatValue: 0
+          intValue: 0
+          boolValue: 0
+          vector2Value: {x: 0, y: 0}
+          objectValue: {fileID: 0}
+          objectType: 
+          motionValue:
+            source: 0
+            preset: {fileID: 0}
+            steps: []
+          bindToParent: position
+        - name: motion
+          kind: 5
+          floatValue: 0
+          intValue: 0
+          boolValue: 0
+          vector2Value: {x: 0, y: 0}
+          objectValue: {fileID: 0}
+          objectType: 
+          motionValue:
+            source: 0
+            preset: {fileID: 0}
+            steps: []
+          bindToParent: motion
+        - name: attack
+          kind: 4
+          floatValue: 0
+          intValue: 0
+          boolValue: 0
+          vector2Value: {x: 0, y: 0}
+          objectValue: {fileID: 0}
+          objectType: 
+          motionValue:
+            source: 0
+            preset: {fileID: 0}
+            steps: []
+          bindToParent: attack

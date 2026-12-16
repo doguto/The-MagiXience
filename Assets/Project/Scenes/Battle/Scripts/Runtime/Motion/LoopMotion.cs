@@ -6,18 +6,16 @@ using Random = UnityEngine.Random;
 
 namespace Project.Scenes.Battle.Scripts.Runtime.Motion
 {
-    // 旧 LoopMovementConfig。エントリ (プリセット or インライン) を順に繰り返す
     [Serializable]
     public sealed class LoopMotion : MotionStep
     {
         [Serializable]
         public sealed class Entry
         {
-            [Tooltip("指定するとインラインより優先")] public MotionPreset preset;
-            [SerializeReference, SubclassSelector] public List<MotionStep> inlineSteps = new();
+            public BehaviorTree.MotionValue motion = new();
             [Min(1)] public int repeatCount = 1;
 
-            public IReadOnlyList<MotionStep> Steps => preset != null ? preset.Steps : inlineSteps;
+            public IReadOnlyList<MotionStep> Steps => motion.Steps;
         }
 
         [SerializeField] bool loop = true;

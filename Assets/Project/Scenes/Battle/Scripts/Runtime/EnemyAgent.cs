@@ -26,13 +26,15 @@ namespace Project.Scenes.Battle.Scripts.Runtime
         bool despawnCompleted;
         bool enteredScreen;
         int lifetimeFrames;
+        int lastTickedFrame = -1;
 
         public BattleWorld World { get; private set; }
         public EnemyEntityModel Model { get; private set; }
         public BossEntityModel BossModel => Model as BossEntityModel;
         public bool IsBoss => Model is BossEntityModel;
         public IMotionBody Body { get; private set; }
-        public IReadOnlyList<MotionStep> Motion { get; private set; }
+        // 敵の移動はツリーのパラメータで受け取るため、出した側からは渡さない
+        public IReadOnlyList<MotionStep> Motion => null;
         public Vector2 Direction => Vector2.zero;
         public int StartFrame { get; private set; }
         // この敵が動き出してからの秒数。発射時刻で変わる弾 (頂点の揺らぎなど) に使う
@@ -42,7 +44,7 @@ namespace Project.Scenes.Battle.Scripts.Runtime
         public int Serial { get; private set; }
         public IAgent Owner { get; private set; }
         public int OwnerSerial { get; private set; }
-        public string Group { get; private set; }
+        public string Group { get; internal set; }
         public SignalInbox Signals { get; } = new();
 
         public bool IsFinished => destroyed || released || despawnCompleted || this == null;
@@ -51,26 +53,25 @@ namespace Project.Scenes.Battle.Scripts.Runtime
         static readonly Subject<EnemyAgent> attached = new();
         public static IObservable<EnemyAgent> OnAttached => attached;
 
-        public static EnemyAgent Attach(GameObject target, BattleWorld world, EnemyTreeAsset tree, IReadOnlyList<TreeParameter> overrides = null, IReadOnlyList<MotionStep> motion = null,
-            IAgent owner = null, string group = null)
+        public static EnemyAgent Attach(GameObject target, BattleWorld world, EnemyTreeAsset tree, IReadOnlyList<TreeParameter> overrides = null, IAgent owner = null)
         {
             var agent = target.GetComponent<EnemyAgent>();
             if (agent == null) agent = target.AddComponent<EnemyAgent>();
-            agent.Setup(world, tree, overrides, motion, owner, group);
+            agent.Setup(world, tree, overrides, owner);
             attached.OnNext(agent);
             return agent;
         }
 
-        void Setup(BattleWorld world, EnemyTreeAsset tree, IReadOnlyList<TreeParameter> overrides, IReadOnlyList<MotionStep> motion, IAgent owner, string group)
+        void Setup(BattleWorld world, EnemyTreeAsset tree, IReadOnlyList<TreeParameter> overrides, IAgent owner)
         {
             World = world;
             Serial = world.NextSerial();
             Owner = owner;
             OwnerSerial = owner?.Serial ?? 0;
-            Group = group;
+            Group = null;
+            lastTickedFrame = -1;
             Signals.Clear();
             Body = new TransformBody(transform);
-            Motion = motion;
             StartFrame = world.Frame;
             var boss = GetComponent<BossEntityPresenter>();
             presenter = boss == null ? GetComponent<EnemyEntityPresenter>() : null;
@@ -105,8 +106,13 @@ namespace Project.Scenes.Battle.Scripts.Runtime
             deathSubscription = null;
         }
 
+        public void TickNow() => BattleTick();
+
         public void BattleTick()
         {
+            // 出したフレームに TickNow 済みなら、同じフレームの 2 回目は動かさない
+            if (World.Frame == lastTickedFrame) return;
+            lastTickedFrame = World.Frame;
             if (!IsAlive)
             {
                 runner?.Stop();

@@ -11,7 +11,7 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
         [SerializeField, Min(1)] int wayCount = 13;
         [SerializeField] float spreadAngle = 15f;
         [SerializeField, Min(0)] int spawnIntervalFrames = 6;
-        [SerializeField, Min(0), Tooltip("最後の 1 発を出してから動き出すまで")] int releaseDelayFrames = 18;
+        [SerializeField, Min(0), Tooltip("最後の 1 発から動き出すまで")] int releaseDelayFrames = 18;
 
         public override void Build(Vector2 baseDirection, List<Shot> shots)
         {

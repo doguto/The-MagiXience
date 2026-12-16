@@ -15,11 +15,11 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
         public Quaternion Rotation => Quaternion.Euler(0f, 0f, Mathf.Atan2(Direction.y, Direction.x) * Mathf.Rad2Deg);
     }
 
-    [Serializable, NodeInfo("画像のビーム本体を出す。予測線は WarningLine で包んで出す", "Action/Attack")]
+    [Serializable, NodeInfo("画像のビーム", "Action/Attack")]
     public sealed class SpriteBeam : ActionNode, IBeam
     {
         [SerializeField] BeamSegment line = new() { start = new Vector2(5f, 0f), end = new Vector2(-9f, 0f) };
-        [SerializeField, Tooltip("ON: 線分を撃つ敵の位置からの相対にする (狙いを決めた時点の位置で固定)")] bool isRelative;
+        [SerializeField, Tooltip("撃つ敵からの相対 (狙った時点で固定)")] bool isRelative;
         [SerializeField] GameObject bodyPrefab;
         [SerializeField, Min(0f), Tooltip("秒")] float bodyDuration = 1f;
 

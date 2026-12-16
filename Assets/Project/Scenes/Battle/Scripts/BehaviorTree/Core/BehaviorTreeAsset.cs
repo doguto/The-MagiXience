@@ -31,7 +31,7 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
         public Node Instantiate(TreeScope parentScope = null, IReadOnlyList<TreeParameter> overrides = null)
         {
             var scope = TreeScope.Enter(parentScope, this, overrides);
-            var copy = root != null ? NodeCloner.Clone(root) : new EmptyNode();
+            var copy = root != null ? NodeCloner.Clone(root) : new Empty();
             copy.Setup(scope);
             return copy;
         }

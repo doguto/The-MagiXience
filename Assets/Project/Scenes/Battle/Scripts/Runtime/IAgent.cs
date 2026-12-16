@@ -10,7 +10,7 @@ namespace Project.Scenes.Battle.Scripts.Runtime
     {
         BattleWorld World { get; }
         IMotionBody Body { get; }
-        // 出現させた側から渡された移動。MoveSelf が実行する
+        // 撃った側から渡された弾の移動。MoveSelf が実行する
         IReadOnlyList<MotionStep> Motion { get; }
         // 発射方向。移動によって使う/使わないが異なる。敵には無い (ゼロ)
         Vector2 Direction { get; }

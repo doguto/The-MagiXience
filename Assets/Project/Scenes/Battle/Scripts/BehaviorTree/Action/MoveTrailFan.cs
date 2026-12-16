@@ -7,7 +7,7 @@ using UnityEngine;
 namespace Project.Scenes.Battle.Scripts.BehaviorTree
 {
     // 旧 MoveTrailFanBulletSignal。この敵が移動しながら軌跡上に弾を置き、全弾同時に扇状へ放つ
-    [Serializable, NodeInfo("移動しながら軌跡上に弾を置き、移動後に全弾を扇状に放つ", "Action/Attack")]
+    [Serializable, NodeInfo("軌跡に弾を置き、扇状に放つ", "Action/Attack")]
     public sealed class MoveTrailFan : ActionNode
     {
         [SerializeField] Vector3 targetOffset = new(-3f, 0f, 0f);

@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c24cd462479be545a2d26c29aa87bb1, type: 3}
+  m_Name: S6_FirePillar
+  m_EditorClassIdentifier: 
+  root:
+    rid: 4780115864700321877
+  detachedNodes: []
+  parameters: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 4780115864700321877
+      type: {class: Sequence, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: ab844b8b705e4323a1d1d9b1233248ef
+        graphPosition: {x: 0, y: 0}
+        comment: 
+        children:
+        - rid: 4780115864700321878
+        - rid: 4780115864700321879
+    - rid: 4780115864700321878
+      type: {class: SetDespawnBehavior, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: ce5a6c6213444ac8a51df67d87bcb978
+        graphPosition: {x: 0, y: 0}
+        comment: 
+        tree: {fileID: 11400000, guid: d36b131a0d667e948af3663ab31abdfe, type: 2}
+        treeParam: 
+        reasons: 2
+    - rid: 4780115864700321879
+      type: {class: MoveSelf, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 14d429e869af4c528d744d483436e3b9
+        graphPosition: {x: 0, y: 0}
+        comment: 

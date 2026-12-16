@@ -24,6 +24,7 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
             if (btType == typeof(BtBool)) return new[] { TreeParameterKind.Bool };
             if (btType == typeof(BtVector2)) return new[] { TreeParameterKind.Vector2 };
             if (btType.IsGenericType && btType.GetGenericTypeDefinition() == typeof(BtObject<>)) return new[] { TreeParameterKind.Object };
+            if (btType == typeof(BtMotion)) return new[] { TreeParameterKind.Motion };
             return Array.Empty<TreeParameterKind>();
         }
 
@@ -33,6 +34,7 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
             TreeParameterKind.Int => "intValue",
             TreeParameterKind.Bool => "boolValue",
             TreeParameterKind.Vector2 => "vector2Value",
+            TreeParameterKind.Motion => "motionValue",
             _ => "objectValue",
         };
 
@@ -86,20 +88,71 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
             }
         }
 
-        public static SerializedProperty Add(SerializedObject so, string name, TreeParameterKind kind)
+        public static SerializedProperty Add(SerializedObject so, string name, TreeParameterKind kind, Type objectType = null)
         {
             var array = so.FindProperty("parameters");
             array.arraySize++;
             var p = array.GetArrayElementAtIndex(array.arraySize - 1);
             p.FindPropertyRelative("name").stringValue = UniqueName(so, string.IsNullOrEmpty(name) ? "param" : name);
             p.FindPropertyRelative("kind").enumValueIndex = (int)kind;
-            p.FindPropertyRelative("floatValue").floatValue = 0f;
-            p.FindPropertyRelative("intValue").intValue = 0;
-            p.FindPropertyRelative("boolValue").boolValue = false;
-            p.FindPropertyRelative("vector2Value").vector2Value = default;
-            p.FindPropertyRelative("objectValue").objectReferenceValue = null;
-            p.FindPropertyRelative("bindToParent").stringValue = "";
+            ResetValues(p);
+            p.FindPropertyRelative("objectType").stringValue = AssetPicker.TypeName(objectType);
             return p;
+        }
+
+        // 配列を伸ばした要素は直前の要素の値を引き継ぐため、値を空に戻す
+        public static void ResetValues(SerializedProperty parameter)
+        {
+            parameter.FindPropertyRelative("floatValue").floatValue = 0f;
+            parameter.FindPropertyRelative("intValue").intValue = 0;
+            parameter.FindPropertyRelative("boolValue").boolValue = false;
+            parameter.FindPropertyRelative("vector2Value").vector2Value = default;
+            parameter.FindPropertyRelative("objectValue").objectReferenceValue = null;
+            parameter.FindPropertyRelative("objectType").stringValue = "";
+            parameter.FindPropertyRelative("bindToParent").stringValue = "";
+            var motion = parameter.FindPropertyRelative("motionValue");
+            motion.FindPropertyRelative("source").enumValueIndex = 0;
+            motion.FindPropertyRelative("preset").objectReferenceValue = null;
+            motion.FindPropertyRelative("steps").arraySize = 0;
+        }
+
+        // 別の SerializedObject のパラメータからでも値を写せる
+        public static void CopyParameterValue(SerializedProperty from, SerializedProperty to, TreeParameterKind kind)
+        {
+            var name = ValuePropertyName(kind);
+            var source = from.FindPropertyRelative(name);
+            var target = to.FindPropertyRelative(name);
+            switch (kind)
+            {
+                case TreeParameterKind.Float: target.floatValue = source.floatValue; break;
+                case TreeParameterKind.Int: target.intValue = source.intValue; break;
+                case TreeParameterKind.Bool: target.boolValue = source.boolValue; break;
+                case TreeParameterKind.Vector2: target.vector2Value = source.vector2Value; break;
+                case TreeParameterKind.Motion: CopyMotion(source, target); break;
+                default: target.objectReferenceValue = source.objectReferenceValue; break;
+            }
+        }
+
+        public static void CopyMotion(SerializedProperty from, SerializedProperty to)
+        {
+            to.FindPropertyRelative("source").enumValueIndex = from.FindPropertyRelative("source").enumValueIndex;
+            to.FindPropertyRelative("preset").objectReferenceValue = from.FindPropertyRelative("preset").objectReferenceValue;
+            var fromSteps = from.FindPropertyRelative("steps");
+            var toSteps = to.FindPropertyRelative("steps");
+            toSteps.arraySize = fromSteps.arraySize;
+            for (var i = 0; i < fromSteps.arraySize; i++)
+            {
+                toSteps.GetArrayElementAtIndex(i).managedReferenceValue = CloneManaged(fromSteps.GetArrayElementAtIndex(i).managedReferenceValue);
+            }
+        }
+
+        // [SerializeReference] の値は参照を共有すると片方の編集がもう片方に効くため、複製して渡す
+        public static object CloneManaged(object source)
+        {
+            if (source == null) return null;
+            var copy = Activator.CreateInstance(source.GetType(), true);
+            EditorJsonUtility.FromJsonOverwrite(EditorJsonUtility.ToJson(source), copy);
+            return copy;
         }
 
         // 現在の値をそのままパラメータの既定値にコピーする
@@ -123,8 +176,18 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
                 case SerializedPropertyType.ObjectReference:
                     target.objectReferenceValue = from.objectReferenceValue;
                     break;
+                case SerializedPropertyType.Generic when kind == TreeParameterKind.Motion:
+                    CopyMotion(from, target);
+                    break;
             }
         }
+
+        // 宣言された Object パラメータに入れられる型。未指定なら null
+        public static Type ObjectTypeOf(SerializedProperty parameter) =>
+            AssetPicker.ResolveType(parameter.FindPropertyRelative("objectType").stringValue);
+
+        public static bool Compatible(TreeParameterKind a, TreeParameterKind b) =>
+            a == b || (a is TreeParameterKind.Int or TreeParameterKind.Float && b is TreeParameterKind.Int or TreeParameterKind.Float);
 
         public static string KindLabel(TreeParameterKind kind) => kind switch
         {

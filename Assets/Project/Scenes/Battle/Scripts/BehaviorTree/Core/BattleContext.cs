@@ -25,6 +25,11 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
         public float BgmTime => World.BgmTime;
         public BattleServices Services => World.Services;
         public StageContext Stage => World.Stage;
+        internal int? AttackTimeOriginFrame { get; set; }
+
+        internal float GetAttackTime(int? originFrame) => originFrame.HasValue
+            ? (Frame - originFrame.Value) * BattleWorld.DeltaTime
+            : Self?.AttackTime ?? Frame * BattleWorld.DeltaTime;
 
         internal void AdvanceFrame() => World.AdvanceFrame();
 

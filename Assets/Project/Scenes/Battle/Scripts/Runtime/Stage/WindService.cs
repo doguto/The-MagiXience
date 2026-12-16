@@ -13,7 +13,8 @@ namespace Project.Scenes.Battle.Scripts.Runtime
         readonly WindArrowsPresenter arrowsPrefab;
         BattleWindSettings settings;
         int index;
-        float remaining;
+        // 0.9 秒の合図と 54 フレーム目の発射が揃うよう、残り時間の累積誤差を抑える。
+        double remaining;
         StageContext stage;
         WindArrowsPresenter arrows;
 
@@ -76,7 +77,7 @@ namespace Project.Scenes.Battle.Scripts.Runtime
             if (!HasSchedule || dt <= 0f) return;
             var before = Direction;
             remaining -= dt;
-            while (remaining <= 0f)
+            while (remaining <= 0d)
             {
                 index = (index + 1) % settings.intervals.Count;
                 remaining += Mathf.Max(0.1f, settings.intervals[index].seconds);

@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Project.Scenes.Battle.Scripts.BehaviorTree
 {
-    [Serializable, NodeInfo("コンソールにログを出力する (デバッグ用)")]
+    [Serializable, NodeInfo("")]
     public sealed class Log : ActionNode
     {
         [SerializeField] string message;

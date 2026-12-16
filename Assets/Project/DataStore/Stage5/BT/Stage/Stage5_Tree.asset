@@ -20,8 +20,6 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: -2
-      type: {class: , ns: , asm: }
     - rid: 1906881394926420094
       type: {class: Stage, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -82,49 +80,55 @@ MonoBehaviour:
         graphPosition: {x: 0, y: 0}
         comment: 
         prefab: {fileID: 1976335400126473575, guid: 38dedda701f7afa479eda50cccf64ec5, type: 3}
-        behavior: {fileID: 11400000, guid: f774903b65e9b13498b6087c22238c3f, type: 2}
-        motionPreset: {fileID: 0}
-        motion:
-        - rid: 1906881394926420101
-        - rid: 1906881394926420102
-        - rid: 1906881394926420103
-        attack: {fileID: 11400000, guid: 2b11bb6aba6c01a479d02bd8c8997e21, type: 2}
-        death: {fileID: 0}
-        group: 
-        position: {x: 10, y: 4.5}
-        worldSpace: 0
-        layout:
-          rid: 1906881394926420104
-        rotation:
-          rid: -2
-        direction:
-          rid: -2
-        tracked: 1
-        beamRange: 0
-        beamDuration: 0
-        beamWidth: 0
+        tree: {fileID: 11400000, guid: f774903b65e9b13498b6087c22238c3f, type: 2}
+        arguments:
+          values:
+          - name: position
+            kind: 3
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 10, y: 4.5}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            bindToParent: 
+          - name: motion
+            kind: 5
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 1
+              preset: {fileID: 0}
+              steps:
+              - rid: 2669224281549832192
+              - rid: 2669224281549832193
+              - rid: 2669224281549832194
+              - rid: 2669224281549832195
+            bindToParent: 
+          - name: attack
+            kind: 4
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 11400000, guid: 2b11bb6aba6c01a479d02bd8c8997e21, type: 2}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            bindToParent: 
     - rid: 1906881394926420100
       type: {class: NoActiveEnemies, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data: 
-    - rid: 1906881394926420101
-      type: {class: VelocityMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
-      data:
-        velocity: {x: -2.5, y: -1, z: 0}
-        duration: 2
-    - rid: 1906881394926420102
-      type: {class: WaitMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
-      data:
-        duration: 3
-        invincible: 0
-    - rid: 1906881394926420103
-      type: {class: VelocityMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
-      data:
-        velocity: {x: 2, y: -1, z: 0}
-        duration: 0
-    - rid: 1906881394926420104
-      type: {class: SingleLayout, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        offset: {x: 0, y: 0}
     - rid: 1906881394926420105
       type: {class: PlayBgm, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -177,43 +181,89 @@ MonoBehaviour:
         graphPosition: {x: 0, y: 0}
         comment: 
         prefab: {fileID: 1976335400126473575, guid: 38dedda701f7afa479eda50cccf64ec5, type: 3}
-        behavior: {fileID: 11400000, guid: f774903b65e9b13498b6087c22238c3f, type: 2}
-        motionPreset: {fileID: 0}
-        motion:
-        - rid: 1906881394926420111
-        - rid: 1906881394926420112
-        - rid: 1906881394926420113
-        attack: {fileID: 11400000, guid: 2b11bb6aba6c01a479d02bd8c8997e21, type: 2}
-        death: {fileID: 0}
-        group: 
-        position: {x: 10, y: -4.5}
-        worldSpace: 0
-        layout:
-          rid: 1906881394926420114
-        rotation:
-          rid: -2
-        direction:
-          rid: -2
-        tracked: 1
-        beamRange: 0
-        beamDuration: 0
-        beamWidth: 0
-    - rid: 1906881394926420111
+        tree: {fileID: 11400000, guid: f774903b65e9b13498b6087c22238c3f, type: 2}
+        arguments:
+          values:
+          - name: position
+            kind: 3
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 10, y: -4.5}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            bindToParent: 
+          - name: motion
+            kind: 5
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 1
+              preset: {fileID: 0}
+              steps:
+              - rid: 2669224281549832196
+              - rid: 2669224281549832197
+              - rid: 2669224281549832198
+              - rid: 2669224281549832199
+            bindToParent: 
+          - name: attack
+            kind: 4
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 11400000, guid: 2b11bb6aba6c01a479d02bd8c8997e21, type: 2}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            bindToParent: 
+    - rid: 2669224281549832192
+      type: {class: WaitMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
+      data:
+        duration: 0.016666668
+        invincible: 0
+    - rid: 2669224281549832193
       type: {class: VelocityMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
       data:
-        velocity: {x: -2.5, y: 1, z: 0}
+        velocity: {x: -2.5, y: -1, z: 0}
         duration: 2
-    - rid: 1906881394926420112
+    - rid: 2669224281549832194
       type: {class: WaitMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
       data:
         duration: 3
         invincible: 0
-    - rid: 1906881394926420113
+    - rid: 2669224281549832195
+      type: {class: VelocityMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
+      data:
+        velocity: {x: 2, y: -1, z: 0}
+        duration: 0
+    - rid: 2669224281549832196
+      type: {class: WaitMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
+      data:
+        duration: 0.016666668
+        invincible: 0
+    - rid: 2669224281549832197
+      type: {class: VelocityMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
+      data:
+        velocity: {x: -2.5, y: 1, z: 0}
+        duration: 2
+    - rid: 2669224281549832198
+      type: {class: WaitMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
+      data:
+        duration: 3
+        invincible: 0
+    - rid: 2669224281549832199
       type: {class: VelocityMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
       data:
         velocity: {x: 2, y: 1, z: 0}
         duration: 0
-    - rid: 1906881394926420114
-      type: {class: SingleLayout, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        offset: {x: 0, y: 0}

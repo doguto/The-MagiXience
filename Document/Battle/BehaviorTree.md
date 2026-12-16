@@ -15,7 +15,7 @@ StageData.asset
                                           ├─ Section "Way"  … 道中
                                           └─ Section "Boss" … 会話 → ボス戦 → 撃破後の会話
                                                ├─ PlayScenario ──► ScenarioData (会話)
-                                               └─ SpawnBoss / BossBattle ──► Stage{N}_Boss.asset (BossDefinition)
+                                               └─ SpawnBoss ──► ボス Prefab / Stage{N}Boss_Tree (EnemyTreeAsset)
                                                                               └─ tree ──► Stage{N}Boss_Tree.asset (ボス自身が実行)
 
 BattleScenePresenter (IScenarioService を実装)
@@ -53,7 +53,7 @@ BT の適用範囲は次の 3 層である。
 | `.../BehaviorTree/Decorator/` | 子を 1 つ持つノード |
 | `.../BehaviorTree/Condition/` | 条件（`Condition` の派生） |
 | `.../BehaviorTree/Action/` | 子を持たないノード |
-| `.../BehaviorTree/Parts/` | ノードではない部品（撃ち方・方向・弾の設定・出現の並びなど）と `BossDefinition` |
+| `.../BehaviorTree/Parts/` | ノードではない部品（撃ち方・方向・弾の設定・出現の並びなど） |
 | `Assets/Project/Scenes/Battle/Scripts/Runtime/` | ツリーの実行基盤（`BattleWorld` / `BattleClock` / `BattleFlow`、敵と弾の `IAgent`、出現・プール、消えるとき、合図） |
 | `.../Runtime/Stage/` | ステージサービスと外力の受け口 |
 | `.../Runtime/Motion/` | `MotionStep` と各ステップ、実行器、`MotionPreset` / `EaseCurveAsset` |
@@ -82,7 +82,7 @@ BT の適用範囲は次の 3 層である。
 | 基底 | 子 | 例 |
 |---|---|---|
 | `CompositeNode` | 複数 (`children`、左から右の順。`Setup` で空の要素を除く) | Sequence, Selector, Parallel, RandomSelect |
-| `DecoratorNode` | 1 つ (`child`、未接続なら即 Success する `EmptyNode` を入れる) | Loop, Repeat, Until, Delay, WithWind |
+| `DecoratorNode` | 1 つ (`child`、未接続なら即 Success する `Empty` を入れる) | Loop, Repeat, Until, Delay, WithWind |
 | `ActionNode` | なし | Wait, NWayShot などの発射, Spawn, SubTree |
 
 条件は別系統の `Condition`（`Condition/Condition.cs`）で、`Reset` / `Evaluate` を持つ。ノードと同じく実行するツリーごとに複製され、状態（経過フレームの起点など）を `[NonSerialized]` に持つ。Until / CheckCondition / WaitUntil の `condition`、Wave の `until` に `[SerializeReference, SubclassSelector]` で入れ、持ち主のノードが `OnSetup` で条件の `Setup` を呼ぶ。
@@ -101,7 +101,7 @@ BT の適用範囲は次の 3 層である。
 | 種類 | Create メニュー | 使う場所 | 置けるノード | SubTree で使えるツリー |
 |---|---|---|---|---|
 | `StageTreeAsset` | `Battle > Behavior Tree > Stage` | `BattleStageAsset.tree` | `EnemyActionNode` 以外 | Common と Stage |
-| `EnemyTreeAsset` | `Battle > Behavior Tree > Enemy` | `Spawn.behavior` / `BossDefinition.tree` / `BossBattle.tree` | すべて | Common と Enemy |
+| `EnemyTreeAsset` | `Battle > Behavior Tree > Enemy` | `Spawn.behavior` / `SpawnBoss.tree` | すべて | Common と Enemy |
 | `BulletTreeAsset` | `Battle > Behavior Tree > Bullet` | `BulletConfig.behavior` | `EnemyActionNode` 以外 | Common と Bullet |
 | `CommonTreeAsset` | `Battle > Behavior Tree > Common` | どの種類からも SubTree で使う（`BT/Attack/` の攻撃、撃破時のツリーなど） | `EnemyActionNode` 以外 | Common だけ |
 
@@ -115,7 +115,7 @@ BT の適用範囲は次の 3 層である。
 | `detachedNodes` | エディタ上で親に未接続のノード。実行時は使わない |
 | `parameters` | `List<TreeParameter>`。ツリーが公開するパラメータ（後述） |
 
-`Instantiate(parentScope, overrides)` は実行用の複製を作り、パラメータを解決して返す。アセット上のノードは書き換えない。`root` が `null` の場合は即 Success する `EmptyNode` を返す。
+`Instantiate(parentScope, overrides)` は実行用の複製を作り、パラメータを解決して返す。アセット上のノードは書き換えない。`root` が `null` の場合は即 Success する `Empty` を返す。
 
 ### 3.3 BattleStageAsset
 
@@ -126,16 +126,16 @@ BT の適用範囲は次の 3 層である。
 | `services` | `List<StageServiceDefinition>` (`[SerializeReference]`)。このステージでだけ有効な機能（風など） |
 | `tree` | ステージツリー。ルートは Stage ノードにする。Success で完了するとステージクリア |
 
-### 3.4 BossDefinition
+### 3.4 ボスの設定 (SpawnBoss ノード)
 
-`Battle/BossDefinition.cs`（`Create > Battle > Boss Definition`）。ボス 1 体を出すのに必要なものをまとめ、SpawnBoss / BossBattle ノードから参照する。
+ボス 1 体を出すのに必要なものは SpawnBoss ノードにだけ置く。StartBossPhase は設定を持たず、直前の SpawnBoss で出したボスのツリーを動かす。
 
 | フィールド | 説明 |
 |---|---|
 | `prefab` | `BossEntityPresenter` を持つ Prefab |
-| `spawnPosition` | 生成位置 |
-| `entrance` | 登場の移動 (`List<MotionStep>`)。戦闘開始時に終わっていなければ終点まで進める |
-| `tree` | ボス自身が実行するツリー。BossBattle で別のツリーを指定しなければこれを使う |
+| `position` | 生成位置 |
+| `entrance` | 登場の移動 (`MotionValue`。Preset かカスタム)。戦闘開始時に終わっていなければ終点まで進める |
+| `tree` | ボス自身が実行するツリー。StartBossPhase で動き始める |
 
 ### 3.5 BattleContext
 
@@ -150,7 +150,7 @@ BT の適用範囲は次の 3 層である。
 | メンバ | 内容 |
 |---|---|
 | `World` / `Body` | 所属する `BattleWorld` と、移動させる対象 (`IMotionBody`) |
-| `Motion` | 出現させた側から渡された移動。MoveSelf が実行する。敵は `Spawn.motionPreset` / `motion`、弾は `BulletConfig` の移動 |
+| `Motion` | 撃った側から渡された弾の移動（`BulletConfig` の移動）。MoveSelf が実行する。敵は null（敵の移動はツリーのパラメータ `motion` で受け取り、`Move` が実行する） |
 | `Direction` | 発射方向。敵はゼロ |
 | `AttackTime` | 発射時刻で変わる移動（頂点の揺らぎなど）に渡す時刻。敵は動き出してからの秒数、弾は撃った時点の撃ち手の時刻（子弾はそれを引き継ぐ） |
 | `IsAlive` | 生存中か。消える印が付いた時点で false |
@@ -159,7 +159,7 @@ BT の適用範囲は次の 3 層である。
 | `Despawn()` / `SetDespawnBehavior(tree, reasons)` | 自分を消す / 消えるときのツリーを設定する（4.6） |
 - `SecondsToFrames(seconds)`: 秒をフレームへ四捨五入で変換
 
-BT には Blackboard が無い。値の共通化はツリーパラメータで行う。実行中に値を受け渡すのは、Repeat / Cycle / Loop の `indexParam` と Calc の `resultParam` がツリーパラメータへ書き込む場合だけ（5.2）。
+BT には Blackboard が無い。値の共通化はツリーパラメータで行う。実行中に値を受け渡すのは、Repeat / IntervalSequence / Loop の `indexParam` と Calc の `resultParam` がツリーパラメータへ書き込む場合だけ（5.2）。
 
 ## 4. 実行時の流れ
 
@@ -225,9 +225,9 @@ Abort(ctx):
 
 `Runtime/EnemyAgent.cs` は敵/ボスの GameObject に付けるコンポーネントで、`IAgent` を実装する。
 
-- 付与: `EnemyAgent.Attach(gameObject, world, tree, overrides, motion, owner, group)`。`EnemySpawner`（Spawn ノード経由）と `BattleFlow.StartBattle`（BossBattle ノード経由）が呼ぶ。`EnemySpawner` は `EnemyEntityPresenter` を持つ Prefab には、ツリーが無くても必ず付ける（消えるかの判定をするため）。付与時に static な `EnemyAgent.OnAttached` (IObservable) に流れる（`BossPhaseProgressGauge` が購読に使う）。
+- 付与: `EnemyAgent.Attach(gameObject, world, tree, overrides, owner)`。`EnemySpawner`（Spawn ノード経由）と `BattleFlow.StartBattle`（StartBossPhase ノード経由）が呼ぶ。`EnemySpawner` は `EnemyEntityPresenter` を持つ Prefab には、ツリーが無くても必ず付ける（消えるかの判定をするため）。付与時に static な `EnemyAgent.OnAttached` (IObservable) に流れる（`BossPhaseProgressGauge` が購読に使う）。`EnemySpawner` はツリー付きで出した敵を `TickNow()` で出したフレームのうちに 1 回 Tick する（位置・向きをツリーの `Place` が決めるため、原点で 1 フレーム描画されないように）。同じフレームの `BattleTick` は 2 回目を動かさない。
 - `Model`: 同じ GameObject の `BossEntityPresenter` または `EnemyEntityPresenter` の Model。HP 系条件はこれを見る。
-- `Motion`: Spawn ノードの `motionPreset` / `motion`。ツリーの MoveSelf が実行する。
+- `Group`: 合図の宛先「グループ」の名前。ツリーの `JoinGroup` ノードで入る。
 - `AttackTime`: 付与されてからの経過秒数（`(Frame - StartFrame) / 60`）。発射時刻で変わる移動（頂点の揺らぎなど）に渡す。
 - 消えるかの判定（雑魚のみ。ボスは撃破だけ）:
   - 撃破: `Model.OnDeath` で `Defeated`
@@ -285,7 +285,7 @@ Spawn ノードで出す敵は `EnemyPool`（`Runtime/EnemyPool.cs`）で Prefab
 | `target` | 宛先 |
 |---|---|
 | `Spawned` | 送り手が出した敵・弾と、それらがさらに出したもの。`Owner` / `OwnerSerial` をたどって判定し、`Serial` でプールの使い回しによる取り違えを防ぐ。ステージツリー（`Self == null`）から送るとすべての敵・弾に届く |
-| `Group` | 同じグループ名の敵・弾。グループ名は `BulletConfig.group` / `Spawn.group` で付ける |
+| `Group` | 同じグループ名の敵・弾。グループ名は `BulletConfig.group` / `JoinGroup` ノードで付ける |
 | `All` | 場にいるすべての敵・弾（送り手を除く） |
 
 ## 5. パラメータと SubTree
@@ -299,21 +299,19 @@ Spawn ノードで出す敵は `EnemyPool`（`Runtime/EnemyPool.cs`）で Prefab
 - `BtFloat` は Int パラメータも受け付け、`BtInt` は Float パラメータを四捨五入して受け付ける。
 - エディタ上では `$名前` と表示される。
 
-現状 `Bt*` 型になっているのは、時間・回数（Wait / Delay / Loop / Repeat / Cycle / Parallel.duration、FrameElapsed / BgmReached / BgmSamples）、Calc / Compare の値、`FixedDirection.angle`、撃ち方の数と間隔（`NWayPattern.wayCount, spreadAngle` / `ParallelPattern.count, spacing`）、`ChargeEffect` の `lifetime` 以外のフィールド、MovePath.path / PlaceAlongPath.path, spacing, fireDelayFrames である。それ以外のバトルノード・部品のフィールドは通常の値で、パラメータ化できない。
+現状 `Bt*` 型になっているのは、時間・回数（Wait / Delay / Loop / Repeat / IntervalSequence / Parallel.duration、FrameElapsed / BgmReached / BgmSamples）、Calc / Compare の値、`FixedDirection.angle`、撃ち方の数と間隔（`NWayPattern.wayCount, spreadAngle` / `ParallelPattern.count, spacing`）、`ChargeEffect` の数値フィールド、MovePath.path / PlaceAlongPath.path, spacing, fireDelayFrames である。それ以外のバトルノード・部品のフィールドは通常の値で、パラメータ化できない。
 
-例外として、次のアセット参照は `*Param` 欄（Object パラメータ名）で差し替えられる。値の解決は `ParamObjects.Resolve`（`Parts/ParamObjects.cs`）で、欄が空なら固定値を使う。
+例外として、次のアセット参照は `*Param` 欄（Object パラメータ名）で差し替えられる（移動は `Move.motion`（`BtMotion`）が Motion パラメータに結びつく）。値の解決は `ParamObjects.Resolve`（`Parts/ParamObjects.cs`）で、欄が空なら固定値を使う。
 
 | 欄 | 差し替える対象 | パラメータの値が空のとき |
 |---|---|---|
-| `Move.presetParam` | `MotionPreset` | 動かずに Success |
 | `SubTree.treeParam` | 実行するツリー | 何もしない（Success） |
 | `SetDespawnBehavior.treeParam` | 消えるときのツリー | 消えるときの行動なし |
 | `BulletConfig.prefabParam` | 弾 Prefab | `preset` の Prefab（`preset` が無ければ `prefab`）を使う |
-| `BulletConfig.motionPresetParam` | 弾の `MotionPreset` | `motionPreset` を使う |
 
 ### 5.2 TreeParameter と TreeScope
 
-`TreeParameter` は `name` / `kind`（Float, Int, Bool, Vector2, Object）/ 各型の値 / `bindToParent` を持つ。
+`TreeParameter` は `name` / `kind`（Float, Int, Bool, Vector2, Object, Motion）/ 各型の値 / `bindToParent` を持つ。Object の宣言は `objectType`（入れられるアセットの型。Parameter 一覧の ▾ で選ぶ）を持ち、値の欄はその型のアセットをフォルダごとにまとめた検索付きドロップダウン（`AssetPicker`）になる。Motion の値（`MotionValue`）は `source`（Preset / Custom）で、Preset なら `MotionPreset` の中身を、Custom ならその場で組んだ `MotionStep` の列を使う。エディタでは「(なし) / カスタム / 全 MotionPreset」を 1 つのドロップダウンで選び、Preset の中身は編集不可で表示する。カスタムを選ぶと Preset の中身を写して編集を始める。移動の欄は全てこの形（`Move.motion` と `BulletConfig.motion` は `BtMotion` で Motion パラメータにも結び付けられる。`LoopMotion` のエントリと `SpawnBoss.entrance` は `MotionValue`）。Tree・`MotionPreset`・`BulletPreset` を参照する欄も同じドロップダウンで選び、Tree なら「開く」で新しい BT エディタのウィンドウに出す。
 
 `TreeScope`（`Core/TreeScope.cs`）は実行中のツリー 1 本分（SubTree ごとに 1 つ）のパラメータの値で、作るときに次を行う。
 
@@ -324,7 +322,7 @@ Spawn ノードで出す敵は `EnemyPool`（`Runtime/EnemyPool.cs`）で Prefab
 
 パラメータは基本的に **`Setup` 時に 1 回だけ解決される**（各ノードの `OnSetup`）。
 
-例外として、`TreeScope.Set(name, value)` で実行中に値を書き込める。書き込むのは Repeat / Cycle / Loop の `indexParam`（今が何回目か、0 始まり）と Calc の `resultParam` だけ。
+例外として、`TreeScope.Set(name, value)` で実行中に値を書き込める。書き込むのは Repeat / IntervalSequence / Loop の `indexParam`（今が何回目か、0 始まり）と Calc の `resultParam` だけ。
 
 - 書き込んだ値は宣言値より優先される。`bindToParent` で引き継いだパラメータへの書き込みは親スコープへ届く。
 - 書き込んだ値が効くのは、撃つたびに読み直す欄だけ: Calc の `a` / `b`、`FixedDirection` の `angle`。他の欄は `Setup` 時の値のまま。
@@ -347,11 +345,16 @@ SubTree は `Setup` 時に子ツリーを `Instantiate(scope, overrides)` で複
 雑魚は原則として共通ツリー `DataStore/Commons/BT/Enemy.asset` で動かす。
 
 ```text
-Enemy (EnemyTreeAsset。パラメータ: attack = BehaviorTreeAsset, death = BehaviorTreeAsset)
- └─ Parallel(All)[ MoveSelf, Sequence[ SetDespawnBehavior($death), SubTree($attack) ] ]
+Enemy (EnemyTreeAsset。パラメータ: position = Vector2, motion = Motion, attack = Object(CommonTreeAsset))
+ └─ Sequence[ Place($position), Parallel(All)[ Move($motion), SubTree($attack) ] ]   position はワールド座標
+EnemyFromOwner (Enemy と同じ。Place の Origin = Owner)
+BombEnemy (EnemyTreeAsset。パラメータ: position, motion, attack, death = Object(CommonTreeAsset))
+ └─ Sequence[ SetDespawnBehavior($death), SubTree(Enemy; position / motion / attack を引き継ぐ) ]
 ```
 
-Spawn（Wave の entries を含む）で `behavior = Enemy` とし、移動は Spawn の `motionPreset`（`Stage{N}/BT/Motion/`）または `motion` に、攻撃は `attack`（`Stage{N}/BT/Attack/`）に、撃破時のツリーは `death` に指定する。移動はツリーのパラメータではなく `EnemyAgent.Motion` として渡り、MoveSelf が実行する。指定しないものは空なので、移動しない / 攻撃しない / 撃破時の行動なしになる（SetDespawnBehavior の `reasons` は既定の `Defeated`）。攻撃中に移動を変えるなど、この形に収まらない敵だけ専用ツリーを作る（例: `Stage2/BT/Enemy/S2_2_WayAzuma`）。
+Spawn ノード（Wave の entries を含む）は `prefab` と `tree` だけを持ち、`tree` が宣言するパラメータへ渡す値（`arguments`）を入力欄として出す（`TreeArgumentsDrawer`）。Override（既定値 + 上書き）ではなく、宣言された全パラメータの値を Spawn が持つ。ツリーを差し替えると入力欄も揃え直し、ツリーから消えたパラメータの値は捨てる。値の代わりに、出す側のツリーのパラメータを渡すこともできる（▾ メニュー。`bindToParent` を Spawn の Setup で解決する）。
+
+雑魚は `tree = Enemy` とし、`position`（ワールド座標）、`motion`（Preset で `Stage{N}/BT/Motion/` を選ぶか、カスタムでその場で組む）、`attack`（`Stage{N}/BT/Attack/`）を入れる。空のものは、移動しない / 攻撃しないになる。撃破時に何かする敵は `tree = BombEnemy` にして `death` を入れる（SetDespawnBehavior の `reasons` は既定の `Defeated`）。普通の敵に使わない欄を出さないよう、撃破時の処理は別ツリーにして Enemy を SubTree で包む。位置・向き・グループは Spawn ではなくツリー側の `Place` / `JoinGroup` で決める。ボス・中ボスが自分からの相対で出すものは `Commons/BT/EnemyFromOwner`。自機の方を向けて出すものは `Stage1/BT/Enemy/S1_StaffNotation` のように `Place` を変えたツリーを作り、移動・攻撃は直接書く。複数体を並べて出すときは Wave の同じフレームに行を並べる。攻撃中に移動を変えるなど、この形に収まらない敵だけ専用ツリーを作る（例: `Stage2/BT/Enemy/S2_2_WayAzuma`）。
 
 ## 6. ステージの流れ
 
@@ -367,7 +370,7 @@ Stage
  └─ Section "Boss" [Boss] : Sequence[ PlayScenario(ボス前の会話, skipOnResume=ON)
                                         ├─ OnCommand "SpawnBoss"   → SpawnBoss(Stage{N}_Boss)
                                         └─ OnCommand "PlayBossBgm" → PlayBgm(BattleBoss)
-                                    , BossBattle
+                                    , StartBossPhase
                                     , Wait 120
                                     , PlayScenario(撃破後の会話, skipOnResume=OFF, restorePlayerControl=OFF) ]
 ```
@@ -392,7 +395,7 @@ InitializeAndStart()
 |---|---|---|
 | `OnSectionStarted` | Stage ノードが Section に入った | `RuntimeModel.CheckpointSection` に記録。`StartStage` 後の最初の Section なら背景スクロールを初期化（Way なら流す） |
 | `OnBossSpawned` | SpawnBoss ノード（`IBossHost.Spawn`） | 自機の走りアニメを止め、背景を減速 |
-| `OnBossBattleStarted` | BossBattle ノード（`IBossHost.StartBattle`） | ボスの当たり判定を一時的に切り、自機のアニメを再開 |
+| `OnBossBattleStarted` | StartBossPhase ノード（`IBossHost.StartBattle`） | ボスの当たり判定を一時的に切り、自機のアニメを再開 |
 | `OnStageFinished` | ステージツリーの完了 | Success ならステージクリア |
 
 BGM と会話はサービス経由で Presenter が直接受ける。
@@ -404,10 +407,10 @@ BGM と会話はサービス経由で Presenter が直接受ける。
 
 `BattleFlow` が `IBossHost` を実装する。
 
-- `Spawn(BossDefinition)`: Prefab を `spawnPosition` に生成し、`entrance` を `MotionTickable` として流す。ボスは同時に 1 体まで。
-- `StartBattle(tree)`: 登場移動を終点まで一気に進めて止め、`EnemyAgent` を付けて `Services.Boss` に登録する。
-- ボス死亡 (`OnDeath`) で `Services.Boss.Stop()`、撃破演出完了 (`OnDeathSequenceCompleted`) で `IsDefeated` が true になり、BossBattle ノードが Success を返す。
-- ボス戦の勝敗はボスツリーの結果ではなくボスの撃破で決まる。ボスツリーが先に完了しても BossBattle は終わらない。
+- `Spawn(prefab, position, entrance, tree)`: Prefab を `position` に生成し、`entrance` を `MotionTickable` として流す。`tree` は戦闘開始まで持っておく。ボスは同時に 1 体まで。
+- `StartBattle()`: 登場移動を終点まで一気に進めて止め、Spawn で受け取ったツリーで `EnemyAgent` を付けて `Services.Boss` に登録する。
+- ボス死亡 (`OnDeath`) で `Services.Boss.Stop()`、撃破演出完了 (`OnDeathSequenceCompleted`) で `IsDefeated` が true になり、StartBossPhase ノードが Success を返す。
+- ボス戦の勝敗はボスツリーの結果ではなくボスの撃破で決まる。ボスツリーが先に完了しても StartBossPhase は終わらない。
 
 ### 6.4 会話とコマンド
 
@@ -419,11 +422,11 @@ BGM と会話はサービス経由で Presenter が直接受ける。
 
 - Retry / タイトル戻り / ステージ完了では `flow.Stop()` が呼ばれ、ステージツリーの Abort（実行中の会話も閉じる）、ボスの破棄、弾の消去、`BattleClock.End()` → `BattleWorld.Clear()`（tickables・予約の破棄、`SetStage(null)` によるサービスの End）を行う。次の開始時に新しい `BattleWorld` が作られる。`EnemyPool` と弾の共有プールは作り直さず使い回す。
 - リトライは `CheckpointSection` の Section から `resume = true` で再開する。その Section の `skipOnResume` が ON の Scenario は会話を出さず、コマンドだけを順に即実行する（ボス前の会話を飛ばしてもボスは出る）。
-- `Tools/Battle Debug Launcher` は、ステージのツリーを SubTree とボスのツリー（`BossBattle` のツリー、未指定なら直前の `SpawnBoss` の `BossDefinition.Tree`）の中まで展開して表示し、選んだノードから起動する。`DebugRuntimeModelInitializer` には `stageNumber`・`startSection`（Stage 直下の並び順）・`startNodePath`（ルートから選んだノードまでの `Node.Guid` を `,` でつないだもの）・`bossStartHpPercent` を渡す。途中の Section から始めた場合は resume 扱いで会話を飛ばす。
-- 経路は `BattleServices.Jump`（`NodeJump`）がたどる。`Node.Tick` で `OnEnter` の直前に `Arrive` を呼び、直前に着いたノードの子（SubTree / BossBattle ならその先のツリーのルート）で Guid が経路と一致すれば先へ進める。選んだノードに着いたら `Jump` は null に戻り、以降は普通に実行する。
-- 経路上の親は `JumpTarget` で経路が続く子から始める: Stage / Sequence / Selector / Cycle はその子の位置から、If / RandomSelect はその子を選び、HpSections はその段階に入る区切りまで HP を下げ、PlayScenario は会話を飛ばしてコマンドだけ流す。Parallel / Loop / Repeat / Delay などは変えない（並ぶ子とのタイミングを保つため）。
-- Sequence / Cycle で飛ばした前の子には `Node.FastForward` を呼び、実行はせずに後のノードが前提にする状態だけ進める。既定は子へ順に呼ぶだけで、Until / Phase / WaitUntil は条件の `FastForward`（BGM の位置）、PlayBgm は BGM の再生、SpawnBoss はボスの登場を行う。If は条件で選ぶ方の子だけに呼ぶ。`BossBattle` より後のノードから始めることはできない（警告を出す）。
-- `bossStartHpPercent` は経路が `BossBattle` を通るときだけ使い、`BossBattle` の開始時に設定する。リトライで再開する Section がデバッグ起動した Section と同じなら、もう一度同じ経路・HP から始める。Wave で出る敵・弾のツリーと、`treeParam` で実行時に決まる SubTree の中は選べない。
+- `Tools/Battle Debug Launcher` は、ステージのツリーを SubTree とボスのツリー（`StartBossPhase` では直前の `SpawnBoss` の `tree`）の中まで展開して表示し、選んだノードから起動する。`DebugRuntimeModelInitializer` には `stageNumber`・`startSection`（Stage 直下の並び順）・`startNodePath`（ルートから選んだノードまでの `Node.Guid` を `,` でつないだもの）・`bossStartHpPercent` を渡す。途中の Section から始めた場合は resume 扱いで会話を飛ばす。
+- 経路は `BattleServices.Jump`（`NodeJump`）がたどる。`Node.Tick` で `OnEnter` の直前に `Arrive` を呼び、直前に着いたノードの子（SubTree / StartBossPhase ならその先のツリーのルート）で Guid が経路と一致すれば先へ進める。選んだノードに着いたら `Jump` は null に戻り、以降は普通に実行する。
+- 経路上の親は `JumpTarget` で経路が続く子から始める: Stage / Sequence / Selector / IntervalSequence はその子の位置から、If / RandomSelect はその子を選び、HpSections はその段階に入る区切りまで HP を下げ、PlayScenario は会話を飛ばしてコマンドだけ流す。Parallel / Loop / Repeat / Delay などは変えない（並ぶ子とのタイミングを保つため）。
+- Sequence / IntervalSequence で飛ばした前の子には `Node.FastForward` を呼び、実行はせずに後のノードが前提にする状態だけ進める。既定は子へ順に呼ぶだけで、Until / Phase / WaitUntil は条件の `FastForward`（BGM の位置）、PlayBgm は BGM の再生、SpawnBoss はボスの登場を行う。If は条件で選ぶ方の子だけに呼ぶ。`StartBossPhase` より後のノードから始めることはできない（警告を出す）。
+- `bossStartHpPercent` は経路が `StartBossPhase` を通るときだけ使い、`StartBossPhase` の開始時に設定する。リトライで再開する Section がデバッグ起動した Section と同じなら、もう一度同じ経路・HP から始める。Wave で出る敵・弾のツリーと、`treeParam` で実行時に決まる SubTree の中は選べない。
 
 #### デバッグ起動しやすいツリーの組み方
 
@@ -432,7 +435,7 @@ BGM と会話はサービス経由で Presenter が直接受ける。
 - フェーズの中身は Sequence / Until / Phase などのノード 1 つにまとめ、コメントを付ける。Launcher はノード 1 つを 1 行で表示し、コメントがあれば `«コメント»` で出すので、フェーズ名で開始位置を選べる。フェーズの中身を親の Sequence に平らに並べると、フェーズの始まりを Wait や発射ノードの並びから探すことになり、フェーズの途中を選びやすい。
 - 何度も使う攻撃は SubTree にする。Launcher は SubTree の中まで展開するので、中のノードからも始められる。1 箇所でしか使わない処理は SubTree にせず、Sequence などでまとめる（`treeParam` で実行時に決まる SubTree の中は選べない）。
 - フェーズの終わりを BGM に合わせるときは、Wait を並べて尺を取るのではなく、Until / Phase の終了条件 `BgmSamples` で書く。飛ばしたフェーズの `FastForward` で BGM をそのフェーズの終わりまで進められるのは `BgmSamples` だけで、Wait などは何もしない。Wait で尺を取ったフェーズを飛ばすと、BGM が前の位置のまま次のフェーズが始まり、弾幕と曲がずれる。
-- フェーズを並べる親は Sequence / Cycle / HpSections / If / RandomSelect にする。経路の途中にある Parallel / Loop / Repeat / Delay は途中から始めない（Parallel の他の子・Loop / Repeat の回数・Delay の待ち時間は最初からになる）ので、フェーズの並びはこれらの外に出す。
+- フェーズを並べる親は Sequence / IntervalSequence / HpSections / If / RandomSelect にする。経路の途中にある Parallel / Loop / Repeat / Delay は途中から始めない（Parallel の他の子・Loop / Repeat の回数・Delay の待ち時間は最初からになる）ので、フェーズの並びはこれらの外に出す。
 
 ## 7. ステージサービス
 
@@ -536,7 +539,7 @@ public abstract class StageServiceDefinition
 - 移動ステップが `GrantsInvincibility` を返す間は、`MotionSequence` が `IInvincibleBody.Invincible` を立てて弾を無敵にする（`IInvincibleBody` を実装するのは弾だけ）。
 - 移動が開始できない設定（`Rejected`）なら MoveSelf が `Self.Despawn()` を呼んで消す（敵も同様）。
 - 外力 (`IBulletForce`) は、作者が設定した移動の速度を元に補正量を積分し、`ForceInfluence` を掛けて位置に足す。
-- 寿命は `BulletConfig.lifetime`（フレーム、0 で無制限）で指定する。弾 Prefab には寿命を持たせない。ChargeEffect は自分の `lifetime` 欄、自機（`PlayerEntityPresenter` の `normalShotLifetimeFrames` / `chargedShotLifetimeFrames`）と双子中ボス（`TwinParabolaMidBossController.parabolaLifetimeFrames`）はそれぞれの Inspector の欄で渡す。
+- 寿命は `BulletConfig.lifetime`（フレーム、0 で無制限）で指定する。弾 Prefab には寿命を持たせない。ChargeEffect の弾は溜めの長さ（`gatherFrames`）で消える。自機（`PlayerEntityPresenter` の `normalShotLifetimeFrames` / `chargedShotLifetimeFrames`）と双子中ボス（`TwinParabolaMidBossController.parabolaLifetimeFrames`）はそれぞれの Inspector の欄で渡す。
 
 ### 8.3 MotionStep
 
@@ -545,6 +548,7 @@ public abstract class StageServiceDefinition
 - `MotionStep`（定義、`[SerializeReference]`）→ `CreateRunner()` → `MotionRunner`（実行状態）という BT と同じ定義/実行の分離をとる。
 - `MotionSequence` はステップの列を順に実行し、完了したフレームのうちに次のステップを開始する。
 - 時間は **秒** で指定する（BT ノードのフレーム指定と異なる点に注意）。実行時は 1/60 秒ずつ進む。
+- ステップのフィールドを `BtFloat` / `BtVector2` にすると、ツリーのパラメータを参照できる（例: `VertexParabolaMotion` の頂点・揺れ幅・角速度）。`BtMotion.Resolve` が Setup 時に `MotionStep.Bind(scope)` で値を埋めた複製に差し替える。MotionPreset など scope の無い場所では `value` を使う。
 - `MotionPreset`（`Create > Battle > Motion Preset`）はステップ列の共有用アセット。`EaseCurveAsset`（`Create > Battle > Ease Curve`）はカスタム Ease カーブの共有用アセット。
 - 対象は `IMotionBody`。敵/ボスは Transform そのもの (`TransformBody`)、弾は外力補正前の「本来の軌道」。
 
@@ -591,7 +595,7 @@ public abstract class StageServiceDefinition
 | 時間の基準 | BT はフレーム基準（60fps 固定）。描画フレームとは独立した `BattleClock` で進めるため、処理落ちしても弾幕の相対タイミングが崩れない。移動 (`MotionStep`) の長さは秒指定 |
 | 割り込み | 「条件成立で中断」は Until デコレータで表す。毎フレーム子より先に条件を評価し、成立したら子を Abort する。フェーズの終了条件・HP による打ち切りはすべてこれ |
 | Blackboard を持たない | ノード間の動的な値の受け渡しはしない。共通化したい値はツリーパラメータで `Setup` 時に解決する |
-| 再利用 | 攻撃パターンや敵の行動は `BehaviorTreeAsset` として切り出し、SubTree / Spawn.behavior で参照する。コピーせず参照するので、元アセットの修正がすべての使用箇所に効く。雑魚は共通ツリー `Enemy` に攻撃・撃破時の行動をパラメータで、移動を Spawn の `motionPreset` / `motion` で渡す |
+| 再利用 | 攻撃パターンや敵の行動は `BehaviorTreeAsset` として切り出し、SubTree / Spawn.tree で参照する。コピーせず参照するので、元アセットの修正がすべての使用箇所に効く。雑魚は共通ツリー `Enemy` に位置・移動・攻撃・撃破時の行動をパラメータで渡す |
 | 敵のプール | 雑魚は `EnemyPool` で使い回し、ステージ開始時に事前生成する。敵を消す処理は `EnemyDespawn.Despawn` に一本化する |
 | ノードの形 | ノード 1 種類 = 1 クラス（設定・状態・処理を 1 つに持つ）。アセット上のノードは雛形で、実行するツリーごとに複製する。OSS の BT と同じ形で、「設定のクラス」と「実行時のクラス」を 2 つ組で書かない |
 | 保存形式 | ScriptableObject + `[SerializeReference]`。実行中の状態は `[NonSerialized]` にしてアセットに残さない |

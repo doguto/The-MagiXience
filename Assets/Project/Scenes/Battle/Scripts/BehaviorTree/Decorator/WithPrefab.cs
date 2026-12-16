@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Project.Scenes.Battle.Scripts.BehaviorTree
 {
     // 旧 Control トラック
-    [Serializable, NodeInfo("子の実行中だけ Prefab を出しておく (障害物・演出など)", "Decorator")]
+    [Serializable, NodeInfo("子の実行中だけ Prefab を出す", "Decorator")]
     public sealed class WithPrefab : DecoratorNode
     {
         [SerializeField] GameObject prefab;

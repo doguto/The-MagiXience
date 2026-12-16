@@ -52,15 +52,21 @@ MonoBehaviour:
         graphPosition: {x: 0, y: 0}
         comment: 
         bullet:
-          prefab: {fileID: 1326754165681256397, guid: f3edd104ff9d3a74c9a3a0ec34a0a024, type: 3}
+          preset: {fileID: 0}
+          prefab: {fileID: 1133139679618983573, guid: bcb5d575bd2bc334dab0f747140a3030, type: 3}
           prefabParam: 
           damage: 10
-          motionPreset: {fileID: 0}
           motion:
-          - rid: 1906881394926420073
+            value:
+              source: 1
+              preset: {fileID: 0}
+              steps:
+              - rid: 2669224281549832202
+            param: 
           range: 0
           lifetime: 600
           affectedByForce: 1
+          keepOffScreen: 0
           behavior: {fileID: 0}
           overrides: []
           group: 
@@ -76,11 +82,6 @@ MonoBehaviour:
         guid: c91c7b2182324c02b1f06700cfc72140
         graphPosition: {x: 0, y: 0}
         comment: 
-    - rid: 1906881394926420073
-      type: {class: VelocityMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
-      data:
-        velocity: {x: -2.72, y: 0, z: 0}
-        duration: 0
     - rid: 1906881394926420074
       type: {class: AimDirection, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -89,3 +90,8 @@ MonoBehaviour:
     - rid: 1906881394926420075
       type: {class: InheritRotation, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data: 
+    - rid: 2669224281549832202
+      type: {class: VelocityMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
+      data:
+        velocity: {x: -2.72, y: 0, z: 0}
+        duration: 0

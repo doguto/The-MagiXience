@@ -5,19 +5,19 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
 {
     public enum ParallelPolicy
     {
-        [Tooltip("全ての子が完了したら完了")] All,
-        [Tooltip("どれか1つの子が完了したら、残りを中断して完了")] Any,
-        [Tooltip("Duration のフレーム数が経過したら、実行中の子を中断して完了。子が先に終わっても Duration まで待つ")] Duration,
+        [Tooltip("全部完了で完了")] All,
+        [Tooltip("どれか完了で残りを中断")] Any,
+        [Tooltip("Duration で残りを中断")] Duration,
     }
 
     // Duration 指定時は攻撃パターンの 1 周期を表せるため、移動と攻撃の周期を同じ長さで揃えられる
-    [Serializable, NodeInfo("子を同時に実行する。終了は Policy で選択。子の開始時刻は Delay で指定")]
+    [Serializable, NodeInfo("終了は Policy")]
     public sealed class Parallel : CompositeNode
     {
-        [SerializeField, Tooltip("All: 全て完了で終了 / Any: どれか1つ完了で終了 / Duration: 指定フレーム経過で終了")]
+        [SerializeField]
         ParallelPolicy policy = ParallelPolicy.All;
 
-        [SerializeField, ShowWhen(nameof(policy), ParallelPolicy.Duration), Tooltip("Policy が Duration のときの長さ (フレーム)")]
+        [SerializeField, ShowWhen(nameof(policy), ParallelPolicy.Duration), Tooltip("Policy = Duration のとき")]
         BtInt duration;
 
         [NonSerialized] int frames;

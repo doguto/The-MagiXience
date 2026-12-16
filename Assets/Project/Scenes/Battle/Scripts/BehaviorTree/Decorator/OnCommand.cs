@@ -4,10 +4,10 @@ using UnityEngine;
 
 namespace Project.Scenes.Battle.Scripts.BehaviorTree
 {
-    [Serializable, NodeInfo("PlayScenario の子に置く。会話がこのコマンドの行に来たら子を実行する", "Flow")]
+    [Serializable, NodeInfo("会話のコマンドで子を実行", "Flow")]
     public sealed class OnCommand : DecoratorNode
     {
-        [SerializeField, Tooltip("シナリオの function 名 (例: SpawnBoss)")] string command;
+        [SerializeField, Tooltip("シナリオの function 名")] string command;
 
         public string Command
         {

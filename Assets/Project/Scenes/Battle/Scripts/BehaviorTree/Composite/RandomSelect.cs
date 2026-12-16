@@ -5,12 +5,12 @@ using UnityEngine;
 namespace Project.Scenes.Battle.Scripts.BehaviorTree
 {
     // System.Random / UnityEngine.Random とぶつからないよう RandomSelect とする
-    [Serializable, NodeInfo("開始時に子を1つ抽選して実行する")]
+    [Serializable, NodeInfo("子を 1 つ抽選")]
     public sealed class RandomSelect : CompositeNode
     {
-        [SerializeField, Tooltip("子の並び順に対応する重み。不足分は1として扱う")]
+        [SerializeField, Tooltip("子の順。不足分 = 1")]
         List<float> weights = new();
-        [SerializeField, Tooltip("直前に選んだ子を連続で選ばない")]
+        [SerializeField, Tooltip("同じ子を連続で選ばない")]
         bool avoidRepeat = true;
 
         [NonSerialized] float[] resolvedWeights;

@@ -8,9 +8,9 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
     {
         [SerializeField] BulletEntityPresenter prefab;
         [SerializeField, Min(0)] int damage = 10;
-        [SerializeField, Tooltip("飛距離の上限。0 で無制限")] float range;
-        [SerializeField, Min(0), Tooltip("消えるまでのフレーム数。0 で無制限")] int lifetime;
-        [SerializeField, Tooltip("ステージの外力 (IBulletForce) を受ける")] bool affectedByForce = true;
+        [SerializeField, Tooltip("0 = 無制限")] float range;
+        [SerializeField, Min(0), Tooltip("フレーム。0 = 無制限")] int lifetime;
+        [SerializeField, Tooltip("風など")] bool affectedByForce = true;
 
         public BulletEntityPresenter Prefab => prefab;
         public int Damage => damage;

@@ -4,11 +4,11 @@ using UnityEngine;
 
 namespace Project.Scenes.Battle.Scripts.BehaviorTree
 {
-    [Serializable, NodeInfo("別の BehaviorTree を実行する。パラメータを上書きできる")]
+    [Serializable, NodeInfo("")]
     public sealed class SubTree : ActionNode
     {
         [SerializeField] BehaviorTreeAsset tree;
-        [SerializeField, Tooltip("ツリーの Object パラメータ名。指定するとその値のツリーを実行する (値が空なら何もしない)")] string treeParam;
+        [SerializeField, Tooltip("ツリーの代わりの Object パラメータ")] string treeParam;
         [SerializeField] List<TreeParameter> overrides = new();
 
         [NonSerialized] Node root;

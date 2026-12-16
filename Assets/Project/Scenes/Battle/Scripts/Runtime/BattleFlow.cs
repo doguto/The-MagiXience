@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Project.Scenes.Battle.Scripts.BehaviorTree;
 using Project.Scenes.Battle.Scripts.Model;
 using Project.Scenes.Battle.Scripts.Presenter;
@@ -29,9 +30,9 @@ namespace Project.Scenes.Battle.Scripts.Runtime
         BattleWorld world;
         BehaviorTreeRunner stageRunner;
         EnemyPool enemyPool;
-        MotionTickable entrance;
+        MotionTickable entranceMotion;
         BossEntityPresenter boss;
-        BossDefinition bossDefinition;
+        EnemyTreeAsset bossTree;
         bool bossDefeated;
 
         public BattleFlow(BattleClock clock, EnemyTracker tracker, BulletClearReceiver clearer, Func<AudioSource> bgmSource, Action<SeType> playSe)
@@ -96,12 +97,12 @@ namespace Project.Scenes.Battle.Scripts.Runtime
             // 実行中の会話などを Abort で後始末させる
             stageRunner?.Stop();
             stageRunner = null;
-            entrance?.Stop();
-            entrance = null;
+            entranceMotion?.Stop();
+            entranceMotion = null;
             bossSubscriptions.Clear();
             if (boss != null) UnityEngine.Object.Destroy(boss.gameObject);
             boss = null;
-            bossDefinition = null;
+            bossTree = null;
             bossDefeated = false;
 
             if (world != null)
@@ -118,14 +119,13 @@ namespace Project.Scenes.Battle.Scripts.Runtime
 
         // ---------- IBossHost ----------
 
-        public BossDefinition Current => bossDefinition;
         public bool IsDefeated => bossDefeated;
 
-        public bool Spawn(BossDefinition definition)
+        public bool Spawn(GameObject prefab, Vector2 position, IReadOnlyList<MotionStep> entrance, EnemyTreeAsset tree)
         {
-            if (definition == null || definition.Prefab == null)
+            if (prefab == null)
             {
-                Debug.LogError("[BattleFlow] BossDefinition の Prefab が設定されていません");
+                Debug.LogError("[BattleFlow] SpawnBoss の Prefab が設定されていません");
                 return false;
             }
             if (boss != null)
@@ -135,7 +135,7 @@ namespace Project.Scenes.Battle.Scripts.Runtime
             }
 
             EnsureWorld();
-            var instance = UnityEngine.Object.Instantiate(definition.Prefab, definition.SpawnPosition, Quaternion.identity);
+            var instance = UnityEngine.Object.Instantiate(prefab, position, Quaternion.identity);
             boss = instance.GetComponent<BossEntityPresenter>();
             if (boss == null)
             {
@@ -144,15 +144,15 @@ namespace Project.Scenes.Battle.Scripts.Runtime
                 return false;
             }
 
-            bossDefinition = definition;
+            bossTree = tree;
             bossDefeated = false;
             boss.OnDeath.Take(1).Subscribe(_ => world?.Services.Boss?.Stop()).AddTo(bossSubscriptions);
             boss.OnDeathSequenceCompleted.Take(1).Subscribe(_ => bossDefeated = true).AddTo(bossSubscriptions);
 
-            if (definition.Entrance != null && definition.Entrance.Count > 0)
+            if (entrance != null && entrance.Count > 0)
             {
-                entrance = new MotionTickable(new MotionSequence(definition.Entrance, new TransformBody(boss.transform), default));
-                world.Register(entrance);
+                entranceMotion = new MotionTickable(new MotionSequence(entrance, new TransformBody(boss.transform), default));
+                world.Register(entranceMotion);
             }
 
             bossSpawned.OnNext(boss);
@@ -163,17 +163,17 @@ namespace Project.Scenes.Battle.Scripts.Runtime
         public string DebugStartPath { get; set; }
         public float DebugBossStartHpPercent { get; set; } = 100f;
 
-        public EnemyAgent StartBattle(EnemyTreeAsset tree)
+        public EnemyAgent StartBattle()
         {
-            if (boss == null || tree == null) return null;
+            if (boss == null || bossTree == null) return null;
 
             if (DebugBossStartHpPercent < 100f) boss.Model.SetHpPercent(DebugBossStartHpPercent);
 
             // 旧実装と同じく、登場の動きは途中で止めず終点まで一気に進める
-            entrance?.Complete();
-            entrance = null;
+            entranceMotion?.Complete();
+            entranceMotion = null;
 
-            var agent = EnemyAgent.Attach(boss.gameObject, world, tree);
+            var agent = EnemyAgent.Attach(boss.gameObject, world, bossTree);
             world.Services.Boss = agent;
             bossBattleStarted.OnNext(boss);
             return agent;

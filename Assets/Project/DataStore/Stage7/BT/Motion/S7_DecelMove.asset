@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ca5abebc82188d479a596cebc2214bc, type: 3}
+  m_Name: S7_DecelMove
+  m_EditorClassIdentifier: 
+  steps:
+  - rid: 78022660904714353
+  references:
+    version: 2
+    RefIds:
+    - rid: 78022660904714353
+      type: {class: AcceleratedMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
+      data:
+        direction: {x: -1, y: 0}
+        useConfiguredDirection: 0
+        initialSpeed: 5.6
+        acceleration: -2.4
+        maxSpeed: 5
+        minSpeed: 2
+        duration: 0
+        useWorldAcceleration: 0
+        worldAcceleration: {x: 0, y: -1}
