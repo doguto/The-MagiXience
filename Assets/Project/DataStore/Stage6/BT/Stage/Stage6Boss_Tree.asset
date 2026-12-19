@@ -15,7 +15,33 @@ MonoBehaviour:
   root:
     rid: 4780116026295320649
   detachedNodes: []
-  parameters: []
+  parameters:
+  - name: i
+    kind: 1
+    floatValue: 0
+    intValue: 0
+    boolValue: 0
+    vector2Value: {x: 0, y: 0}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    bindToParent: 
+  - name: angle
+    kind: 0
+    floatValue: 180
+    intValue: 0
+    boolValue: 0
+    vector2Value: {x: 0, y: 0}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    bindToParent: 
   references:
     version: 2
     RefIds:
@@ -24,9 +50,9 @@ MonoBehaviour:
       data:
         guid: 3acaa1cad4154259a432060bf08dc3de
         graphPosition: {x: -120, y: 125}
-        comment: "\u4EEE: \u653B\u6483\u30D1\u30BF\u30FC\u30F3\u672A\u5B9F\u88C5"
+        comment: "\u4EEE: \u9B54\u6CD5\u9663 \u2192 \u706B\u67F1\u3092\u4E71\u5C04"
         child:
-          rid: 4780116026295320650
+          rid: 4780116181825618007
         count:
           value: 0
           param: 
@@ -35,8 +61,253 @@ MonoBehaviour:
       type: {class: Wait, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: bf60800e0f2f4b37a6b479cd2678e9f0
-        graphPosition: {x: -120, y: 297}
+        graphPosition: {x: 328, y: 450}
         comment: 
         frames:
+          value: 240
+          param: 
+    - rid: 4780116181825618007
+      type: {class: Sequence, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 5783bbda61e143448ece09b346a25277
+        graphPosition: {x: -120, y: 297}
+        comment: 
+        children:
+        - rid: 4780116248372445257
+        - rid: 4780116181825618014
+        - rid: 4780116248372445263
+        - rid: 4780116026295320650
+    - rid: 4780116181825618014
+      type: {class: Wait, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: b8f44ced51d9452c894b755bd77c4bf5
+        graphPosition: {x: -232, y: 450}
+        comment: "\u9B54\u6CD5\u9663\u3092\u63CF\u304D\u7D42\u3048\u308B\u307E\u3067"
+        frames:
+          value: 90
+          param: 
+    - rid: 4780116248372445257
+      type: {class: MagicCircle, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: a5c040b4c7304f4185cf86c6434c8b82
+        graphPosition: {x: -625, y: 450}
+        comment: 
+        prefab: {fileID: -4487681364143076941, guid: 73045fc14162d854e905f47e573de0ba, type: 3}
+        prefabParam: 
+        layers:
+        - rid: 4780116248372445258
+        - rid: 4780116248372445259
+        - rid: 4780116248372445260
+        - rid: 4780116248372445261
+        - rid: 4780116248372445262
+        drawFrames:
+          value: 90
+          param: 
+        holdFrames:
+          value: 90
+          param: 
+        se: 0
+    - rid: 4780116248372445258
+      type: {class: RingLayer, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        angularSpeed:
+          value: 20
+          param: 
+        radius:
+          value: 3.1
+          param: 
+        count:
+          value: 72
+          param: 
+        clockwise: 0
+        angle:
+          value: 90
+          param: 
+    - rid: 4780116248372445259
+      type: {class: RadialLayer, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        angularSpeed:
+          value: 20
+          param: 
+        radius:
+          value: 2.7
+          param: 
+        count:
+          value: 12
+          param: 
+        inward: 1
+        angle:
+          value: 105
+          param: 
+    - rid: 4780116248372445260
+      type: {class: RingLayer, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        angularSpeed:
+          value: -30
+          param: 
+        radius:
+          value: 2.3
+          param: 
+        count:
+          value: 52
+          param: 
+        clockwise: 1
+        angle:
+          value: 90
+          param: 
+    - rid: 4780116248372445261
+      type: {class: StarLayer, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        angularSpeed:
+          value: -30
+          param: 
+        radius:
+          value: 2.3
+          param: 
+        points: 6
+        step: 2
+        piecesPerEdge:
+          value: 11
+          param: 
+        angle:
+          value: 90
+          param: 
+    - rid: 4780116248372445262
+      type: {class: StarLayer, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        angularSpeed:
           value: 60
           param: 
+        radius:
+          value: 0.8
+          param: 
+        points: 6
+        step: 1
+        piecesPerEdge:
+          value: 4
+          param: 
+        angle:
+          value: 90
+          param: 
+    - rid: 4780116248372445263
+      type: {class: Repeat, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: ae77cde4524949f2b91e2c960aa741eb
+        graphPosition: {x: 48, y: 450}
+        comment: 
+        child:
+          rid: 4780116248372445264
+        count:
+          value: 15
+          param: 
+        interval:
+          value: 15
+          param: 
+        indexParam: i
+    - rid: 4780116248372445264
+      type: {class: Sequence, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 0982647a7b57492eb5986167fe5bd4fe
+        graphPosition: {x: 48, y: 621}
+        comment: 
+        children:
+        - rid: 4780116248372445265
+        - rid: 4780116248372445266
+        - rid: 4780116248372445268
+    - rid: 4780116248372445265
+      type: {class: Calc, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: b765dcfae5bc401cb907771af6ec1e0a
+        graphPosition: {x: -232, y: 775}
+        comment: "\u9EC4\u91D1\u89D2\u3067\u6563\u3089\u3059"
+        resultParam: angle
+        a:
+          value: 0
+          param: i
+        op: 2
+        b:
+          value: 137.5
+          param: 
+    - rid: 4780116248372445266
+      type: {class: Calc, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 2a3f75a5f92f43039057ed5154e20f19
+        graphPosition: {x: 48, y: 775}
+        comment: 
+        resultParam: angle
+        a:
+          value: 0
+          param: angle
+        op: 0
+        b:
+          value: 180
+          param: 
+    - rid: 4780116248372445268
+      type: {class: WarningLine, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 4502b5337ba24aeaa28d7fbd0da95d5f
+        graphPosition: {x: 328, y: 775}
+        comment: 
+        child:
+          rid: 4780116248372445269
+        prefab: {fileID: 5888170941882211794, guid: 8f439dc00bd56d044b2c7618ab0167cf, type: 3}
+        frames: 60
+        displayFrames: 0
+        width: 0
+        waitForBeam: 0
+    - rid: 4780116248372445269
+      type: {class: PillarBeam, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: ee9be92304be44738fb8c200d84b5430
+        graphPosition: {x: 328, y: 928}
+        comment: 
+        origin: 0
+        position: {x: 0, y: 0}
+        direction:
+          rid: 4780116248372445270
+        pattern:
+          rid: 4780116248372445271
+        rotation:
+          rid: 4780116248372445272
+        length: 14
+        speed: 10
+        spacing: 0.8
+        holdFrames: 180
+        bullet:
+          preset: {fileID: 11400000, guid: 85c56a0c69855714d8c68afc40ae2878, type: 2}
+          prefab: {fileID: 0}
+          prefabParam: 
+          damage: 10
+          motion:
+            value:
+              source: 1
+              preset: {fileID: 0}
+              steps:
+              - rid: 4780116248372445273
+            param: 
+          range: 0
+          lifetime: 0
+          affectedByForce: 1
+          keepOffScreen: 0
+          behavior: {fileID: 11400000, guid: 23df3ddb020f30e429ddf8d3b06ce6ae, type: 2}
+          overrides: []
+          group: 
+        se: 0
+    - rid: 4780116248372445270
+      type: {class: FixedDirection, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        angle:
+          value: 180
+          param: angle
+    - rid: 4780116248372445271
+      type: {class: SinglePattern, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data: 
+    - rid: 4780116248372445272
+      type: {class: FixedRotation, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        degrees: 0
+    - rid: 4780116248372445273
+      type: {class: WaitMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
+      data:
+        duration: 10
+        invincible: 1
