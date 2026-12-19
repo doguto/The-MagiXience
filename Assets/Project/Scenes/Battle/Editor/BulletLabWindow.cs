@@ -12,6 +12,7 @@ using Project.Scenes.Global.Scripts.Presenter;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.UIElements;
 using BtNode = Project.Scenes.Battle.Scripts.BehaviorTree.Node;
 
 namespace Project.Scenes.Battle.Editor
@@ -33,8 +34,18 @@ namespace Project.Scenes.Battle.Editor
             Player,
         }
 
-        [SerializeField] BehaviorTreeAsset attackTree;
+        enum Subject
+        {
+            [InspectorName("弾")] Bullet,
+            [InspectorName("ツリー")] Tree,
+        }
+
+        [SerializeField] Subject subject;
+        [SerializeField] BehaviorTreeAsset loadSource;
         [SerializeField] BulletConfig bullet = new();
+        [SerializeField] CommonTreeAsset attackTree;
+        [SerializeField] List<TreeParameter> treeOverrides = new();
+        [SerializeField, Tooltip("-1 = ツリー全体")] int treeNode = -1;
         [SerializeField] Vector2 origin = new(5f, 0f);
         [SerializeField] float angle = 180f;
         [SerializeField] bool aimAtPlayer;
@@ -49,8 +60,9 @@ namespace Project.Scenes.Battle.Editor
 
         BulletLabSession session;
         SerializedObject serialized;
-        Vector2 scroll;
         Handle dragging;
+        VisualElement bulletParameters;
+        VisualElement treeParameters;
         double lastUpdate;
         float accumulator;
 
@@ -89,7 +101,7 @@ namespace Project.Scenes.Battle.Editor
         void OnPlayModeStateChanged(PlayModeStateChange state)
         {
             if (state == PlayModeStateChange.ExitingPlayMode) EndSession();
-            Repaint();
+            RepaintAll();
         }
 
         void EndSession()
@@ -110,7 +122,7 @@ namespace Project.Scenes.Battle.Editor
                 session = new BulletLabSession();
                 accumulator = 0f;
                 paused = false;
-                Repaint();
+                RepaintAll();
                 return;
             }
             if (paused || EditorApplication.isPaused) return;
@@ -124,7 +136,7 @@ namespace Project.Scenes.Battle.Editor
                 steps++;
             }
             if (steps == MaxStepsPerUpdate) accumulator = 0f;
-            if (steps > 0) Repaint();
+            if (steps > 0) RepaintAll();
         }
 
         void Step()
@@ -133,26 +145,53 @@ namespace Project.Scenes.Battle.Editor
             session.Step(playerPosition, origin, Direction);
         }
 
-        void Fire() => session.Fire(bullet, origin, Direction, Quaternion.Euler(0f, 0f, rotationOffset));
+        bool CanFire => subject == Subject.Tree ? attackTree != null : bullet.Resolve(null).prefab != null;
 
-        void OnGUI()
+        void Fire()
+        {
+            if (!CanFire) return;
+            if (subject == Subject.Bullet) session.Fire(bullet, origin, Direction, Quaternion.Euler(0f, 0f, rotationOffset));
+            else if (treeNode < 0) session.FireTree(attackTree, treeOverrides, origin, Direction);
+            else session.FireNode(attackTree, treeOverrides, BulletLabTreeReader.NodeAt(attackTree, treeNode), origin, Direction);
+        }
+
+        // パラメータ欄は BT エディタの UI Toolkit 部品を使うため、IMGUI の欄と並べて組む
+        void CreateGUI()
+        {
+            var styleSheet = BehaviorTree.BehaviorTreeGraphView.LoadStyleSheet();
+            if (styleSheet != null) rootVisualElement.styleSheets.Add(styleSheet);
+
+            var row = new VisualElement { style = { flexDirection = FlexDirection.Row, flexGrow = 1 } };
+            var panel = new ScrollView { style = { width = PanelWidth, flexShrink = 0 } };
+            var config = serialized.FindProperty(nameof(bullet));
+            panel.Add(Imgui(() =>
+            {
+                DrawLauncher();
+                DrawSubject();
+            }));
+            bulletParameters = BehaviorTree.SubTreeOverridesField.Create(config.FindPropertyRelative(nameof(BulletConfig.overrides)),
+                config.FindPropertyRelative(nameof(BulletConfig.behavior)), null, false);
+            panel.Add(bulletParameters);
+            treeParameters = BehaviorTree.SubTreeOverridesField.Create(serialized.FindProperty(nameof(treeOverrides)), serialized.FindProperty(nameof(attackTree)), null, false);
+            panel.Add(treeParameters);
+            panel.Add(Imgui(DrawPlaySettings));
+            row.Add(panel);
+
+            IMGUIContainer view = null;
+            view = Imgui(() => DrawView(view.contentRect));
+            view.style.flexGrow = 1;
+            row.Add(view);
+            rootVisualElement.Add(row);
+        }
+
+        IMGUIContainer Imgui(Action draw) => new(() =>
         {
             serialized.Update();
-            using (new EditorGUILayout.HorizontalScope())
-            {
-                using (new EditorGUILayout.VerticalScope(GUILayout.Width(PanelWidth)))
-                {
-                    scroll = EditorGUILayout.BeginScrollView(scroll);
-                    DrawLauncher();
-                    DrawSettings();
-                    EditorGUILayout.EndScrollView();
-                }
-                var rect = GUILayoutUtility.GetRect(10f, 10000f, 10f, 10000f);
-                // 入力欄の変更を先に反映しておかないと、ドラッグでの書き換えが Apply で消える
-                serialized.ApplyModifiedProperties();
-                DrawView(rect);
-            }
-        }
+            draw();
+            serialized.ApplyModifiedProperties();
+        });
+
+        void RepaintAll() => rootVisualElement.Query<IMGUIContainer>().ForEach(c => c.MarkDirtyRepaint());
 
         void DrawLauncher()
         {
@@ -176,17 +215,33 @@ namespace Project.Scenes.Battle.Editor
             }
         }
 
-        void DrawSettings()
+        void DrawSubject()
         {
             EditorGUILayout.Space();
-            EditorGUILayout.LabelField("攻撃ツリーから読み込む", EditorStyles.boldLabel);
-            Property(nameof(attackTree), "ツリー");
-            serialized.ApplyModifiedProperties();
-            DrawBulletsInTree();
-            DrawFireTree();
+            Property(nameof(subject), "撃つもの");
+            bulletParameters.style.display = subject == Subject.Bullet ? DisplayStyle.Flex : DisplayStyle.None;
+            treeParameters.style.display = subject == Subject.Tree ? DisplayStyle.Flex : DisplayStyle.None;
+            if (subject == Subject.Bullet) DrawBulletSettings();
+            else DrawTreeSettings();
+        }
 
-            EditorGUILayout.Space();
-            EditorGUILayout.LabelField("弾", EditorStyles.boldLabel);
+        void DrawBulletSettings()
+        {
+            Property(nameof(loadSource), "読み込み元");
+            serialized.ApplyModifiedProperties();
+            if (loadSource != null)
+            {
+                var entries = BulletLabTreeReader.Read(loadSource);
+                var labels = new[] { "-" }.Concat(entries.Select(e => e.Label)).ToArray();
+                var picked = EditorGUILayout.Popup("読み込む弾", 0, labels);
+                if (picked > 0)
+                {
+                    Undo.RecordObject(this, "Load Bullet");
+                    bullet = BulletLabTreeReader.Load(loadSource, entries[picked - 1].Index, null);
+                    serialized.Update();
+                }
+            }
+
             var config = serialized.FindProperty(nameof(bullet));
             var preset = config.FindPropertyRelative(nameof(BulletConfig.preset));
             EditorGUILayout.PropertyField(preset, new GUIContent("見た目など (Preset)"));
@@ -197,10 +252,29 @@ namespace Project.Scenes.Battle.Editor
                 EditorGUILayout.PropertyField(config.FindPropertyRelative(nameof(BulletConfig.lifetime)));
             }
             EditorGUILayout.PropertyField(config.FindPropertyRelative(nameof(BulletConfig.motion)).FindPropertyRelative(nameof(BtMotion.value)), new GUIContent("移動"), true);
-            EditorGUILayout.PropertyField(config.FindPropertyRelative(nameof(BulletConfig.behavior)), new GUIContent("弾のツリー"));
-            EditorGUILayout.PropertyField(config.FindPropertyRelative(nameof(BulletConfig.overrides)), true);
             EditorGUILayout.PropertyField(config.FindPropertyRelative(nameof(BulletConfig.group)));
+            EditorGUILayout.PropertyField(config.FindPropertyRelative(nameof(BulletConfig.behavior)), new GUIContent("弾のツリー"));
+        }
 
+        void DrawTreeSettings()
+        {
+            Property(nameof(attackTree), "ツリー");
+            serialized.ApplyModifiedProperties();
+            if (attackTree == null) return;
+            var entries = BulletLabTreeReader.Read(attackTree);
+            if (treeNode >= entries.Count) treeNode = -1;
+            var labels = new[] { "ツリー全体" }.Concat(entries.Select(e => e.Label)).ToArray();
+            var picked = EditorGUILayout.Popup("範囲", treeNode + 1, labels);
+            if (picked != treeNode + 1)
+            {
+                Undo.RecordObject(this, "Lab Range");
+                treeNode = picked - 1;
+                serialized.Update();
+            }
+        }
+
+        void DrawPlaySettings()
+        {
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("発射", EditorStyles.boldLabel);
             Property(nameof(origin), "位置");
@@ -221,9 +295,7 @@ namespace Project.Scenes.Battle.Editor
             Property(nameof(showLabels), "経過フレーム");
             serialized.ApplyModifiedProperties();
 
-            var ready = bullet.Resolve(null).prefab != null;
-            if (!ready) EditorGUILayout.HelpBox("攻撃ツリーから弾を選ぶか、Preset / Prefab を指定してください。", MessageType.Info);
-            using (new EditorGUI.DisabledScope(!ready || session == null))
+            using (new EditorGUI.DisabledScope(!CanFire || session == null))
             {
                 if (GUILayout.Button("撃つ", GUILayout.Height(28f))) Fire();
             }
@@ -243,44 +315,6 @@ namespace Project.Scenes.Battle.Editor
                 if (GUILayout.Button("全消去")) session.Clear();
             }
             if (session != null) EditorGUILayout.LabelField($"弾数 {session.ActiveCount}   フレーム {session.Frame}");
-        }
-
-        void DrawBulletsInTree()
-        {
-            if (attackTree == null) return;
-            var entries = BulletLabTreeReader.Read(attackTree);
-            if (entries.Count == 0) EditorGUILayout.HelpBox("このツリーには弾を撃つノードがありません (SubTree の中は、そのツリーを指定してください)。", MessageType.Info);
-            foreach (var entry in entries)
-            {
-                using (new EditorGUILayout.HorizontalScope())
-                {
-                    if (GUILayout.Button(new GUIContent(entry.Label, entry.Label), EditorStyles.miniButton))
-                    {
-                        Undo.RecordObject(this, "Load Bullet");
-                        bullet = BulletLabTreeReader.Load(attackTree, entry.Index);
-                        serialized.Update();
-                    }
-                    using (new EditorGUI.DisabledScope(session == null))
-                    {
-                        if (GUILayout.Button("撃つ", EditorStyles.miniButton, GUILayout.Width(40f)))
-                            session.FireNode(attackTree, BulletLabTreeReader.NodeAt(attackTree, entry.Index), origin, Direction);
-                    }
-                }
-            }
-        }
-
-        void DrawFireTree()
-        {
-            if (attackTree == null) return;
-            if (attackTree is not CommonTreeAsset commonTree)
-            {
-                EditorGUILayout.HelpBox("ツリーごと撃てるのは攻撃ツリー (Common) だけです。", MessageType.Info);
-                return;
-            }
-            using (new EditorGUI.DisabledScope(session == null))
-            {
-                if (GUILayout.Button("ツリーを撃つ", GUILayout.Height(28f))) session.FireTree(commonTree, origin, Direction);
-            }
         }
 
         void Property(string field, string label) =>
@@ -337,7 +371,7 @@ namespace Project.Scenes.Battle.Editor
                     Drag(toWorld(e.mousePosition));
                     serialized.Update();
                     e.Use();
-                    Repaint();
+                    RepaintAll();
                     break;
                 case EventType.MouseUp when GUIUtility.hotControl == id:
                     GUIUtility.hotControl = 0;
@@ -508,21 +542,21 @@ namespace Project.Scenes.Battle.Editor
         public void Fire(BulletConfig config, Vector2 position, Vector2 direction, Quaternion rotation) =>
             Emitter.Spawn(context, config.Resolve(null), Vector2.zero, _ => position, direction, rotation, 0, 0);
 
-        public void FireTree(BehaviorTreeAsset tree, Vector2 position, Vector2 direction)
+        public void FireTree(BehaviorTreeAsset tree, IReadOnlyList<TreeParameter> overrides, Vector2 position, Vector2 direction)
         {
             PlaceShooter(position, direction);
-            runners.Add(new BehaviorTreeRunner(tree, new BattleContext(world, shooter)));
+            runners.Add(new BehaviorTreeRunner(tree, new BattleContext(world, shooter), overrides));
         }
 
         // ツリーの中の 1 ノードだけを、元のツリーのパラメータで撃つ
-        public void FireNode(BehaviorTreeAsset source, BtNode node, Vector2 position, Vector2 direction)
+        public void FireNode(BehaviorTreeAsset source, IReadOnlyList<TreeParameter> overrides, BtNode node, Vector2 position, Vector2 direction)
         {
             var tree = ScriptableObject.CreateInstance<CommonTreeAsset>();
             tree.hideFlags = HideFlags.HideAndDontSave;
             tree.Root = node;
             tree.Parameters.AddRange(source.Parameters);
             nodeTrees.Add(tree);
-            FireTree(tree, position, direction);
+            FireTree(tree, overrides, position, direction);
         }
 
         // 敵は左が正面
@@ -640,13 +674,13 @@ namespace Project.Scenes.Battle.Editor
         }
 
         // 実験室での編集が元のアセットに及ばないよう、アセットごと複製した中から取り出す
-        public static BulletConfig Load(BehaviorTreeAsset tree, int index)
+        public static BulletConfig Load(BehaviorTreeAsset tree, int index, IReadOnlyList<TreeParameter> overrides)
         {
             var copy = UnityEngine.Object.Instantiate(tree);
             try
             {
                 var source = Collect(copy.Root)[index].Config;
-                var config = source.Resolve(TreeScope.Enter(null, tree, null));
+                var config = source.Resolve(TreeScope.Enter(null, tree, overrides));
                 // パラメータで決まる Prefab は Preset より優先されるため、Preset の値を写したうえで外す
                 if (!string.IsNullOrEmpty(config.prefabParam)) config.preset = null;
                 config.prefabParam = "";

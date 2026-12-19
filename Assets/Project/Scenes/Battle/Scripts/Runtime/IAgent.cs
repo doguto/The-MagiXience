@@ -25,6 +25,6 @@ namespace Project.Scenes.Battle.Scripts.Runtime
         string Group { get; }
         SignalInbox Signals { get; }
         void Despawn();
-        void SetDespawnBehavior(BehaviorTreeAsset tree, DespawnReason reasons);
+        void SetDespawnBehavior(BehaviorTreeAsset tree, IReadOnlyList<TreeParameter> arguments, DespawnReason reasons);
     }
 }

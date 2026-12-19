@@ -138,8 +138,8 @@ namespace Project.Scenes.Battle.Scripts.Runtime
 
         public void Despawn() => MarkDespawn(DespawnReason.Despawned);
 
-        public void SetDespawnBehavior(BehaviorTreeAsset tree, DespawnReason reasons) =>
-            despawnBehavior = new DespawnBehavior { Tree = tree, Reasons = reasons };
+        public void SetDespawnBehavior(BehaviorTreeAsset tree, IReadOnlyList<TreeParameter> arguments, DespawnReason reasons) =>
+            despawnBehavior = new DespawnBehavior { Tree = tree, Arguments = arguments, Reasons = reasons };
 
         // 撃破は物理演算の中 (Step の外) で起きるため、印を付けるだけにして BattleWorld が Step の中で片付ける
         void MarkDespawn(DespawnReason reason)

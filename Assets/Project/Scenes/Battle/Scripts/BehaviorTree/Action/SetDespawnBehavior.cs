@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Project.Scenes.Battle.Scripts.Runtime;
 using Project.Scripts.Extensions;
 using UnityEngine;
@@ -13,6 +14,7 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
         [SerializeField, Tooltip("Cleared は普通含めない")] DespawnReason reasons = DespawnReason.Defeated;
 
         [NonSerialized] BehaviorTreeAsset resolved;
+        [NonSerialized] IReadOnlyList<TreeParameter> arguments;
 
         public override string Summary
         {
@@ -23,11 +25,15 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
             }
         }
 
-        protected override void OnSetup(TreeScope scope) => resolved = ParamObjects.Resolve(scope, treeParam, tree);
+        protected override void OnSetup(TreeScope scope)
+        {
+            resolved = ParamObjects.Resolve(scope, treeParam, tree);
+            arguments = ParamObjects.Arguments(scope, treeParam);
+        }
 
         protected override NodeStatus OnTick(BattleContext ctx)
         {
-            ctx.Self?.SetDespawnBehavior(resolved, reasons);
+            ctx.Self?.SetDespawnBehavior(resolved, arguments, reasons);
             return NodeStatus.Success;
         }
     }

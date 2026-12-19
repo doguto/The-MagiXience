@@ -34,7 +34,8 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
         {
             var resolved = ParamObjects.Resolve(scope, treeParam, tree);
             if (resolved == null && string.IsNullOrEmpty(treeParam)) Debug.LogWarning("[BehaviorTree] SubTree asset is not assigned.");
-            root = resolved != null ? resolved.Instantiate(scope, overrides) : null;
+            var arguments = string.IsNullOrEmpty(treeParam) ? overrides : ParamObjects.Arguments(scope, treeParam);
+            root = resolved != null ? resolved.Instantiate(scope, arguments) : null;
         }
 
         protected override NodeStatus OnTick(BattleContext ctx) => root?.Tick(ctx) ?? NodeStatus.Success;

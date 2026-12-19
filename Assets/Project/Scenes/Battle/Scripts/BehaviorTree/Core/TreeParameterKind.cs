@@ -10,5 +10,6 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
         Vector2,
         Object,
         Motion,
+        Tree,
     }
 }

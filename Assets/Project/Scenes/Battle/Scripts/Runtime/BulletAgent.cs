@@ -62,8 +62,8 @@ namespace Project.Scenes.Battle.Scripts.Runtime
 
         public void Despawn() => System.MarkDespawn(this, DespawnReason.Despawned);
 
-        public void SetDespawnBehavior(BehaviorTreeAsset tree, DespawnReason reasons) =>
-            DespawnBehavior = new DespawnBehavior { Tree = tree, Reasons = reasons };
+        public void SetDespawnBehavior(BehaviorTreeAsset tree, IReadOnlyList<TreeParameter> arguments, DespawnReason reasons) =>
+            DespawnBehavior = new DespawnBehavior { Tree = tree, Arguments = arguments, Reasons = reasons };
 
         internal void ResetInvincible() => invincible = false;
     }
