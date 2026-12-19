@@ -14,6 +14,9 @@ namespace Project.Scenes.Battle.Scripts.View
         int loopStart;
 
         float elapsed;
+        float duration;
+
+        protected SpriteRenderer SpriteRenderer => spriteRenderer;
 
         void Reset()
         {
@@ -21,26 +24,29 @@ namespace Project.Scenes.Battle.Scripts.View
         }
 
         // プールから再利用されたときも先頭から再生する
-        void OnEnable()
+        protected virtual void OnEnable()
         {
             elapsed = 0f;
+            duration = ResolveFrameDuration(frameDuration);
             ApplyFrame();
         }
 
-        void Update()
+        protected virtual void Update()
         {
             elapsed += Time.deltaTime;
             ApplyFrame();
         }
 
+        protected virtual float ResolveFrameDuration(float baseDuration) => baseDuration;
+
         void ApplyFrame()
         {
             if (sprites == null || sprites.Length == 0) return;
 
-            var introDuration = frameDuration * Mathf.Min(loopStart, sprites.Length - 1);
-            var total = frameDuration * sprites.Length;
+            var introDuration = duration * Mathf.Min(loopStart, sprites.Length - 1);
+            var total = duration * sprites.Length;
             if (elapsed >= total) elapsed = introDuration + Mathf.Repeat(elapsed - introDuration, total - introDuration);
-            var index = Mathf.Min((int)(elapsed / frameDuration), sprites.Length - 1);
+            var index = Mathf.Min((int)(elapsed / duration), sprites.Length - 1);
             spriteRenderer.sprite = sprites[index];
         }
     }
