@@ -1,0 +1,97 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c24cd462479be545a2d26c29aa87bb1, type: 3}
+  m_Name: Firework
+  m_EditorClassIdentifier: 
+  root:
+    rid: 4780116248372445294
+  detachedNodes: []
+  parameters:
+  - name: fuse
+    kind: 1
+    floatValue: 0
+    intValue: 60
+    boolValue: 0
+    vector2Value: {x: 0, y: 0}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    arguments: []
+    bindToParent: 
+  - name: burst
+    kind: 6
+    floatValue: 0
+    intValue: 0
+    boolValue: 0
+    vector2Value: {x: 0, y: 0}
+    objectValue: {fileID: 11400000, guid: 9540d5aca1f043e438f39b4c8742ab21, type: 2}
+    objectType: Project.Scenes.Battle.Scripts.BehaviorTree.CommonTreeAsset, Presenter
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    arguments: []
+    bindToParent: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 4780116248372445294
+      type: {class: Sequence, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: f1aeb0daac174f85baa8b53d04e74f7e
+        graphPosition: {x: 0, y: 0}
+        comment: 
+        children:
+        - rid: 4780116248372445295
+        - rid: 4780116248372445296
+        - rid: 4780116248372445297
+    - rid: 4780116248372445295
+      type: {class: Until, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 6269cc47b6e149469e18d6154bcb1f05
+        graphPosition: {x: 0, y: 0}
+        comment: 
+        child:
+          rid: 4780116248372445298
+        condition:
+          rid: 4780116248372445299
+        onChildCompleted: 2
+    - rid: 4780116248372445296
+      type: {class: SubTree, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 4330172e54d4490d86e4286b13a57257
+        graphPosition: {x: 0, y: 0}
+        comment: 
+        tree: {fileID: 0}
+        treeParam: burst
+        overrides: []
+    - rid: 4780116248372445297
+      type: {class: Despawn, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 4357e808c85943499a2652aa4c636aee
+        graphPosition: {x: 0, y: 0}
+        comment: 
+    - rid: 4780116248372445298
+      type: {class: MoveSelf, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 5fd86b2080874b2791d1d81a8063d37e
+        graphPosition: {x: 0, y: 0}
+        comment: 
+    - rid: 4780116248372445299
+      type: {class: FrameElapsed, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        frames:
+          value: 60
+          param: fuse
