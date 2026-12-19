@@ -3,10 +3,10 @@ using UnityEngine;
 namespace Project.Scenes.Battle.Scripts.View
 {
     // 弾の位置は BulletSystem が毎フレーム決めるので、見た目だけの子に付けて揺らす
-    [RequireComponent(typeof(SpriteRenderer))]
-    public class FlameFlickerView : MonoBehaviour
+    public class FlameAnimationView : SpriteAnimationView
     {
-        [SerializeField] SpriteRenderer spriteRenderer;
+        [SerializeField, Range(0f, 0.5f), Tooltip("コマの表示時間の個体差。並んだ炎のコマ送りが揃わないようにする")]
+        float frameDurationJitter = 0.2f;
         [SerializeField, Min(1f), Tooltip("スプライト 1 枚の縦のドット数")] float dotsPerSprite = 32f;
         [SerializeField, Min(0f), Tooltip("ドット")] float sway = 1f;
         [SerializeField, Min(0.01f), Tooltip("1 秒あたりの揺らぎの細かさ")] float swaySpeed = 2f;
@@ -14,33 +14,33 @@ namespace Project.Scenes.Battle.Scripts.View
         [SerializeField, Min(0.01f), Tooltip("1 秒あたりの揺らぎの細かさ")] float stretchSpeed = 3f;
         [SerializeField] bool randomFlip = true;
 
-        float elapsed;
+        float flickerElapsed;
         float swaySeed;
         float stretchSeed;
 
-        void Reset()
+        protected override void OnEnable()
         {
-            spriteRenderer = GetComponent<SpriteRenderer>();
-        }
-
-        void OnEnable()
-        {
-            elapsed = 0f;
+            flickerElapsed = 0f;
             swaySeed = Random.Range(0f, 1000f);
             stretchSeed = Random.Range(0f, 1000f);
-            if (randomFlip) spriteRenderer.flipX = Random.value < 0.5f;
-            Apply();
+            if (randomFlip) SpriteRenderer.flipX = Random.value < 0.5f;
+            base.OnEnable();
+            ApplyFlicker();
         }
 
-        void Update()
+        protected override void Update()
         {
-            elapsed += Time.deltaTime;
-            Apply();
+            base.Update();
+            flickerElapsed += Time.deltaTime;
+            ApplyFlicker();
         }
 
-        void Apply()
+        protected override float ResolveFrameDuration(float baseDuration) =>
+            baseDuration * Random.Range(1f - frameDurationJitter, 1f + frameDurationJitter);
+
+        void ApplyFlicker()
         {
-            var sprite = spriteRenderer.sprite;
+            var sprite = SpriteRenderer.sprite;
             if (sprite == null) return;
 
             var dot = sprite.bounds.size.y / dotsPerSprite;
@@ -52,6 +52,6 @@ namespace Project.Scenes.Battle.Scripts.View
             transform.localPosition = new Vector3(swayDots * dot, bottom - bottom * scaleY, 0f);
         }
 
-        float Noise(float seed, float speed) => Mathf.PerlinNoise(seed, elapsed * speed) * 2f - 1f;
+        float Noise(float seed, float speed) => Mathf.PerlinNoise(seed, flickerElapsed * speed) * 2f - 1f;
     }
 }

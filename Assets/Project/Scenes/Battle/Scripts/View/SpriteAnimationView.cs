@@ -12,11 +12,11 @@ namespace Project.Scenes.Battle.Scripts.View
         float frameDuration = 0.1f;
         [SerializeField, Min(0), Tooltip("繰り返しの先頭。これより前は最初の1回だけ再生する")]
         int loopStart;
-        [SerializeField, Range(0f, 0.5f), Tooltip("表示時間の個体差。並んだ弾のコマ送りが揃わないようにする")]
-        float frameDurationJitter;
 
         float elapsed;
         float duration;
+
+        protected SpriteRenderer SpriteRenderer => spriteRenderer;
 
         void Reset()
         {
@@ -24,18 +24,20 @@ namespace Project.Scenes.Battle.Scripts.View
         }
 
         // プールから再利用されたときも先頭から再生する
-        void OnEnable()
+        protected virtual void OnEnable()
         {
             elapsed = 0f;
-            duration = frameDuration * Random.Range(1f - frameDurationJitter, 1f + frameDurationJitter);
+            duration = ResolveFrameDuration(frameDuration);
             ApplyFrame();
         }
 
-        void Update()
+        protected virtual void Update()
         {
             elapsed += Time.deltaTime;
             ApplyFrame();
         }
+
+        protected virtual float ResolveFrameDuration(float baseDuration) => baseDuration;
 
         void ApplyFrame()
         {
