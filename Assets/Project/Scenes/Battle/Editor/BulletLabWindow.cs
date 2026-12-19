@@ -109,6 +109,7 @@ namespace Project.Scenes.Battle.Editor
             {
                 session = new BulletLabSession();
                 accumulator = 0f;
+                paused = false;
                 Repaint();
                 return;
             }
@@ -251,10 +252,20 @@ namespace Project.Scenes.Battle.Editor
             if (entries.Count == 0) EditorGUILayout.HelpBox("このツリーには弾を撃つノードがありません (SubTree の中は、そのツリーを指定してください)。", MessageType.Info);
             foreach (var entry in entries)
             {
-                if (!GUILayout.Button(new GUIContent(entry.Label, entry.Label), EditorStyles.miniButton)) continue;
-                Undo.RecordObject(this, "Load Bullet");
-                bullet = BulletLabTreeReader.Load(attackTree, entry.Index);
-                serialized.Update();
+                using (new EditorGUILayout.HorizontalScope())
+                {
+                    if (GUILayout.Button(new GUIContent(entry.Label, entry.Label), EditorStyles.miniButton))
+                    {
+                        Undo.RecordObject(this, "Load Bullet");
+                        bullet = BulletLabTreeReader.Load(attackTree, entry.Index);
+                        serialized.Update();
+                    }
+                    using (new EditorGUI.DisabledScope(session == null))
+                    {
+                        if (GUILayout.Button("撃つ", EditorStyles.miniButton, GUILayout.Width(40f)))
+                            session.FireNode(attackTree, BulletLabTreeReader.NodeAt(attackTree, entry.Index), origin, Direction);
+                    }
+                }
             }
         }
 
@@ -448,6 +459,7 @@ namespace Project.Scenes.Battle.Editor
         readonly Transform player;
         readonly EnemyAgent shooter;
         readonly List<BehaviorTreeRunner> runners = new();
+        readonly List<CommonTreeAsset> nodeTrees = new();
         readonly Camera camera;
         readonly BattleWorld world;
         readonly BulletClearReceiver clearer;
@@ -496,10 +508,21 @@ namespace Project.Scenes.Battle.Editor
         public void Fire(BulletConfig config, Vector2 position, Vector2 direction, Quaternion rotation) =>
             Emitter.Spawn(context, config.Resolve(null), Vector2.zero, _ => position, direction, rotation, 0, 0);
 
-        public void FireTree(CommonTreeAsset tree, Vector2 position, Vector2 direction)
+        public void FireTree(BehaviorTreeAsset tree, Vector2 position, Vector2 direction)
         {
             PlaceShooter(position, direction);
             runners.Add(new BehaviorTreeRunner(tree, new BattleContext(world, shooter)));
+        }
+
+        // ツリーの中の 1 ノードだけを、元のツリーのパラメータで撃つ
+        public void FireNode(BehaviorTreeAsset source, BtNode node, Vector2 position, Vector2 direction)
+        {
+            var tree = ScriptableObject.CreateInstance<CommonTreeAsset>();
+            tree.hideFlags = HideFlags.HideAndDontSave;
+            tree.Root = node;
+            tree.Parameters.AddRange(source.Parameters);
+            nodeTrees.Add(tree);
+            FireTree(tree, position, direction);
         }
 
         // 敵は左が正面
@@ -582,6 +605,7 @@ namespace Project.Scenes.Battle.Editor
             world.Services.Bullets.Clear();
             world.Clear();
             ReleaseTexture();
+            foreach (var tree in nodeTrees) UnityEngine.Object.DestroyImmediate(tree);
             if (BattleTargets.Player == player) BattleTargets.Player = null;
             if (root != null) UnityEngine.Object.Destroy(root);
         }
@@ -634,6 +658,8 @@ namespace Project.Scenes.Battle.Editor
                 UnityEngine.Object.DestroyImmediate(copy);
             }
         }
+
+        public static BtNode NodeAt(BehaviorTreeAsset tree, int index) => Collect(tree.Root)[index].Node;
 
         static List<(BtNode Node, BulletConfig Config)> Collect(BtNode root)
         {
