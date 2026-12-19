@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Project.Scenes.Battle.Scripts.BehaviorTree;
 
 namespace Project.Scenes.Battle.Scripts.Runtime
@@ -6,6 +7,7 @@ namespace Project.Scenes.Battle.Scripts.Runtime
     public struct DespawnBehavior
     {
         public BehaviorTreeAsset Tree;
+        public IReadOnlyList<TreeParameter> Arguments;
         public DespawnReason Reasons;
 
         public void Run(IAgent self, DespawnReason reason)
@@ -13,7 +15,7 @@ namespace Project.Scenes.Battle.Scripts.Runtime
             var world = self.World;
             if (Tree == null || world == null || (Reasons & reason) == 0) return;
             var ctx = new BattleContext(world, self);
-            var root = world.Trees.Get(Tree, null);
+            var root = world.Trees.Get(Tree, Arguments);
             try
             {
                 root.Tick(ctx);
@@ -22,7 +24,7 @@ namespace Project.Scenes.Battle.Scripts.Runtime
             {
                 UnityEngine.Debug.LogException(e);
             }
-            world.Trees.Return(Tree, null, root, ctx);
+            world.Trees.Return(Tree, Arguments, root, ctx);
         }
     }
 }

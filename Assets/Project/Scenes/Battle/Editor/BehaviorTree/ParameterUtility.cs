@@ -114,6 +114,7 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
             motion.FindPropertyRelative("source").enumValueIndex = 0;
             motion.FindPropertyRelative("preset").objectReferenceValue = null;
             motion.FindPropertyRelative("steps").arraySize = 0;
+            parameter.FindPropertyRelative("arguments").arraySize = 0;
         }
 
         // 別の SerializedObject のパラメータからでも値を写せる
@@ -129,6 +130,10 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
                 case TreeParameterKind.Bool: target.boolValue = source.boolValue; break;
                 case TreeParameterKind.Vector2: target.vector2Value = source.vector2Value; break;
                 case TreeParameterKind.Motion: CopyMotion(source, target); break;
+                case TreeParameterKind.Tree:
+                    target.objectReferenceValue = source.objectReferenceValue;
+                    CopyArguments(from.FindPropertyRelative("arguments"), to.FindPropertyRelative("arguments"));
+                    break;
                 default: target.objectReferenceValue = source.objectReferenceValue; break;
             }
         }
@@ -143,6 +148,15 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
             for (var i = 0; i < fromSteps.arraySize; i++)
             {
                 toSteps.GetArrayElementAtIndex(i).managedReferenceValue = CloneManaged(fromSteps.GetArrayElementAtIndex(i).managedReferenceValue);
+            }
+        }
+
+        public static void CopyArguments(SerializedProperty from, SerializedProperty to)
+        {
+            to.arraySize = from.arraySize;
+            for (var i = 0; i < from.arraySize; i++)
+            {
+                to.GetArrayElementAtIndex(i).managedReferenceValue = CloneManaged(from.GetArrayElementAtIndex(i).managedReferenceValue);
             }
         }
 
@@ -185,6 +199,8 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
         // 宣言された Object パラメータに入れられる型。未指定なら null
         public static Type ObjectTypeOf(SerializedProperty parameter) =>
             AssetPicker.ResolveType(parameter.FindPropertyRelative("objectType").stringValue);
+
+        public static Type TreeTypeOf(SerializedProperty parameter) => ObjectTypeOf(parameter) ?? typeof(BehaviorTreeAsset);
 
         public static bool Compatible(TreeParameterKind a, TreeParameterKind b) =>
             a == b || (a is TreeParameterKind.Int or TreeParameterKind.Float && b is TreeParameterKind.Int or TreeParameterKind.Float);
