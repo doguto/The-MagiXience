@@ -28,6 +28,7 @@ MonoBehaviour:
       source: 0
       preset: {fileID: 0}
       steps: []
+    arguments: []
     bindToParent: 
   - name: angle
     kind: 0
@@ -41,6 +42,7 @@ MonoBehaviour:
       source: 0
       preset: {fileID: 0}
       steps: []
+    arguments: []
     bindToParent: 
   references:
     version: 2
@@ -61,10 +63,10 @@ MonoBehaviour:
       type: {class: Wait, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: bf60800e0f2f4b37a6b479cd2678e9f0
-        graphPosition: {x: 328, y: 450}
+        graphPosition: {x: 48, y: 450}
         comment: 
         frames:
-          value: 240
+          value: 120
           param: 
     - rid: 4780116181825618007
       type: {class: Sequence, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
@@ -77,11 +79,13 @@ MonoBehaviour:
         - rid: 4780116181825618014
         - rid: 4780116248372445263
         - rid: 4780116026295320650
+        - rid: 4780116385695531008
+        - rid: 4780116385695531009
     - rid: 4780116181825618014
       type: {class: Wait, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: b8f44ced51d9452c894b755bd77c4bf5
-        graphPosition: {x: -232, y: 450}
+        graphPosition: {x: -512, y: 450}
         comment: "\u9B54\u6CD5\u9663\u3092\u63CF\u304D\u7D42\u3048\u308B\u307E\u3067"
         frames:
           value: 90
@@ -90,7 +94,7 @@ MonoBehaviour:
       type: {class: MagicCircle, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: a5c040b4c7304f4185cf86c6434c8b82
-        graphPosition: {x: -625, y: 450}
+        graphPosition: {x: -905, y: 450}
         comment: 
         prefab: {fileID: -4487681364143076941, guid: 73045fc14162d854e905f47e573de0ba, type: 3}
         prefabParam: 
@@ -193,7 +197,7 @@ MonoBehaviour:
       type: {class: Repeat, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: ae77cde4524949f2b91e2c960aa741eb
-        graphPosition: {x: 48, y: 450}
+        graphPosition: {x: -232, y: 450}
         comment: 
         child:
           rid: 4780116248372445264
@@ -208,7 +212,7 @@ MonoBehaviour:
       type: {class: Sequence, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: 0982647a7b57492eb5986167fe5bd4fe
-        graphPosition: {x: 48, y: 621}
+        graphPosition: {x: -232, y: 621}
         comment: 
         children:
         - rid: 4780116248372445265
@@ -218,7 +222,7 @@ MonoBehaviour:
       type: {class: Calc, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: b765dcfae5bc401cb907771af6ec1e0a
-        graphPosition: {x: -232, y: 775}
+        graphPosition: {x: -512, y: 775}
         comment: "\u9EC4\u91D1\u89D2\u3067\u6563\u3089\u3059"
         resultParam: angle
         a:
@@ -232,7 +236,7 @@ MonoBehaviour:
       type: {class: Calc, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: 2a3f75a5f92f43039057ed5154e20f19
-        graphPosition: {x: 48, y: 775}
+        graphPosition: {x: -232, y: 775}
         comment: 
         resultParam: angle
         a:
@@ -246,7 +250,7 @@ MonoBehaviour:
       type: {class: WarningLine, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: 4502b5337ba24aeaa28d7fbd0da95d5f
-        graphPosition: {x: 328, y: 775}
+        graphPosition: {x: 48, y: 775}
         comment: 
         child:
           rid: 4780116248372445269
@@ -259,7 +263,7 @@ MonoBehaviour:
       type: {class: PillarBeam, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: ee9be92304be44738fb8c200d84b5430
-        graphPosition: {x: 328, y: 928}
+        graphPosition: {x: -11, y: 946}
         comment: 
         origin: 0
         position: {x: 0, y: 0}
@@ -311,3 +315,172 @@ MonoBehaviour:
       data:
         duration: 10
         invincible: 1
+    - rid: 4780116385695531008
+      type: {class: Repeat, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 08dd4ad8e7424c10b85b16b48f5ba23c
+        graphPosition: {x: 328, y: 450}
+        comment: "\u82B1\u706B"
+        child:
+          rid: 4780116385695531010
+        count:
+          value: 4
+          param: 
+        interval:
+          value: 75
+          param: 
+        indexParam: 
+    - rid: 4780116385695531009
+      type: {class: Wait, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 1ab372ccaf25445880792ac614bdb9ff
+        graphPosition: {x: 608, y: 450}
+        comment: 
+        frames:
+          value: 180
+          param: 
+    - rid: 4780116385695531010
+      type: {class: NWayShot, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 62459579b19042ef8144074ea8152d17
+        graphPosition: {x: 270, y: 621}
+        comment: 
+        bullet:
+          preset: {fileID: 11400000, guid: 551e6e222c81ce444b145961bc3e29d7, type: 2}
+          prefab: {fileID: 0}
+          prefabParam: 
+          damage: 10
+          motion:
+            value:
+              source: 1
+              preset: {fileID: 0}
+              steps:
+              - rid: 4780116385695531011
+            param: 
+          range: 0
+          lifetime: 0
+          affectedByForce: 1
+          keepOffScreen: 0
+          behavior: {fileID: 11400000, guid: 1a400b1e1b4631040be3ea399b3588fa, type: 2}
+          overrides:
+          - name: fuse
+            kind: 1
+            floatValue: 0
+            intValue: 60
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            arguments: []
+            bindToParent: 
+          - name: burst
+            kind: 6
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 11400000, guid: 9540d5aca1f043e438f39b4c8742ab21, type: 2}
+            objectType: Project.Scenes.Battle.Scripts.BehaviorTree.CommonTreeAsset,
+              Presenter
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            arguments:
+            - rid: 4780116385695531012
+            - rid: 4780116385695531013
+            - rid: 4780116385695531014
+            bindToParent: 
+          group: 
+        direction:
+          rid: 4780116385695531015
+        rotation:
+          rid: 4780116385695531016
+        muzzleOffset: {x: 0, y: 0}
+        se: 0
+        pattern:
+          wayCount:
+            value: 9
+            param: 
+          spreadAngle:
+            value: 40
+            param: 
+          radius: 0
+          startDelayFrames: 0
+          rotationOffset: 0
+    - rid: 4780116385695531011
+      type: {class: AcceleratedMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
+      data:
+        direction: {x: -1, y: 0}
+        useConfiguredDirection: 0
+        initialSpeed: 7
+        acceleration: -6
+        maxSpeed: 10
+        minSpeed: 0
+        duration: 0
+        useWorldAcceleration: 0
+        worldAcceleration: {x: 0, y: -1}
+    - rid: 4780116385695531012
+      type: {class: TreeParameter, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        name: count
+        kind: 1
+        floatValue: 0
+        intValue: 12
+        boolValue: 0
+        vector2Value: {x: 0, y: 0}
+        objectValue: {fileID: 0}
+        objectType: 
+        motionValue:
+          source: 0
+          preset: {fileID: 0}
+          steps: []
+        arguments: []
+        bindToParent: 
+    - rid: 4780116385695531013
+      type: {class: TreeParameter, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        name: spread
+        kind: 0
+        floatValue: 30
+        intValue: 0
+        boolValue: 0
+        vector2Value: {x: 0, y: 0}
+        objectValue: {fileID: 0}
+        objectType: 
+        motionValue:
+          source: 0
+          preset: {fileID: 0}
+          steps: []
+        arguments: []
+        bindToParent: 
+    - rid: 4780116385695531014
+      type: {class: TreeParameter, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        name: spark
+        kind: 4
+        floatValue: 0
+        intValue: 0
+        boolValue: 0
+        vector2Value: {x: 0, y: 0}
+        objectValue: {fileID: -4487681364143076941, guid: 2febafda657b4234a926bc29467a95ec, type: 3}
+        objectType: Project.Scenes.Battle.Scripts.Presenter.Entity.BulletEntityPresenter,
+          Presenter
+        motionValue:
+          source: 0
+          preset: {fileID: 0}
+          steps: []
+        arguments: []
+        bindToParent: 
+    - rid: 4780116385695531015
+      type: {class: AimDirection, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        maxUpAngle: 180
+        maxDownAngle: 180
+    - rid: 4780116385695531016
+      type: {class: InheritRotation, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data: 
