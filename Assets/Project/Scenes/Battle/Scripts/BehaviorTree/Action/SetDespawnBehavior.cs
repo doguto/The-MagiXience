@@ -11,7 +11,7 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
     {
         [SerializeField] BehaviorTreeAsset tree;
         [SerializeField, Tooltip("ツリーの代わりの Object パラメータ")] string treeParam;
-        [SerializeField, Tooltip("Cleared は普通含めない")] DespawnReason reasons = DespawnReason.Defeated;
+        [SerializeField, Tooltip("Cleared は普通含めない")] DespawnReason triggers = DespawnReason.Defeated;
 
         [NonSerialized] BehaviorTreeAsset resolved;
         [NonSerialized] IReadOnlyList<TreeParameter> arguments;
@@ -21,7 +21,7 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
             get
             {
                 var target = !string.IsNullOrEmpty(treeParam) ? "$" + treeParam : tree ? tree.name : null;
-                return target != null ? $"消えるとき ({reasons}): {target}" : "消えるときの行動なし";
+                return target != null ? $"消えるとき ({triggers}): {target}" : "消えるときの行動なし";
             }
         }
 
@@ -33,7 +33,7 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
 
         protected override NodeStatus OnTick(BattleContext ctx)
         {
-            ctx.Self?.SetDespawnBehavior(resolved, arguments, reasons);
+            ctx.Self?.SetDespawnBehavior(resolved, arguments, triggers);
             return NodeStatus.Success;
         }
     }

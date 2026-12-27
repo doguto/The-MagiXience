@@ -8,12 +8,12 @@ namespace Project.Scenes.Battle.Scripts.Runtime
     {
         public BehaviorTreeAsset Tree;
         public IReadOnlyList<TreeParameter> Arguments;
-        public DespawnReason Reasons;
+        public DespawnReason Triggers;
 
         public void Run(IAgent self, DespawnReason reason)
         {
             var world = self.World;
-            if (Tree == null || world == null || (Reasons & reason) == 0) return;
+            if (Tree == null || world == null || (Triggers & reason) == 0) return;
             var ctx = new BattleContext(world, self);
             var root = world.Trees.Get(Tree, Arguments);
             try
