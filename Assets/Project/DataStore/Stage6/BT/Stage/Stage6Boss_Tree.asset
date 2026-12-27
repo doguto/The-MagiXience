@@ -263,7 +263,7 @@ MonoBehaviour:
       type: {class: PillarBeam, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: ee9be92304be44738fb8c200d84b5430
-        graphPosition: {x: -11, y: 946}
+        graphPosition: {x: -10, y: 946}
         comment: 
         origin: 0
         position: {x: 0, y: 0}
@@ -294,23 +294,7 @@ MonoBehaviour:
           affectedByForce: 1
           keepOffScreen: 0
           behavior: {fileID: 11400000, guid: 23df3ddb020f30e429ddf8d3b06ce6ae, type: 2}
-          overrides:
-          - name: fade
-            kind: 6
-            floatValue: 0
-            intValue: 0
-            boolValue: 0
-            vector2Value: {x: 0, y: 0}
-            objectValue: {fileID: 11400000, guid: d36b131a0d667e948af3663ab31abdfe, type: 2}
-            objectType: Project.Scenes.Battle.Scripts.BehaviorTree.CommonTreeAsset,
-              Presenter
-            motionValue:
-              source: 0
-              preset: {fileID: 0}
-              steps: []
-            arguments:
-            - rid: 4780116420209934336
-            bindToParent: 
+          overrides: []
           group: 
         se: 0
     - rid: 4780116248372445270
@@ -359,7 +343,7 @@ MonoBehaviour:
       type: {class: NWayShot, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: 62459579b19042ef8144074ea8152d17
-        graphPosition: {x: 268.6667, y: 620.6667}
+        graphPosition: {x: 270, y: 621}
         comment: 
         bullet:
           preset: {fileID: 11400000, guid: 551e6e222c81ce444b145961bc3e29d7, type: 2}
@@ -500,21 +484,3 @@ MonoBehaviour:
     - rid: 4780116385695531016
       type: {class: InheritRotation, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data: 
-    - rid: 4780116420209934336
-      type: {class: TreeParameter, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        name: prefab
-        kind: 4
-        floatValue: 0
-        intValue: 0
-        boolValue: 0
-        vector2Value: {x: 0, y: 0}
-        objectValue: {fileID: 7662561724949332113, guid: 8b966776db4b487479ed751ee579a19e, type: 3}
-        objectType: Project.Scenes.Battle.Scripts.Presenter.Entity.BulletEntityPresenter,
-          Presenter
-        motionValue:
-          source: 0
-          preset: {fileID: 0}
-          steps: []
-        arguments: []
-        bindToParent: 
