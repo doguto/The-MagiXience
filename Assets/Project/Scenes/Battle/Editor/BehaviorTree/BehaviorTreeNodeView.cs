@@ -13,11 +13,6 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
     public class BehaviorTreeNodeView : UnityEditor.Experimental.GraphView.Node
     {
         static readonly HashSet<string> HiddenFields = new() { "guid", "graphPosition", "children", "child", "comment" };
-        // BulletPreset と BulletConfig で同じ名前の欄
-        static readonly string[] BulletPresetFields =
-        {
-            nameof(BulletConfig.prefab), nameof(BulletConfig.damage), nameof(BulletConfig.range), nameof(BulletConfig.lifetime), nameof(BulletConfig.affectedByForce),
-        };
 
         readonly Label orderLabel;
         readonly Label summaryLabel;
@@ -147,7 +142,19 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
         {
             if (property == null) return null;
 
-            var fields = DirectFields(property);
+            var fields = new List<SerializedProperty>();
+            var it = property.Copy();
+            var end = it.GetEndProperty();
+            var depth = property.depth + 1;
+            if (it.Next(true))
+            {
+                do
+                {
+                    if (SerializedProperty.EqualContents(it, end)) break;
+                    if (it.depth != depth) continue;
+                    fields.Add(it.Copy());
+                } while (it.Next(false));
+            }
 
             var nodeType = property.propertyType == SerializedPropertyType.ManagedReference
                 ? property.managedReferenceValue?.GetType()
@@ -171,126 +178,11 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
                         continue;
                     }
                 }
-                if (field.type == nameof(BulletConfig))
-                {
-                    body.Add(BuildBulletFields(field, onChanged));
-                    continue;
-                }
                 var element = BindField(field, onChanged);
                 body.Add(element);
                 ApplyShowWhen(nodeType, field, fields, element);
             }
             return commentProp;
-        }
-
-        static List<SerializedProperty> DirectFields(SerializedProperty property)
-        {
-            var fields = new List<SerializedProperty>();
-            var it = property.Copy();
-            var end = it.GetEndProperty();
-            var depth = property.depth + 1;
-            if (it.Next(true))
-            {
-                do
-                {
-                    if (SerializedProperty.EqualContents(it, end)) break;
-                    if (it.depth != depth) continue;
-                    fields.Add(it.Copy());
-                } while (it.Next(false));
-            }
-            return fields;
-        }
-
-        static VisualElement BuildBulletFields(SerializedProperty bullet, System.Action onChanged)
-        {
-            var foldout = new Foldout { text = bullet.displayName, tooltip = bullet.tooltip, value = bullet.isExpanded };
-            foldout.RegisterValueChangedCallback(e =>
-            {
-                if (e.target == foldout) bullet.isExpanded = e.newValue;
-            });
-
-            foldout.Add(BuildBulletPreset(bullet, onChanged));
-            foreach (var field in DirectFields(bullet))
-            {
-                if (field.name is nameof(BulletConfig.preset) or nameof(BulletConfig.prefabParam) || System.Array.IndexOf(BulletPresetFields, field.name) >= 0) continue;
-                if (field.name != nameof(BulletConfig.overrides))
-                {
-                    foldout.Add(BindField(field, onChanged));
-                    continue;
-                }
-                // 弾のツリーは撃つ側のスコープを引き継がないので canBind は false
-                foldout.Add(SubTreeOverridesField.Create(field, bullet.FindPropertyRelative(nameof(BulletConfig.behavior)), onChanged, false));
-            }
-            return foldout;
-        }
-
-        static VisualElement BuildBulletPreset(SerializedProperty bullet, System.Action onChanged)
-        {
-            var so = bullet.serializedObject;
-            var path = bullet.propertyPath;
-            SerializedProperty Prop(string name) => so.FindProperty(path + "." + name);
-
-            var root = new VisualElement();
-            var row = new VisualElement();
-            row.AddToClassList("bt-value");
-            row.Add(StyledLabel("Preset", "bt-value__label"));
-            var picker = new AssetPickerField(nameof(BulletPreset), () =>
-            {
-                var entries = AssetPicker.AssetEntries(typeof(BulletPreset));
-                entries.Insert(0, new PickerEntry { Name = "カスタム", Value = PickerEntry.Custom });
-                return entries;
-            }, e => Select(e.Value as BulletPreset));
-            picker.AddToClassList("bt-value__field");
-            row.Add(picker);
-            root.Add(row);
-
-            var body = new VisualElement();
-            root.Add(body);
-            var prefabParam = BindField(Prop(nameof(BulletConfig.prefabParam)), onChanged);
-            root.Add(prefabParam);
-
-            void Rebuild()
-            {
-                so.Update();
-                var preset = Prop(nameof(BulletConfig.preset)).objectReferenceValue as BulletPreset;
-                picker.SetText(preset != null ? preset.name : "カスタム");
-                body.Clear();
-                var presetSo = preset != null ? new SerializedObject(preset) : null;
-                foreach (var name in BulletPresetFields)
-                {
-                    var field = BindField(presetSo != null ? presetSo.FindProperty(name) : Prop(name), presetSo != null ? null : onChanged);
-                    field.SetEnabled(presetSo == null);
-                    body.Add(field);
-                }
-                RefreshPrefabParam();
-            }
-
-            // Preset と併用しているツリーでは効いているので、値があれば出す
-            void RefreshPrefabParam()
-            {
-                var visible = Prop(nameof(BulletConfig.preset)).objectReferenceValue == null
-                    || !string.IsNullOrEmpty(Prop(nameof(BulletConfig.prefabParam)).stringValue);
-                prefabParam.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
-            }
-
-            void Select(BulletPreset next)
-            {
-                so.Update();
-                var presetProp = Prop(nameof(BulletConfig.preset));
-                if (next == null && presetProp.objectReferenceValue is BulletPreset current)
-                {
-                    var from = new SerializedObject(current);
-                    foreach (var name in BulletPresetFields) Prop(name).boxedValue = from.FindProperty(name).boxedValue;
-                }
-                presetProp.objectReferenceValue = next;
-                so.ApplyModifiedProperties();
-                onChanged?.Invoke();
-            }
-
-            root.TrackPropertyValue(Prop(nameof(BulletConfig.preset)), _ => Rebuild());
-            prefabParam.TrackPropertyValue(Prop(nameof(BulletConfig.prefabParam)), _ => RefreshPrefabParam());
-            Rebuild();
-            return root;
         }
 
         static void ApplyShowWhen(System.Type nodeType, SerializedProperty field, List<SerializedProperty> fields, VisualElement element)
