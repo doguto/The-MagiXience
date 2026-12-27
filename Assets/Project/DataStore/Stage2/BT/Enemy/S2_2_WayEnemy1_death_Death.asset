@@ -19,6 +19,19 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: 4780116420209934421
+      type: {class: FadeMoveMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
+      data:
+        duration: 0.2
+        velocity: {x: -0.3, y: 0, z: 0}
+        startAlpha: 0
+        endAlpha: 1
+        invincible: 1
+    - rid: 4780116420209934422
+      type: {class: VelocityMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
+      data:
+        velocity: {x: -1, y: 0, z: 0}
+        duration: 0
     - rid: 8540147884261900974
       type: {class: FixedDirection, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -39,19 +52,28 @@ MonoBehaviour:
           prefab: {fileID: 0}
           prefabParam: 
           damage: 10
-          motion:
-            value:
-              source: 1
-              preset: {fileID: 0}
-              steps:
-              - rid: 8540150000000000025
-              - rid: 8540150000000000024
-            param: 
           range: 0
           lifetime: 0
           affectedByForce: 1
-          behavior: {fileID: 0}
-          overrides: []
+          keepOffScreen: 0
+          tree: {fileID: 11400000, guid: 2a90749bff89aa14aa2e68469ef00365, type: 2}
+          overrides:
+          - name: motion
+            kind: 5
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 1
+              preset: {fileID: 0}
+              steps:
+              - rid: 4780116420209934421
+              - rid: 4780116420209934422
+            arguments: []
+            bindToParent: 
           group: 
         direction:
           rid: 8540147884261900974
@@ -69,16 +91,3 @@ MonoBehaviour:
           radius: 0.01
           startDelayFrames: 0
           rotationOffset: 0
-    - rid: 8540150000000000024
-      type: {class: VelocityMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
-      data:
-        velocity: {x: -1, y: 0, z: 0}
-        duration: 0
-    - rid: 8540150000000000025
-      type: {class: FadeMoveMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
-      data:
-        duration: 0.2
-        velocity: {x: -0.3, y: 0, z: 0}
-        startAlpha: 0
-        endAlpha: 1
-        invincible: 1

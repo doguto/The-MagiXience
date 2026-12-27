@@ -47,6 +47,23 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: 1000
+      type: {class: WaitMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
+      data:
+        duration: 10
+        invincible: 1
+    - rid: 1001
+      type: {class: AcceleratedMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
+      data:
+        direction: {x: -1, y: 0}
+        useConfiguredDirection: 0
+        initialSpeed: 7
+        acceleration: -6
+        maxSpeed: 10
+        minSpeed: 0
+        duration: 0
+        useWorldAcceleration: 0
+        worldAcceleration: {x: 0, y: -1}
     - rid: 4780116026295320649
       type: {class: Loop, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -282,19 +299,27 @@ MonoBehaviour:
           prefab: {fileID: 0}
           prefabParam: 
           damage: 10
-          motion:
-            value:
-              source: 1
-              preset: {fileID: 0}
-              steps:
-              - rid: 4780116248372445273
-            param: 
           range: 0
           lifetime: 0
           affectedByForce: 1
           keepOffScreen: 0
-          behavior: {fileID: 11400000, guid: 23df3ddb020f30e429ddf8d3b06ce6ae, type: 2}
-          overrides: []
+          tree: {fileID: 11400000, guid: 23df3ddb020f30e429ddf8d3b06ce6ae, type: 2}
+          overrides:
+          - name: motion
+            kind: 5
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 1
+              preset: {fileID: 0}
+              steps:
+              - rid: 1000
+            arguments: []
+            bindToParent: 
           group: 
         se: 0
     - rid: 4780116248372445270
@@ -310,11 +335,6 @@ MonoBehaviour:
       type: {class: FixedRotation, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         degrees: 0
-    - rid: 4780116248372445273
-      type: {class: WaitMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
-      data:
-        duration: 10
-        invincible: 1
     - rid: 4780116385695531008
       type: {class: Repeat, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -350,19 +370,27 @@ MonoBehaviour:
           prefab: {fileID: 0}
           prefabParam: 
           damage: 10
-          motion:
-            value:
-              source: 1
-              preset: {fileID: 0}
-              steps:
-              - rid: 4780116385695531011
-            param: 
           range: 0
           lifetime: 0
           affectedByForce: 1
           keepOffScreen: 0
-          behavior: {fileID: 11400000, guid: 1a400b1e1b4631040be3ea399b3588fa, type: 2}
+          tree: {fileID: 11400000, guid: 1a400b1e1b4631040be3ea399b3588fa, type: 2}
           overrides:
+          - name: motion
+            kind: 5
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 1
+              preset: {fileID: 0}
+              steps:
+              - rid: 1001
+            arguments: []
+            bindToParent: 
           - name: fuse
             kind: 1
             floatValue: 0
@@ -412,18 +440,6 @@ MonoBehaviour:
           radius: 0
           startDelayFrames: 0
           rotationOffset: 0
-    - rid: 4780116385695531011
-      type: {class: AcceleratedMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
-      data:
-        direction: {x: -1, y: 0}
-        useConfiguredDirection: 0
-        initialSpeed: 7
-        acceleration: -6
-        maxSpeed: 10
-        minSpeed: 0
-        duration: 0
-        useWorldAcceleration: 0
-        worldAcceleration: {x: 0, y: -1}
     - rid: 4780116385695531012
       type: {class: TreeParameter, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:

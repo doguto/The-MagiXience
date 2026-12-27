@@ -145,7 +145,7 @@ namespace Project.Scenes.Battle.Editor
             session.Step(playerPosition, origin, Direction);
         }
 
-        bool CanFire => subject == Subject.Tree ? attackTree != null : bullet.Resolve(null).prefab != null;
+        bool CanFire => subject == Subject.Tree ? attackTree != null : bullet.tree != null && bullet.Resolve(null).prefab != null;
 
         void Fire()
         {
@@ -170,7 +170,7 @@ namespace Project.Scenes.Battle.Editor
                 DrawSubject();
             }));
             bulletParameters = BehaviorTree.SubTreeOverridesField.Create(config.FindPropertyRelative(nameof(BulletConfig.overrides)),
-                config.FindPropertyRelative(nameof(BulletConfig.behavior)), null, false);
+                config.FindPropertyRelative(nameof(BulletConfig.tree)), null, false);
             panel.Add(bulletParameters);
             treeParameters = BehaviorTree.SubTreeOverridesField.Create(serialized.FindProperty(nameof(treeOverrides)), serialized.FindProperty(nameof(attackTree)), null, false);
             panel.Add(treeParameters);
@@ -251,9 +251,8 @@ namespace Project.Scenes.Battle.Editor
                 EditorGUILayout.PropertyField(config.FindPropertyRelative(nameof(BulletConfig.range)));
                 EditorGUILayout.PropertyField(config.FindPropertyRelative(nameof(BulletConfig.lifetime)));
             }
-            EditorGUILayout.PropertyField(config.FindPropertyRelative(nameof(BulletConfig.motion)).FindPropertyRelative(nameof(BtMotion.value)), new GUIContent("移動"), true);
             EditorGUILayout.PropertyField(config.FindPropertyRelative(nameof(BulletConfig.group)));
-            EditorGUILayout.PropertyField(config.FindPropertyRelative(nameof(BulletConfig.behavior)), new GUIContent("弾のツリー"));
+            EditorGUILayout.PropertyField(config.FindPropertyRelative(nameof(BulletConfig.tree)), new GUIContent("弾のツリー"));
         }
 
         void DrawTreeSettings()
@@ -684,7 +683,6 @@ namespace Project.Scenes.Battle.Editor
                 // パラメータで決まる Prefab は Preset より優先されるため、Preset の値を写したうえで外す
                 if (!string.IsNullOrEmpty(config.prefabParam)) config.preset = null;
                 config.prefabParam = "";
-                config.motion.param = "";
                 return config;
             }
             finally

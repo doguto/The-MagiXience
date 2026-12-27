@@ -53,7 +53,7 @@ Stage{N}/BT/Attack/S{N}_xxx (攻撃ツリー。CommonTreeAsset)
 - ボス・中ボスが自分の位置から相対で出すときは Tree = `EnemyFromOwner`。自機の方を向けて出すなど置き方が違うときは `Place` を変えたツリーを作り、移動・攻撃はそこに直接書く（例: `Stage1/BT/Enemy/S1_StaffNotation`）。Spawn に欄を足さない。
 - 複数体を並べて出すときは、Wave の同じフレームに行を並べる（例: `Stage4/BT/Attack/S4_UshitoraMidBoss_Attack` の壁）。
 - 攻撃ツリーは中身が同じなら 1 つを使い回す。移動だけが違う敵は `motion` だけ変える。
-- 敵の移動は `Move`（`$motion` を結びつければ Spawn から渡された移動）で行う。`MoveSelf` は弾専用（ツリーの外で流れる移動はない）。攻撃と同時に動かすときは `Parallel{ Move, 攻撃 }`、移動してから一定時間待つときは `Parallel{ Move, Wait N }` と並べる（`Sequence[Move, Wait]` は移動の長さぶん後ろがずれる）。
+- 敵の移動は `Move`（`$motion` を結びつければ Spawn から渡された移動）で行う。ツリーの外で流れる移動はない。攻撃と同時に動かすときは `Parallel{ Move, 攻撃 }`、移動してから一定時間待つときは `Parallel{ Move, Wait N }` と並べる（`Sequence[Move, Wait]` は移動の長さぶん後ろがずれる）。
 - 攻撃の途中で移動を変える、HP で行動を変えるなど、共通ツリーの形に収まらない敵だけ `Enemy/` に専用ツリーを作る（例: `Stage2/BT/Enemy/S2_2_WayAzuma`）。専用ツリーでも攻撃部分は `Attack/` を `SubTree` で参照し、中身を複製しない。
 - ツリーのパラメータ（`$名前`）を使えるのは、移動では `Move.motion`（Motion 型）と `Place.position`（Vec2）、数値では `Parallel`（Duration）/ `Loop` / `Repeat` / `Delay` / `Wait` / `FrameElapsed` / `BgmReached` と `ChargeEffect` / `MovePath` / `PlaceAlongPath` の一部、弾の移動・向きでは `VertexParabolaMotion`（頂点・揺れ幅・角速度）と `ScreenEdgeDirection`（角速度・時刻オフセット）、アセット参照では `*Param` 欄（`ChargeEffect.prefabParam` / `SubTree.treeParam` / `SetDespawnBehavior.treeParam` / `BulletConfig.prefabParam`）だけ。それ以外の弾を撃つノードの向きや本数などはパラメータにできない（必要になったらフィールドを `BtFloat` などにする）。
 - 撃破時のツリー（`SetDespawnBehavior`）は 1 フレームだけ実行される。`NWayShot` などの発射や `Spawn` など、即時に終わるものだけを書く。撃破の次の Step で実行される（撃破から最大 1 フレーム遅れる）。撃破以外（寿命 `Expired` / 画面外 `OutOfScreen` / Despawn ノード `Despawned`）でも実行したいときは `Triggers` に足す。一括消去（`Cleared`）は普通は含めない。
@@ -110,22 +110,22 @@ Sequence
 
 ## 弾のツリーと合図
 
-ほとんどの弾はツリーを指定しない（`BulletConfig` の移動を組み込みのツリーが実行する）。弾が途中で動きを変える・分裂するなど、移動の列で書けないときだけ弾のツリーを作る。
+ほとんどの弾は共通ツリー `Commons/BT/Bullet` を使い、`motion` に移動を入れる。撃つ側のツリーのパラメータを渡すときは `$` で結び付ける。弾が途中で動きを変える・分裂するなど、移動の列で書けないときだけ弾のツリーを作る。
 ```
 撃つ側 (攻撃ツリー)
   Sequence
-    NWayShot  (Bullet.Behavior = 弾のツリー, Bullet.Group = "petal")
+    NWayShot  (Bullet.Tree = 弾のツリー, その motion = 移動, Bullet.Group = "petal")
     Wait 60
     SendSignal "split" → Group "petal"
 
-弾のツリー (BulletTreeAsset。Create > Battle > Behavior Tree > Bullet)
+弾のツリー (BulletTreeAsset。Create > Battle > Behavior Tree > Bullet。パラメータ motion)
   Sequence
     Until [Finish] (Signaled "split")
-      MoveSelf               … BulletConfig の移動
+      Move($motion)          … 撃つ側から渡された移動
     NWayShot …               … 合図の後に分裂
     Despawn
 ```
-- 弾のツリーで移動させたいときは `MoveSelf` を置く。置かないと弾は動かない。
+- 弾のツリーで移動させたいときは Motion 型のパラメータ `motion` を宣言し、`Move($motion)` を置く。置かないと弾は動かない。
 - 弾の寿命は `BulletConfig.lifetime`（フレーム、0 で無制限）。弾 Prefab には寿命を持たせない。
 - 合図は送った次のフレームの頭に届き、そのフレームに `Signaled` が評価されたときだけ成立する。宛先は `Spawned`（自分が出したものと、その子孫。ステージツリーから送ると全部）/ `Group`（`BulletConfig.group` / `JoinGroup` ノードで入った名前）/ `All`（自分以外の全部）。
 - 合図は会話のコマンド（`OnCommand`）とは別物。会話からの指示は OnCommand、ツリー同士の連絡は合図を使う。

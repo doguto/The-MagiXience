@@ -61,6 +61,11 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: 4780116420209934420
+      type: {class: VelocityMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
+      data:
+        velocity: {x: -3, y: 0, z: 0}
+        duration: 0
     - rid: 8540147960821841999
       type: {class: Parallel, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -97,19 +102,27 @@ MonoBehaviour:
           prefab: {fileID: 0}
           prefabParam: 
           damage: 10
-          motion:
-            value:
-              source: 1
-              preset: {fileID: 0}
-              steps:
-              - rid: 8540150000000000023
-            param: 
           range: 0
           lifetime: 0
           affectedByForce: 1
           keepOffScreen: 0
-          behavior: {fileID: 0}
-          overrides: []
+          tree: {fileID: 11400000, guid: 2a90749bff89aa14aa2e68469ef00365, type: 2}
+          overrides:
+          - name: motion
+            kind: 5
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 1
+              preset: {fileID: 0}
+              steps:
+              - rid: 4780116420209934420
+            arguments: []
+            bindToParent: 
           group: 
         spacing:
           value: 0.4
@@ -123,8 +136,3 @@ MonoBehaviour:
     - rid: 8540147960821842002
       type: {class: InheritRotation, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data: 
-    - rid: 8540150000000000023
-      type: {class: VelocityMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
-      data:
-        velocity: {x: -3, y: 0, z: 0}
-        duration: 0

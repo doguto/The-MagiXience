@@ -19,10 +19,13 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
 
         protected override void OnSetup(TreeScope scope) => resolvedSteps = motion.Resolve(scope);
 
+        // 移動をコードで計算して撃つ弾は、アセットのツリーを使わずこのノードに直接渡す
+        internal void SetSteps(IReadOnlyList<MotionStep> steps) => resolvedSteps = steps;
+
         protected override void OnEnter(BattleContext ctx)
         {
             if (ctx.Self == null || resolvedSteps == null || resolvedSteps.Count == 0) return;
-            sequence = new MotionSequence(resolvedSteps, ctx.Self.Body, new MotionLaunch { AttackTime = ctx.Self.AttackTime });
+            sequence = new MotionSequence(resolvedSteps, ctx.Self.Body, new MotionLaunch { Direction = ctx.Self.Direction, AttackTime = ctx.Self.AttackTime });
         }
 
         protected override NodeStatus OnTick(BattleContext ctx)
@@ -30,6 +33,12 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
             if (ctx.Self == null) return NodeStatus.Failure;
             if (sequence == null) return NodeStatus.Success;
             sequence.Tick(BattleWorld.DeltaTime);
+            // 開始できない設定の移動 (頂点が発射位置と同じ放物線など) の弾は、その場で消す
+            if (sequence.Rejected && ctx.Self is BulletAgent)
+            {
+                ctx.Self.Despawn();
+                return NodeStatus.Failure;
+            }
             return sequence.IsFinished ? NodeStatus.Success : NodeStatus.Running;
         }
 

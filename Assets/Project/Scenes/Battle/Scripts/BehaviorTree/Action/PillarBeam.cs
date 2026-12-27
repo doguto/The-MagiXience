@@ -20,7 +20,7 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
         [SerializeField, Min(0.01f), Tooltip("距離/秒")] float speed = 10f;
         [SerializeField, Min(0.01f)] float spacing = 0.4f;
         [SerializeField, Min(1), Tooltip("生え終わってから消えるまで")] int holdFrames = 60;
-        [SerializeField, Tooltip("Motion に Wait を入れる (空だと飛ぶ)")] BulletConfig bullet = new();
+        [SerializeField, Tooltip("motion に Wait を入れる")] BulletConfig bullet = new();
         [SerializeField] SeType se;
 
         [NonSerialized] BulletConfig resolvedBullet;

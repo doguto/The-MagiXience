@@ -27,11 +27,10 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
             });
 
             foldout.Add(PresetSection(property));
-            foldout.Add(Field(Prop(nameof(BulletConfig.motion))));
+            foldout.Add(Field(Prop(nameof(BulletConfig.tree))));
+            var canBind = property.serializedObject.targetObject is BehaviorTreeAsset;
+            foldout.Add(SubTreeOverridesField.Create(Prop(nameof(BulletConfig.overrides)), Prop(nameof(BulletConfig.tree)), null, canBind));
             foldout.Add(Field(Prop(nameof(BulletConfig.keepOffScreen))));
-            foldout.Add(Field(Prop(nameof(BulletConfig.behavior))));
-            // 弾のツリーは撃つ側のスコープを引き継がないので canBind は false
-            foldout.Add(SubTreeOverridesField.Create(Prop(nameof(BulletConfig.overrides)), Prop(nameof(BulletConfig.behavior)), null, false));
             foldout.Add(Field(Prop(nameof(BulletConfig.group))));
 
             // 独自の欄は PropertyField に変更を伝えないので、ノードの要約などが追従するよう自分で知らせる

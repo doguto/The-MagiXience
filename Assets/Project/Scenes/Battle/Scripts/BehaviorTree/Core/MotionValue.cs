@@ -19,6 +19,14 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
         [SerializeField] MotionPreset preset;
         [SerializeReference, SubclassSelector] List<MotionStep> steps = new();
 
+        public MotionValue() { }
+
+        public MotionValue(IEnumerable<MotionStep> steps)
+        {
+            source = MotionSource.Custom;
+            this.steps = new List<MotionStep>(steps);
+        }
+
         public MotionSource Source => source;
 
         public IReadOnlyList<MotionStep> Steps => source == MotionSource.Preset

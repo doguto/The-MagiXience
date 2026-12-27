@@ -35,7 +35,6 @@ namespace Project.Scenes.Battle.Scripts.Runtime
 
         public BattleWorld World => System.World;
         public IMotionBody Body => this;
-        public IReadOnlyList<MotionStep> Motion { get; internal set; }
         public Vector2 Direction { get; internal set; }
         // 撃った時点の撃ち手の時刻。発射時刻で変わる移動 (頂点の揺らぎなど) と、この弾から撃つ子弾に引き継ぐ
         public float AttackTime { get; internal set; }

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Project.Scenes.Battle.Scripts.Runtime.Motion;
 using UnityEngine;
 
 namespace Project.Scenes.Battle.Scripts.BehaviorTree
@@ -51,6 +52,21 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
         {
             if (string.IsNullOrEmpty(bindToParent) || parentScope == null) return this;
             return parentScope.TryGet(bindToParent, out var p) ? p : this;
+        }
+
+        // 弾のツリーは撃つ側のスコープを引き継がないため、撃つ側のパラメータを参照する値を先に埋めた複製を返す
+        internal TreeParameter Detach(TreeScope scope)
+        {
+            var source = ResolveAgainst(scope);
+            var steps = kind == TreeParameterKind.Motion ? source.motionValue.Steps : null;
+            var bound = MotionStep.Bind(steps, scope);
+            if (source == this && ReferenceEquals(bound, steps)) return this;
+
+            var copy = (TreeParameter)source.MemberwiseClone();
+            copy.name = name;
+            copy.bindToParent = "";
+            if (!ReferenceEquals(bound, steps)) copy.motionValue = new MotionValue(bound);
+            return copy;
         }
     }
 }

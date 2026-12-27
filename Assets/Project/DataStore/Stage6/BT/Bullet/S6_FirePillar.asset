@@ -15,10 +15,42 @@ MonoBehaviour:
   root:
     rid: 4780115864700321877
   detachedNodes: []
-  parameters: []
+  parameters:
+  - name: motion
+    kind: 5
+    floatValue: 0
+    intValue: 0
+    boolValue: 0
+    vector2Value: {x: 0, y: 0}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 1
+      preset: {fileID: 0}
+      steps:
+      - rid: 1001
+    arguments: []
+    bindToParent: 
   references:
     version: 2
     RefIds:
+    - rid: 1000
+      type: {class: Move, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 14d429e869af4c528d744d483436e3b9
+        graphPosition: {x: 0, y: 0}
+        comment: 
+        motion:
+          value:
+            source: 0
+            preset: {fileID: 0}
+            steps: []
+          param: motion
+    - rid: 1001
+      type: {class: VelocityMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
+      data:
+        velocity: {x: -1, y: 0, z: 0}
+        duration: 0
     - rid: 4780115864700321877
       type: {class: Sequence, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -27,7 +59,7 @@ MonoBehaviour:
         comment: 
         children:
         - rid: 4780115864700321878
-        - rid: 4780115864700321879
+        - rid: 1000
     - rid: 4780115864700321878
       type: {class: SetDespawnBehavior, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -37,9 +69,3 @@ MonoBehaviour:
         tree: {fileID: 11400000, guid: d36b131a0d667e948af3663ab31abdfe, type: 2}
         treeParam: 
         triggers: 2
-    - rid: 4780115864700321879
-      type: {class: MoveSelf, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        guid: 14d429e869af4c528d744d483436e3b9
-        graphPosition: {x: 0, y: 0}
-        comment: 
