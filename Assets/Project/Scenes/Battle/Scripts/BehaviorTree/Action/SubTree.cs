@@ -8,7 +8,7 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
     public sealed class SubTree : ActionNode
     {
         [SerializeField] BehaviorTreeAsset tree;
-        [SerializeField, Tooltip("ツリーの代わりの Object パラメータ")] string treeParam;
+        [SerializeField, ShowWhen(nameof(tree), null), Tooltip("ツリーの代わりのパラメータ")] string treeParam;
         [SerializeField] List<TreeParameter> overrides = new();
 
         [NonSerialized] Node root;
@@ -21,20 +21,20 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
 
         public string TreeParam
         {
-            get => treeParam;
+            get => tree ? "" : treeParam;
             set => treeParam = value;
         }
 
         public List<TreeParameter> Overrides => overrides;
 
         public override string Summary =>
-            (!string.IsNullOrEmpty(treeParam) ? "$" + treeParam : tree ? tree.name : "(未設定)") + (overrides.Count > 0 ? $"  ({overrides.Count} override)" : "");
+            (!string.IsNullOrEmpty(TreeParam) ? "$" + TreeParam : tree ? tree.name : "(未設定)") + (overrides.Count > 0 ? $"  ({overrides.Count} override)" : "");
 
         protected override void OnSetup(TreeScope scope)
         {
-            var resolved = ParamObjects.Resolve(scope, treeParam, tree);
-            if (resolved == null && string.IsNullOrEmpty(treeParam)) Debug.LogWarning("[BehaviorTree] SubTree asset is not assigned.");
-            var arguments = string.IsNullOrEmpty(treeParam) ? overrides : ParamObjects.Arguments(scope, treeParam);
+            var resolved = ParamObjects.Resolve(scope, TreeParam, tree);
+            if (resolved == null && string.IsNullOrEmpty(TreeParam)) Debug.LogWarning("[BehaviorTree] SubTree asset is not assigned.");
+            var arguments = string.IsNullOrEmpty(TreeParam) ? overrides : ParamObjects.Arguments(scope, TreeParam);
             root = resolved != null ? resolved.Instantiate(scope, arguments) : null;
         }
 

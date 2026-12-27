@@ -216,7 +216,7 @@ Until / CheckCondition / WaitUntil の `condition` に設定する。
 | フィールド | 説明 |
 |---|---|
 | `tree` | 実行するツリー。未設定なら警告して即 Success。`CommonTreeAsset` か、開いているツリーと同じ種類のツリーだけを指定できる（Common のツリーからは Common だけ） |
-| `treeParam` | ツリーの Object パラメータ名。指定するとその値のツリーを `tree` の代わりに実行する。値が空なら何もせず即 Success（共通の雑魚ツリー `Enemy` の `attack` で使う） |
+| `treeParam` | Tree パラメータの名前。`tree` が空のときだけ使い、その値のツリーを実行する（`tree` を入れると欄は出ない）。値が空なら何もせず即 Success（共通の雑魚ツリー `Enemy` の `attack` で使う） |
 | `overrides` | 子ツリーのパラメータの上書き（`TreeParameter`）。`bindToParent` に親ツリーのパラメータ名を入れると、その値を引き継ぐ |
 
 Build 時に展開されるため、実行時の戻り値は子ツリーのルートと同じ。循環参照は Build 時に例外になる。
