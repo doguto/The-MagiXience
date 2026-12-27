@@ -15,7 +15,22 @@ MonoBehaviour:
   root:
     rid: 4780115864700321873
   detachedNodes: []
-  parameters: []
+  parameters:
+  - name: prefab
+    kind: 4
+    floatValue: 0
+    intValue: 0
+    boolValue: 0
+    vector2Value: {x: 0, y: 0}
+    objectValue: {fileID: 366756060701291069, guid: 425c778c9d712ae4ca0c87e49c2a1513, type: 3}
+    objectType: Project.Scenes.Battle.Scripts.Presenter.Entity.BulletEntityPresenter,
+      Presenter
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    arguments: []
+    bindToParent: 
   references:
     version: 2
     RefIds:
@@ -28,7 +43,7 @@ MonoBehaviour:
         bullet:
           preset: {fileID: 11400000, guid: eaff0870ce95b0b469e6177189793309, type: 2}
           prefab: {fileID: 0}
-          prefabParam: 
+          prefabParam: prefab
           damage: 10
           motion:
             value:
@@ -40,6 +55,7 @@ MonoBehaviour:
           range: 0
           lifetime: 0
           affectedByForce: 1
+          keepOffScreen: 0
           behavior: {fileID: 0}
           overrides: []
           group: 
