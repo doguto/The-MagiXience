@@ -68,8 +68,6 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
 
             var values = new VisualElement();
             root.Add(values);
-            var prefabParam = Field(prefabParamProp);
-            root.Add(prefabParam);
 
             void Rebuild()
             {
@@ -78,15 +76,8 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
                 var presetSo = preset != null ? new SerializedObject(preset) : null;
                 values.Clear();
                 foreach (var name in PresetFields) values.Add(Field(presetSo != null ? presetSo.FindProperty(name) : bullet.FindPropertyRelative(name)));
+                if (preset == null) values.Add(Field(prefabParamProp));
                 values.SetEnabled(preset == null);
-                RefreshPrefabParam();
-            }
-
-            // Preset と併用しているツリーでは効いているので、値があれば出す
-            void RefreshPrefabParam()
-            {
-                var visible = presetProp.objectReferenceValue == null || !string.IsNullOrEmpty(prefabParamProp.stringValue);
-                prefabParam.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
             }
 
             void Select(BulletPreset next)
@@ -97,12 +88,13 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
                     var from = new SerializedObject(current);
                     foreach (var name in PresetFields) bullet.FindPropertyRelative(name).boxedValue = from.FindProperty(name).boxedValue;
                 }
+                // Preset の Prefab より優先されるので、見えないまま残さない
+                if (next != null) prefabParamProp.stringValue = "";
                 presetProp.objectReferenceValue = next;
                 so.ApplyModifiedProperties();
             }
 
             root.TrackPropertyValue(presetProp, _ => Rebuild());
-            prefabParam.TrackPropertyValue(prefabParamProp, _ => RefreshPrefabParam());
             Rebuild();
             return root;
         }
