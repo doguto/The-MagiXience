@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1086a0e0fb4aa04cac20f88c0314481, type: 3}
+  m_Name: S7_Bomb
+  m_EditorClassIdentifier: 
+  root:
+    rid: 78023114474651748
+  detachedNodes: []
+  parameters: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 78023114474651748
+      type: {class: Loop, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 5b63cdea27b04297b2c8fe42d5c332ee
+        graphPosition: {x: -120, y: 124}
+        comment: 
+        child:
+          rid: 78023114474651749
+        count:
+          value: 0
+          param: 
+        indexParam: 
+    - rid: 78023114474651749
+      type: {class: Sequence, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 14364eaf439e48c6bb388e19ba8a3c7b
+        graphPosition: {x: -120, y: 294}
+        comment: 
+        children:
+        - rid: 78023114474651750
+        - rid: 78023114474651751
+        - rid: 78023114474651752
+    - rid: 78023114474651750
+      type: {class: WaitUntil, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 94c5a1bd554d4705af66d1d0c7eaf9c8
+        graphPosition: {x: -428, y: 446}
+        comment: 
+        condition:
+          rid: 78023114474651753
+    - rid: 78023114474651751
+      type: {class: SpriteBomb, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: ca32de4f08644f538ab77ff820365cb2
+        graphPosition: {x: -148, y: 446}
+        comment: 
+        prefab: {fileID: 2186398043771807571, guid: ee71a5694f20d9f47869bf711aed22e2, type: 3}
+        radius:
+          value: 3
+          param: 
+        warningFrames:
+          value: 35
+          param: 
+        bodyFrames:
+          value: 18
+          param: 
+    - rid: 78023114474651752
+      type: {class: Wait, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 5f12a5660d0c432498b0d4afb565ce8b
+        graphPosition: {x: 188, y: 446}
+        comment: "\u4E88\u544A 35f + \u7206\u767A 18f + \u6B21\u306E\u30DC\u30E0\u307E\u3067
+          81f"
+        frames:
+          value: 134
+          param: 
+    - rid: 78023114474651753
+      type: {class: PlayerInRange, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        distance:
+          value: 3
+          param: 

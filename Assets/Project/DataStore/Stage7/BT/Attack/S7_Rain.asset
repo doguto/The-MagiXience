@@ -201,19 +201,27 @@ MonoBehaviour:
           prefab: {fileID: 5075263436617102510, guid: 002eaa0ec2cae9d4880b0a55abe8b4bb, type: 3}
           prefabParam: 
           damage: 5
-          motion:
-            value:
-              source: 1
-              preset: {fileID: 0}
-              steps:
-              - rid: 78023114474651738
-            param: 
           range: 0
           lifetime: 600
           affectedByForce: 1
           keepOffScreen: 0
-          behavior: {fileID: 0}
-          overrides: []
+          tree: {fileID: 11400000, guid: 2a90749bff89aa14aa2e68469ef00365, type: 2}
+          overrides:
+          - name: motion
+            kind: 5
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 1
+              preset: {fileID: 0}
+              steps:
+              - rid: 78023114474651760
+            arguments: []
+            bindToParent: 
           group: 
         direction:
           rid: 78023114474651746
@@ -234,11 +242,6 @@ MonoBehaviour:
     - rid: 78023114474651737
       type: {class: InheritRotation, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data: 
-    - rid: 78023114474651738
-      type: {class: VelocityMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
-      data:
-        velocity: {x: -3, y: 0, z: 0}
-        duration: 0
     - rid: 78023114474651742
       type: {class: Repeat, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -292,3 +295,8 @@ MonoBehaviour:
         angle:
           value: 180
           param: aim
+    - rid: 78023114474651760
+      type: {class: VelocityMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
+      data:
+        velocity: {x: -3, y: 0, z: 0}
+        duration: 0
