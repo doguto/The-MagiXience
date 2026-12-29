@@ -1,0 +1,231 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1086a0e0fb4aa04cac20f88c0314481, type: 3}
+  m_Name: S6_Firework
+  m_EditorClassIdentifier: 
+  root:
+    rid: 4780116476824911964
+  detachedNodes: []
+  parameters:
+  - name: wayCount
+    kind: 1
+    floatValue: 0
+    intValue: 4
+    boolValue: 0
+    vector2Value: {x: 0, y: 0}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    arguments: []
+    bindToParent: 
+  - name: spreadAngle
+    kind: 0
+    floatValue: 14
+    intValue: 0
+    boolValue: 0
+    vector2Value: {x: 0, y: 0}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    arguments: []
+    bindToParent: 
+  - name: distance
+    kind: 0
+    floatValue: 11.25
+    intValue: 0
+    boolValue: 0
+    vector2Value: {x: 0, y: 0}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    arguments: []
+    bindToParent: 
+  - name: initialSpeed
+    kind: 0
+    floatValue: 15
+    intValue: 0
+    boolValue: 0
+    vector2Value: {x: 0, y: 0}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    arguments: []
+    bindToParent: 
+  - name: duration
+    kind: 0
+    floatValue: 1.5
+    intValue: 0
+    boolValue: 0
+    vector2Value: {x: 0, y: 0}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    arguments: []
+    bindToParent: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 4780116476824911964
+      type: {class: NWayShot, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 62459579b19042ef8144074ea8152d17
+        graphPosition: {x: -179, y: 125}
+        comment: 
+        bullet:
+          preset: {fileID: 11400000, guid: 551e6e222c81ce444b145961bc3e29d7, type: 2}
+          prefab: {fileID: 0}
+          prefabParam: 
+          damage: 10
+          range: 0
+          lifetime: 0
+          affectedByForce: 1
+          keepOffScreen: 0
+          tree: {fileID: 11400000, guid: 1a400b1e1b4631040be3ea399b3588fa, type: 2}
+          overrides:
+          - name: motion
+            kind: 5
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 1
+              preset: {fileID: 0}
+              steps:
+              - rid: 4780116476824912041
+            arguments: []
+            bindToParent: 
+          - name: burst
+            kind: 6
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 11400000, guid: 9540d5aca1f043e438f39b4c8742ab21, type: 2}
+            objectType: Project.Scenes.Battle.Scripts.BehaviorTree.CommonTreeAsset,
+              Presenter
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            arguments:
+            - rid: 4780116476824911966
+            - rid: 4780116476824911967
+            - rid: 4780116476824911968
+            bindToParent: 
+          group: 
+        direction:
+          rid: 4780116476824911969
+        rotation:
+          rid: 4780116476824911970
+        muzzleOffset: {x: 0, y: 0}
+        se: 0
+        pattern:
+          wayCount:
+            value: 4
+            param: wayCount
+          spreadAngle:
+            value: 14
+            param: spreadAngle
+          radius: 0
+          startDelayFrames: 0
+          rotationOffset: 0
+    - rid: 4780116476824911966
+      type: {class: TreeParameter, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        name: count
+        kind: 1
+        floatValue: 0
+        intValue: 12
+        boolValue: 0
+        vector2Value: {x: 0, y: 0}
+        objectValue: {fileID: 0}
+        objectType: 
+        motionValue:
+          source: 0
+          preset: {fileID: 0}
+          steps: []
+        arguments: []
+        bindToParent: 
+    - rid: 4780116476824911967
+      type: {class: TreeParameter, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        name: spread
+        kind: 0
+        floatValue: 30
+        intValue: 0
+        boolValue: 0
+        vector2Value: {x: 0, y: 0}
+        objectValue: {fileID: 0}
+        objectType: 
+        motionValue:
+          source: 0
+          preset: {fileID: 0}
+          steps: []
+        arguments: []
+        bindToParent: 
+    - rid: 4780116476824911968
+      type: {class: TreeParameter, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        name: burstBulletPrefab
+        kind: 4
+        floatValue: 0
+        intValue: 0
+        boolValue: 0
+        vector2Value: {x: 0, y: 0}
+        objectValue: {fileID: -4487681364143076941, guid: 2febafda657b4234a926bc29467a95ec, type: 3}
+        objectType: Project.Scenes.Battle.Scripts.Presenter.Entity.BulletEntityPresenter,
+          Presenter
+        motionValue:
+          source: 0
+          preset: {fileID: 0}
+          steps: []
+        arguments: []
+        bindToParent: 
+    - rid: 4780116476824911969
+      type: {class: FixedDirection, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        angle:
+          value: 180
+          param: 
+    - rid: 4780116476824911970
+      type: {class: InheritRotation, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data: 
+    - rid: 4780116476824912041
+      type: {class: GlideMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
+      data:
+        distance:
+          value: 11.25
+          param: distance
+        initialSpeed:
+          value: 15
+          param: initialSpeed
+        duration:
+          value: 1.5
+          param: duration
