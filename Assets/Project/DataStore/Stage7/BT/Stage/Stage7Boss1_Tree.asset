@@ -44,6 +44,9 @@ MonoBehaviour:
         - rid: 78023114474651722
         - rid: 78023114474651725
         - rid: 78023114474651727
+        - rid: 78023114474651754
+        - rid: 78023114474651755
+        - rid: 78023114474651756
     - rid: 78022819618750550
       type: {class: Until, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -121,6 +124,46 @@ MonoBehaviour:
       data:
         value: 0
     - rid: 78023114474651747
+      type: {class: Constant, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        value: 0
+    - rid: 78023114474651754
+      type: {class: Until, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: aa2d6067a633476bae38bb5688108f04
+        graphPosition: {x: 860, y: 446}
+        comment: "\u8FD1\u3065\u304F\u3068\u30DC\u30E0"
+        child:
+          rid: 78023114474651757
+        condition:
+          rid: 78023114474651758
+        onChildCompleted: 0
+    - rid: 78023114474651755
+      type: {class: ClearBullets, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: b3252c411105484198a1ee17b2289548
+        graphPosition: {x: 1140, y: 446}
+        comment: 
+        clearEnemies: 0
+    - rid: 78023114474651756
+      type: {class: Wait, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: ca58feae815e44adbde7879037963e1a
+        graphPosition: {x: 1420, y: 446}
+        comment: 
+        frames:
+          value: 60
+          param: 
+    - rid: 78023114474651757
+      type: {class: SubTree, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 1c5c6fd0d2a248b29e5dba6f8640ffd7
+        graphPosition: {x: 860, y: 616}
+        comment: 
+        tree: {fileID: 11400000, guid: 7dbf7281c14bf684d8c135c99586d3fb, type: 2}
+        treeParam: 
+        overrides: []
+    - rid: 78023114474651758
       type: {class: Constant, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         value: 0

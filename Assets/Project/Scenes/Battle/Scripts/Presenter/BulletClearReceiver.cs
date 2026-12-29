@@ -6,7 +6,7 @@ using Project.Scenes.Battle.Scripts.View;
 namespace Project.Scenes.Battle.Scripts.Presenter
 {
     // 弾・警告線・ビーム、または敵を一括で消す。
-    // ビームの予告線・本体は敵として数えないため EnemyEntityPresenter を持たず、ここで個別に破壊する
+    // ビームの予告線・本体とボムは敵として数えないため EnemyEntityPresenter を持たず、ここで個別に破壊する
     public class BulletClearReceiver : MonoBehaviour
     {
         BulletSystem bullets;
@@ -34,7 +34,13 @@ namespace Project.Scenes.Battle.Scripts.Presenter
                 Destroy(beam.gameObject);
             }
 
-            Debug.Log($"[BulletClearReceiver] Cleared {warningLines.Length} warning lines and {beams.Length} beams.", this);
+            var bombs = FindObjectsByType<SpriteBombPresenter>(FindObjectsSortMode.None);
+            foreach (var bomb in bombs)
+            {
+                Destroy(bomb.gameObject);
+            }
+
+            Debug.Log($"[BulletClearReceiver] Cleared {warningLines.Length} warning lines, {beams.Length} beams and {bombs.Length} bombs.", this);
         }
 
         public void ClearAllEnemies()
