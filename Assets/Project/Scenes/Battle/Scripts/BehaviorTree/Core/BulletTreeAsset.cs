@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Project.Scenes.Battle.Scripts.BehaviorTree
 {
-    // 弾を動かすツリー。Self は BulletAgent。撃つ側から渡された移動は MoveSelf で実行する
+    // 弾を動かすツリー。Self は BulletAgent。移動などの値は、撃つ側がパラメータに渡す
     [CreateAssetMenu(fileName = "BulletTree", menuName = "Battle/Behavior Tree/Bullet")]
     public sealed class BulletTreeAsset : BehaviorTreeAsset
     {

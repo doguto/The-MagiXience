@@ -20,10 +20,10 @@ namespace Project.Scenes.Battle.Scripts.Runtime
         public int LifetimeFrames;
         // 出現してから動き出すまでのフレーム数
         public int StartDelayFrames;
-        public IReadOnlyList<MotionStep> Motion;
-        // 弾を動かすツリー。未指定なら Motion を実行するだけ
+        // 弾を動かすツリー。移動をコードで計算する弾は、代わりに Motion だけを渡す
         public BulletTreeAsset Tree;
         public IReadOnlyList<TreeParameter> Overrides;
+        public IReadOnlyList<MotionStep> Motion;
         // 撃った敵・弾 (合図の宛先「自分が出したもの」の判定に使う)
         public IAgent Owner;
         public string Group;

@@ -109,7 +109,10 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
             lastArraySize = array.arraySize;
             for (var i = 0; i < array.arraySize; i++)
             {
-                list.Add(CreateRow(array.GetArrayElementAtIndex(i), i));
+                var parameter = array.GetArrayElementAtIndex(i);
+                list.Add(CreateRow(parameter, i));
+                if ((TreeParameterKind)parameter.FindPropertyRelative("kind").enumValueIndex == TreeParameterKind.Tree)
+                    list.Add(SubTreeOverridesField.CreateArguments(parameter, () => changed.OnNext(Unit.Default)));
             }
 
             if (array.arraySize == 0)
@@ -150,21 +153,22 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
             nameField.RegisterValueChangedCallback(e => RenameParameter(index, e.previousValue, e.newValue));
             row.Add(nameField);
 
-            var objectType = ParameterUtility.ObjectTypeOf(parameter);
-            var kindLabel = new Label(kind == TreeParameterKind.Object && objectType != null ? objectType.Name : ParameterUtility.KindLabel(kind));
+            var objectType = kind == TreeParameterKind.Tree ? ParameterUtility.TreeTypeOf(parameter) : ParameterUtility.ObjectTypeOf(parameter);
+            var kindLabel = new Label(kind is TreeParameterKind.Object or TreeParameterKind.Tree && objectType != null ? objectType.Name : ParameterUtility.KindLabel(kind));
             kindLabel.AddToClassList("bt-params__kind");
             row.Add(kindLabel);
-            if (kind == TreeParameterKind.Object)
+            if (kind is TreeParameterKind.Object or TreeParameterKind.Tree)
             {
                 var typeButton = new Button { text = "▾", tooltip = "入れられるアセットの型" };
                 typeButton.AddToClassList("bt-value__menu");
-                typeButton.clicked += () => AssetPicker.Show(typeButton.worldBound, "型", TypeEntries(), e => SetObjectType(index, e.Value as Type));
+                var entries = kind == TreeParameterKind.Tree ? TreeTypeEntries() : TypeEntries();
+                typeButton.clicked += () => AssetPicker.Show(typeButton.worldBound, "型", entries, e => SetObjectType(index, e.Value as Type));
                 row.Add(typeButton);
             }
 
             var valueProp = parameter.FindPropertyRelative(ParameterUtility.ValuePropertyName(kind));
             VisualElement valueField;
-            if (kind == TreeParameterKind.Object)
+            if (kind is TreeParameterKind.Object or TreeParameterKind.Tree)
             {
                 valueField = AssetPicker.ObjectField(valueProp, objectType);
             }
@@ -243,7 +247,7 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
         {
             var entries = new List<PickerEntry> { new() { Name = "任意 (Object)", Value = null }, new() { Name = "Prefab (GameObject)", Value = typeof(GameObject) } };
             entries.AddRange(TypeCache.GetTypesDerivedFrom<ScriptableObject>()
-                .Where(t => (t.Namespace ?? "").StartsWith("Project") && !t.IsGenericType)
+                .Where(t => (t.Namespace ?? "").StartsWith("Project") && !t.IsGenericType && !typeof(BehaviorTreeAsset).IsAssignableFrom(t))
                 .OrderBy(t => t.Name)
                 .Select(t => new PickerEntry { Group = "ScriptableObject", Name = t.Name, Value = t }));
             entries.AddRange(TypeCache.GetTypesDerivedFrom<MonoBehaviour>()
@@ -252,6 +256,12 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
                 .Select(t => new PickerEntry { Group = "Prefab のコンポーネント", Name = t.Name, Value = t }));
             return entries;
         }
+
+        // ツリーは引数と一緒に渡すため Tree パラメータだけで受ける
+        static List<PickerEntry> TreeTypeEntries() =>
+            new[] { typeof(BehaviorTreeAsset) }.Concat(TypeCache.GetTypesDerivedFrom<BehaviorTreeAsset>().Where(t => !t.IsAbstract).OrderBy(t => t.Name))
+                .Select(t => new PickerEntry { Name = t == typeof(BehaviorTreeAsset) ? "任意のツリー" : t.Name, Value = t })
+                .ToList();
 
         void SetObjectType(int index, Type type)
         {

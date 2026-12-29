@@ -28,6 +28,7 @@ MonoBehaviour:
       source: 0
       preset: {fileID: 0}
       steps: []
+    arguments: []
     bindToParent: 
   references:
     version: 2
@@ -83,17 +84,26 @@ MonoBehaviour:
           prefab: {fileID: 0}
           prefabParam: 
           damage: 10
-          motion:
-            value:
-              source: 0
-              preset: {fileID: 11400000, guid: 39cd96a6296c152499470d45228c9348, type: 2}
-              steps: []
-            param: 
           range: 0
           lifetime: 0
           affectedByForce: 1
-          behavior: {fileID: 0}
-          overrides: []
+          keepOffScreen: 0
+          tree: {fileID: 11400000, guid: 2a90749bff89aa14aa2e68469ef00365, type: 2}
+          overrides:
+          - name: motion
+            kind: 5
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 11400000, guid: 39cd96a6296c152499470d45228c9348, type: 2}
+              steps: []
+            arguments: []
+            bindToParent: 
           group: 
         direction:
           rid: 4780115886293123167
@@ -122,17 +132,26 @@ MonoBehaviour:
           prefab: {fileID: 0}
           prefabParam: 
           damage: 10
-          motion:
-            value:
-              source: 0
-              preset: {fileID: 11400000, guid: 39cd96a6296c152499470d45228c9348, type: 2}
-              steps: []
-            param: 
           range: 0
           lifetime: 0
           affectedByForce: 1
-          behavior: {fileID: 0}
-          overrides: []
+          keepOffScreen: 0
+          tree: {fileID: 11400000, guid: 2a90749bff89aa14aa2e68469ef00365, type: 2}
+          overrides:
+          - name: motion
+            kind: 5
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 11400000, guid: 39cd96a6296c152499470d45228c9348, type: 2}
+              steps: []
+            arguments: []
+            bindToParent: 
           group: 
         direction:
           rid: 4780115886293123169
@@ -231,6 +250,15 @@ MonoBehaviour:
             rid: 8540149000000000003
         until:
           rid: -2
+    - rid: 4780116420209934418
+      type: {class: ReflectMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
+      data:
+        speed: 2
+        maxReflections: 1
+        reflectTop: 1
+        reflectBottom: 1
+        reflectLeft: 0
+        reflectRight: 0
     - rid: 8540147884261900697
       type: {class: Sequence, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -315,18 +343,27 @@ MonoBehaviour:
           prefab: {fileID: 0}
           prefabParam: 
           damage: 10
-          motion:
-            value:
-              source: 1
-              preset: {fileID: 0}
-              steps:
-              - rid: 8540150000000000016
-            param: 
           range: 0
           lifetime: 0
           affectedByForce: 1
-          behavior: {fileID: 0}
-          overrides: []
+          keepOffScreen: 0
+          tree: {fileID: 11400000, guid: 2a90749bff89aa14aa2e68469ef00365, type: 2}
+          overrides:
+          - name: motion
+            kind: 5
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 1
+              preset: {fileID: 0}
+              steps:
+              - rid: 4780116420209934418
+            arguments: []
+            bindToParent: 
           group: 
         direction:
           rid: 8540147884261900758
@@ -585,6 +622,7 @@ MonoBehaviour:
               source: 0
               preset: {fileID: 0}
               steps: []
+            arguments: []
             bindToParent: 
           - name: motion
             kind: 5
@@ -598,9 +636,10 @@ MonoBehaviour:
               source: 0
               preset: {fileID: 11400000, guid: 533680e0f7225d54da49fc9546631f12, type: 2}
               steps: []
+            arguments: []
             bindToParent: 
           - name: attack
-            kind: 4
+            kind: 6
             floatValue: 0
             intValue: 0
             boolValue: 0
@@ -611,6 +650,7 @@ MonoBehaviour:
               source: 0
               preset: {fileID: 0}
               steps: []
+            arguments: []
             bindToParent: 
     - rid: 8540149000000000007
       type: {class: Spawn, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
@@ -634,6 +674,7 @@ MonoBehaviour:
               source: 0
               preset: {fileID: 0}
               steps: []
+            arguments: []
             bindToParent: 
           - name: motion
             kind: 5
@@ -647,9 +688,10 @@ MonoBehaviour:
               source: 0
               preset: {fileID: 11400000, guid: 533680e0f7225d54da49fc9546631f12, type: 2}
               steps: []
+            arguments: []
             bindToParent: 
           - name: attack
-            kind: 4
+            kind: 6
             floatValue: 0
             intValue: 0
             boolValue: 0
@@ -660,6 +702,7 @@ MonoBehaviour:
               source: 0
               preset: {fileID: 0}
               steps: []
+            arguments: []
             bindToParent: 
     - rid: 8540149000000000012
       type: {class: ClearBullets, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
@@ -705,6 +748,7 @@ MonoBehaviour:
               source: 0
               preset: {fileID: 0}
               steps: []
+            arguments: []
             bindToParent: 
           - name: motion
             kind: 5
@@ -718,9 +762,10 @@ MonoBehaviour:
               source: 0
               preset: {fileID: 11400000, guid: 533680e0f7225d54da49fc9546631f12, type: 2}
               steps: []
+            arguments: []
             bindToParent: 
           - name: attack
-            kind: 4
+            kind: 6
             floatValue: 0
             intValue: 0
             boolValue: 0
@@ -731,6 +776,7 @@ MonoBehaviour:
               source: 0
               preset: {fileID: 0}
               steps: []
+            arguments: []
             bindToParent: 
     - rid: 8540149000000000023
       type: {class: Sequence, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
@@ -778,17 +824,26 @@ MonoBehaviour:
           prefab: {fileID: 0}
           prefabParam: 
           damage: 10
-          motion:
-            value:
-              source: 0
-              preset: {fileID: 11400000, guid: 4dfafa0c23ec53143b5e50d4692b9fef, type: 2}
-              steps: []
-            param: 
           range: 0
           lifetime: 0
           affectedByForce: 1
-          behavior: {fileID: 0}
-          overrides: []
+          keepOffScreen: 0
+          tree: {fileID: 11400000, guid: 2a90749bff89aa14aa2e68469ef00365, type: 2}
+          overrides:
+          - name: motion
+            kind: 5
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 11400000, guid: 4dfafa0c23ec53143b5e50d4692b9fef, type: 2}
+              steps: []
+            arguments: []
+            bindToParent: 
           group: 
         direction:
           rid: 8540149000000000028
@@ -850,17 +905,26 @@ MonoBehaviour:
           prefab: {fileID: 0}
           prefabParam: 
           damage: 10
-          motion:
-            value:
-              source: 0
-              preset: {fileID: 11400000, guid: 00672ee08b2171043b7545424d75d8d0, type: 2}
-              steps: []
-            param: 
           range: 0
           lifetime: 0
           affectedByForce: 1
-          behavior: {fileID: 0}
-          overrides: []
+          keepOffScreen: 0
+          tree: {fileID: 11400000, guid: 2a90749bff89aa14aa2e68469ef00365, type: 2}
+          overrides:
+          - name: motion
+            kind: 5
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 11400000, guid: 00672ee08b2171043b7545424d75d8d0, type: 2}
+              steps: []
+            arguments: []
+            bindToParent: 
           group: 
         direction:
           rid: 8540149000000000033
@@ -937,17 +1001,26 @@ MonoBehaviour:
           prefab: {fileID: 0}
           prefabParam: 
           damage: 10
-          motion:
-            value:
-              source: 0
-              preset: {fileID: 11400000, guid: 4dfafa0c23ec53143b5e50d4692b9fef, type: 2}
-              steps: []
-            param: 
           range: 0
           lifetime: 0
           affectedByForce: 1
-          behavior: {fileID: 0}
-          overrides: []
+          keepOffScreen: 0
+          tree: {fileID: 11400000, guid: 2a90749bff89aa14aa2e68469ef00365, type: 2}
+          overrides:
+          - name: motion
+            kind: 5
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 11400000, guid: 4dfafa0c23ec53143b5e50d4692b9fef, type: 2}
+              steps: []
+            arguments: []
+            bindToParent: 
           group: 
         direction:
           rid: 8540149000000000058
@@ -1009,17 +1082,26 @@ MonoBehaviour:
           prefab: {fileID: 0}
           prefabParam: 
           damage: 10
-          motion:
-            value:
-              source: 0
-              preset: {fileID: 11400000, guid: 00672ee08b2171043b7545424d75d8d0, type: 2}
-              steps: []
-            param: 
           range: 0
           lifetime: 0
           affectedByForce: 1
-          behavior: {fileID: 0}
-          overrides: []
+          keepOffScreen: 0
+          tree: {fileID: 11400000, guid: 2a90749bff89aa14aa2e68469ef00365, type: 2}
+          overrides:
+          - name: motion
+            kind: 5
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 11400000, guid: 00672ee08b2171043b7545424d75d8d0, type: 2}
+              steps: []
+            arguments: []
+            bindToParent: 
           group: 
         direction:
           rid: 8540149000000000063
@@ -1112,17 +1194,26 @@ MonoBehaviour:
           prefab: {fileID: 0}
           prefabParam: 
           damage: 10
-          motion:
-            value:
-              source: 0
-              preset: {fileID: 11400000, guid: 39cd96a6296c152499470d45228c9348, type: 2}
-              steps: []
-            param: 
           range: 0
           lifetime: 0
           affectedByForce: 1
-          behavior: {fileID: 0}
-          overrides: []
+          keepOffScreen: 0
+          tree: {fileID: 11400000, guid: 2a90749bff89aa14aa2e68469ef00365, type: 2}
+          overrides:
+          - name: motion
+            kind: 5
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 11400000, guid: 39cd96a6296c152499470d45228c9348, type: 2}
+              steps: []
+            arguments: []
+            bindToParent: 
           group: 
         direction:
           rid: 8540149000000000080
@@ -1160,17 +1251,26 @@ MonoBehaviour:
           prefab: {fileID: 0}
           prefabParam: 
           damage: 10
-          motion:
-            value:
-              source: 0
-              preset: {fileID: 11400000, guid: 39cd96a6296c152499470d45228c9348, type: 2}
-              steps: []
-            param: 
           range: 0
           lifetime: 0
           affectedByForce: 1
-          behavior: {fileID: 0}
-          overrides: []
+          keepOffScreen: 0
+          tree: {fileID: 11400000, guid: 2a90749bff89aa14aa2e68469ef00365, type: 2}
+          overrides:
+          - name: motion
+            kind: 5
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 11400000, guid: 39cd96a6296c152499470d45228c9348, type: 2}
+              steps: []
+            arguments: []
+            bindToParent: 
           group: 
         direction:
           rid: 8540149000000000084
@@ -1208,17 +1308,26 @@ MonoBehaviour:
           prefab: {fileID: 0}
           prefabParam: 
           damage: 10
-          motion:
-            value:
-              source: 0
-              preset: {fileID: 11400000, guid: 39cd96a6296c152499470d45228c9348, type: 2}
-              steps: []
-            param: 
           range: 0
           lifetime: 0
           affectedByForce: 1
-          behavior: {fileID: 0}
-          overrides: []
+          keepOffScreen: 0
+          tree: {fileID: 11400000, guid: 2a90749bff89aa14aa2e68469ef00365, type: 2}
+          overrides:
+          - name: motion
+            kind: 5
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 11400000, guid: 39cd96a6296c152499470d45228c9348, type: 2}
+              steps: []
+            arguments: []
+            bindToParent: 
           group: 
         direction:
           rid: 8540149000000000092
@@ -1256,17 +1365,26 @@ MonoBehaviour:
           prefab: {fileID: 0}
           prefabParam: 
           damage: 10
-          motion:
-            value:
-              source: 0
-              preset: {fileID: 11400000, guid: 39cd96a6296c152499470d45228c9348, type: 2}
-              steps: []
-            param: 
           range: 0
           lifetime: 0
           affectedByForce: 1
-          behavior: {fileID: 0}
-          overrides: []
+          keepOffScreen: 0
+          tree: {fileID: 11400000, guid: 2a90749bff89aa14aa2e68469ef00365, type: 2}
+          overrides:
+          - name: motion
+            kind: 5
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 11400000, guid: 39cd96a6296c152499470d45228c9348, type: 2}
+              steps: []
+            arguments: []
+            bindToParent: 
           group: 
         direction:
           rid: 8540149000000000096
@@ -1341,6 +1459,7 @@ MonoBehaviour:
               source: 0
               preset: {fileID: 0}
               steps: []
+            arguments: []
             bindToParent: 
           - name: motion
             kind: 5
@@ -1354,9 +1473,10 @@ MonoBehaviour:
               source: 1
               preset: {fileID: 0}
               steps: []
+            arguments: []
             bindToParent: 
           - name: attack
-            kind: 4
+            kind: 6
             floatValue: 0
             intValue: 0
             boolValue: 0
@@ -1367,6 +1487,7 @@ MonoBehaviour:
               source: 0
               preset: {fileID: 0}
               steps: []
+            arguments: []
             bindToParent: 
     - rid: 8540149000000000101
       type: {class: ClearBullets, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
@@ -1415,17 +1536,26 @@ MonoBehaviour:
           prefab: {fileID: 0}
           prefabParam: 
           damage: 10
-          motion:
-            value:
-              source: 0
-              preset: {fileID: 11400000, guid: 39cd96a6296c152499470d45228c9348, type: 2}
-              steps: []
-            param: 
           range: 0
           lifetime: 0
           affectedByForce: 1
-          behavior: {fileID: 0}
-          overrides: []
+          keepOffScreen: 0
+          tree: {fileID: 11400000, guid: 2a90749bff89aa14aa2e68469ef00365, type: 2}
+          overrides:
+          - name: motion
+            kind: 5
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 11400000, guid: 39cd96a6296c152499470d45228c9348, type: 2}
+              steps: []
+            arguments: []
+            bindToParent: 
           group: 
         direction:
           rid: 8540149000000000112
@@ -1463,17 +1593,26 @@ MonoBehaviour:
           prefab: {fileID: 0}
           prefabParam: 
           damage: 10
-          motion:
-            value:
-              source: 0
-              preset: {fileID: 11400000, guid: 39cd96a6296c152499470d45228c9348, type: 2}
-              steps: []
-            param: 
           range: 0
           lifetime: 0
           affectedByForce: 1
-          behavior: {fileID: 0}
-          overrides: []
+          keepOffScreen: 0
+          tree: {fileID: 11400000, guid: 2a90749bff89aa14aa2e68469ef00365, type: 2}
+          overrides:
+          - name: motion
+            kind: 5
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 11400000, guid: 39cd96a6296c152499470d45228c9348, type: 2}
+              steps: []
+            arguments: []
+            bindToParent: 
           group: 
         direction:
           rid: 8540149000000000116
@@ -1533,6 +1672,7 @@ MonoBehaviour:
               source: 0
               preset: {fileID: 0}
               steps: []
+            arguments: []
             bindToParent: 
           - name: motion
             kind: 5
@@ -1546,9 +1686,10 @@ MonoBehaviour:
               source: 1
               preset: {fileID: 0}
               steps: []
+            arguments: []
             bindToParent: 
           - name: attack
-            kind: 4
+            kind: 6
             floatValue: 0
             intValue: 0
             boolValue: 0
@@ -1559,6 +1700,7 @@ MonoBehaviour:
               source: 0
               preset: {fileID: 0}
               steps: []
+            arguments: []
             bindToParent: 
     - rid: 8540150000000000003
       type: {class: WaitMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
@@ -1807,15 +1949,6 @@ MonoBehaviour:
             m_PostInfinity: 2
             m_RotationOrder: 4
           curvePreset: {fileID: 0}
-    - rid: 8540150000000000016
-      type: {class: ReflectMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
-      data:
-        speed: 2
-        maxReflections: 1
-        reflectTop: 1
-        reflectBottom: 1
-        reflectLeft: 0
-        reflectRight: 0
     - rid: 8540150000000000017
       type: {class: MoveToMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
       data:

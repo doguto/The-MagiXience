@@ -48,7 +48,7 @@ Commons/BT/EnemyFromOwner … Enemy と同じだが position は出した敵か�
 BehaviorTreeAsset (抽象。実体は種類ごとに作る)
   ├─ StageTreeAsset  … Create > Battle > Behavior Tree > Stage   (BattleStageAsset.tree)
   ├─ EnemyTreeAsset  … Create > Battle > Behavior Tree > Enemy   (Spawn.tree / SpawnBoss.tree)
-  ├─ BulletTreeAsset … Create > Battle > Behavior Tree > Bullet  (BulletConfig.behavior)
+  ├─ BulletTreeAsset … Create > Battle > Behavior Tree > Bullet  (BulletConfig.tree)
   └─ CommonTreeAsset … Create > Battle > Behavior Tree > Common  (Attack/ の攻撃、撃破時のツリーなど SubTree で使い回すもの)
   中身: Root: Node / Parameters: $名前 で参照できる値 (SubTree・BulletConfig から上書き可。Spawn では Tree のパラメータが入力欄になる)
 ```
@@ -57,8 +57,8 @@ BehaviorTreeAsset (抽象。実体は種類ごとに作る)
 - **進行**: 道中・会話・ボス戦の順序はすべてステージツリーに書く。Section はリトライ地点。会話中のコマンド（`SpawnBoss` など）は PlayScenario ノードの子の OnCommand で処理する。
 - **ツリーの種類**: 種類ごとに置けるノードと SubTree で参照できるツリーが決まる。SubTree は Common か同じ種類だけ（Common からは Common だけ）。`SetInvincible` / `BossWindCue` は Enemy のツリーにだけ置ける。**攻撃ツリー（`Attack/`）は必ず Common で作る。**
 - **敵**: `Wave` の entries（または `Spawn` ノード）で Prefab と Tree を指定して出す。Spawn の欄は Prefab と Tree だけで、Tree が宣言するパラメータがその下に入力欄として並ぶ。雑魚の Tree は共通ツリー `Commons/BT/Enemy` にし、`position`（出した敵からの相対。ステージから出すならワールド座標）、`motion`（Preset を選ぶか、カスタムでその場で組む）、`attack`（`Attack/` の攻撃ツリー）を入れる。撃破時に何かする敵は Tree を `Commons/BT/BombEnemy` にして `death` も入れる。motion / attack などはドロップダウンから Preset・アセットの名前で選ぶ（Object 型の Parameter は宣言に型を持ち、その型のアセットだけが候補に出る）。位置・向き・グループはツリー側のノード（`Place` / `JoinGroup`）で決めるので、Spawn に欄を足さない。攻撃中に移動を変えるなど、この形に収まらない特殊な敵だけ `Enemy/` に専用ツリーを作る。雑魚 Prefab は `EnemyPool` で使い回される（使い回せない Prefab には `NoEnemyPool` を付ける）。
-- **弾**: `BulletSystem` が弾 1 発ごとにツリーを実行する（自機の弾も同じ）。普通は BT から `NWayShot` などの弾を撃つノード（撃ち方ごとに別ノード）や `BulletBeam` で撃つだけで、弾は `BulletConfig` の移動を組み込みのツリー（MoveSelf だけ）で実行する。途中で動きを変える弾だけ `BulletTreeAsset` を作って `BulletConfig.behavior` に指定する。弾の寿命は `BulletConfig.lifetime`（フレーム、0 で無制限）。
-- **消えるとき**: 敵・弾が消えたときの行動は `SetDespawnBehavior`（理由 `reasons` の既定は撃破 `Defeated`。一括消去 `Cleared` は普通は含めない）。消えるときのツリーは 1 フレームだけ実行されるので、発射や Spawn など即時に終わるものだけを書く。
+- **弾**: `BulletSystem` が弾 1 発ごとにツリーを実行する（自機の弾も同じ）。普通は BT から `NWayShot` などの弾を撃つノード（撃ち方ごとに別ノード）や `BulletBeam` で撃つだけで、弾の `tree` は共通ツリー `Commons/BT/Bullet`（`Move($motion)` だけ）にし、その下に出る `motion` に移動を入れる。途中で動きを変える弾だけ専用の `BulletTreeAsset` を作って `BulletConfig.tree` に指定する。`tree` が空の弾は出ない（移動を自分で計算する `ConvergingRowShot` を除く）。弾の寿命は `BulletConfig.lifetime`（フレーム、0 で無制限）。
+- **消えるとき**: 敵・弾が消えたときの行動は `SetDespawnBehavior`（実行する条件 `triggers` の既定は撃破 `Defeated`。一括消去 `Cleared` は普通は含めない）。消えるときのツリーは 1 フレームだけ実行されるので、発射や Spawn など即時に終わるものだけを書く。
 - **合図**: ツリー間の連絡は `SendSignal`（宛先 Spawned / Group / All）と `Signaled` 条件（`Until` / `If` で受ける）。次のフレームの頭に届き、そのフレームに判定しないと取りこぼす。会話のコマンド（OnCommand）とは別物。
 - **割り込み・フェーズ**: `Until(条件)` で表す。BGM 同期は `BgmSamples`、HP の区切りは `HpSections`、発狂は `HpSections`（`NextPhase`）+ `If($stage ≧ 1)`。
 - **再利用**: 攻撃は `Attack/` の別ツリーにして参照する（コピーしない）。雑魚は `Enemy` の `attack` パラメータ、ボスは `SubTree` で参照する。どちらからも参照できるよう、攻撃ツリーは `CommonTreeAsset` にする。

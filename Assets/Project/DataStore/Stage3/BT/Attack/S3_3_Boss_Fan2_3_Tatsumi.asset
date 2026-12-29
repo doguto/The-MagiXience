@@ -40,17 +40,26 @@ MonoBehaviour:
           prefab: {fileID: 7536877019001159286, guid: 43bfc0a49cd62324498ef9a58c05df82, type: 3}
           prefabParam: 
           damage: 10
-          motion:
-            value:
-              source: 0
-              preset: {fileID: 11400000, guid: d0789b0b139bbc74f87e28c808dfccb2, type: 2}
-              steps: []
-            param: 
           range: 0
           lifetime: 600
           affectedByForce: 1
-          behavior: {fileID: 0}
-          overrides: []
+          keepOffScreen: 0
+          tree: {fileID: 11400000, guid: 2a90749bff89aa14aa2e68469ef00365, type: 2}
+          overrides:
+          - name: motion
+            kind: 5
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 11400000, guid: d0789b0b139bbc74f87e28c808dfccb2, type: 2}
+              steps: []
+            arguments: []
+            bindToParent: 
           group: 
         direction:
           rid: 8540147884263997630

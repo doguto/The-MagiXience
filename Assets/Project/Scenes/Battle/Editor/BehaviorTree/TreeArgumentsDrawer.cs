@@ -91,7 +91,9 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
 
         static VisualElement Row(SerializedObject so, string entryPath, string name, TreeParameterKind kind, System.Type objectType)
         {
+            var wrapper = new VisualElement();
             var row = new VisualElement();
+            wrapper.Add(row);
             row.AddToClassList("bt-value");
             row.AddToClassList(BaseField<int>.alignedFieldUssClassName);
             row.EnableInClassList("bt-value--tall", kind == TreeParameterKind.Motion);
@@ -103,9 +105,16 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
             var entry = so.FindProperty(entryPath);
             var valueProp = entry.FindPropertyRelative(ParameterUtility.ValuePropertyName(kind));
             VisualElement field;
+            VisualElement arguments = null;
             if (kind == TreeParameterKind.Object)
             {
                 field = AssetPicker.ObjectField(valueProp, objectType);
+            }
+            else if (kind == TreeParameterKind.Tree)
+            {
+                field = AssetPicker.ObjectField(valueProp, objectType ?? typeof(BehaviorTreeAsset));
+                arguments = SubTreeOverridesField.CreateArguments(entry, null);
+                wrapper.Add(arguments);
             }
             else
             {
@@ -130,6 +139,7 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
                 var bound = so.FindProperty(entryPath)?.FindPropertyRelative("bindToParent").stringValue ?? "";
                 var isBound = !string.IsNullOrEmpty(bound);
                 field.style.display = isBound ? DisplayStyle.None : DisplayStyle.Flex;
+                if (arguments != null) arguments.style.display = field.style.display;
                 boundLabel.style.display = isBound ? DisplayStyle.Flex : DisplayStyle.None;
                 boundLabel.text = bound;
                 var valid = !isBound || ParameterUtility.Find(so, bound) is { } p && ParameterUtility.Compatible(kind, KindOf(p));
@@ -167,7 +177,7 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
 
             row.TrackPropertyValue(entry, _ => Refresh());
             Refresh();
-            return row;
+            return wrapper;
         }
 
         static TreeParameterKind KindOf(SerializedProperty parameter) => (TreeParameterKind)parameter.FindPropertyRelative("kind").enumValueIndex;

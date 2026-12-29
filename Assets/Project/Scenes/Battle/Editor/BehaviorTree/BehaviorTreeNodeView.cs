@@ -206,6 +206,7 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
                 {
                     SerializedPropertyType.Enum => p.intValue == System.Convert.ToInt32(attr.Value),
                     SerializedPropertyType.Boolean => p.boolValue.Equals(attr.Value),
+                    SerializedPropertyType.ObjectReference => p.objectReferenceValue == attr.Value as UnityEngine.Object,
                     _ => true,
                 };
                 element.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;

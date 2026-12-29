@@ -12,7 +12,21 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
     // SubTree の overrides 欄。呼び出すツリーのパラメータを 1 行ずつ並べ、値を入れたものだけ上書きとして保存する
     public static class SubTreeOverridesField
     {
-        public static VisualElement Create(SerializedProperty overrides, SerializedProperty tree, Action onChanged)
+        // canBind: 呼び出し側にパラメータがない所 (Bullet Lab) では引き継ぎメニューを出さない
+        public static VisualElement Create(SerializedProperty overrides, SerializedProperty tree, Action onChanged, bool canBind = true)
+        {
+            return CreateRows(overrides, tree, onChanged, canBind, true);
+        }
+
+        // Tree パラメータの値 (ツリー) へ渡す引数。親の行の下に字下げして並べる
+        public static VisualElement CreateArguments(SerializedProperty parameter, Action onChanged)
+        {
+            var root = CreateRows(parameter.FindPropertyRelative("arguments"), parameter.FindPropertyRelative("objectValue"), onChanged, false, false);
+            root.style.marginLeft = 16;
+            return root;
+        }
+
+        static VisualElement CreateRows(SerializedProperty overrides, SerializedProperty tree, Action onChanged, bool canBind, bool topLevel)
         {
             var so = overrides.serializedObject;
             var overridesPath = overrides.propertyPath;
@@ -25,7 +39,7 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
             void Rebuild()
             {
                 root.Clear();
-                root.Add(header);
+                if (topLevel) root.Add(header);
                 so.Update();
 
                 var asset = so.FindProperty(treePath)?.objectReferenceValue as BehaviorTreeAsset;
@@ -37,16 +51,22 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
                     {
                         var name = p.FindPropertyRelative("name").stringValue;
                         if (string.IsNullOrEmpty(name) || !names.Add(name)) continue;
-                        root.Add(Row(so, overridesPath, name, (TreeParameterKind)p.FindPropertyRelative("kind").enumValueIndex, p, onChanged));
+                        root.Add(Row(so, overridesPath, name, (TreeParameterKind)p.FindPropertyRelative("kind").enumValueIndex, p, onChanged, canBind));
                     }
                 }
-                if (declared != null && names.Count == 0) root.Add(Note("(このツリーにパラメータはありません)"));
+                if (topLevel && declared != null && names.Count == 0) root.Add(Note("(このツリーにパラメータはありません)"));
+                if (declared != null)
+                {
+                    var tracker = new VisualElement { style = { display = DisplayStyle.None } };
+                    tracker.TrackPropertyValue(declared.FindProperty("parameters"), _ => Rebuild());
+                    root.Add(tracker);
+                }
 
                 var array = so.FindProperty(overridesPath);
                 for (var i = 0; i < array.arraySize; i++)
                 {
-                    var name = array.GetArrayElementAtIndex(i).FindPropertyRelative("name").stringValue;
-                    if (names.Contains(name)) continue;
+                    var name = NameOf(array.GetArrayElementAtIndex(i));
+                    if (name == null || names.Contains(name)) continue;
                     root.Add(StaleRow(so, overridesPath, name, () => { onChanged?.Invoke(); Rebuild(); }));
                 }
                 header.style.display = root.childCount > 1 ? DisplayStyle.Flex : DisplayStyle.None;
@@ -57,9 +77,11 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
             return root;
         }
 
-        static VisualElement Row(SerializedObject so, string overridesPath, string name, TreeParameterKind kind, SerializedProperty defaultParam, Action onChanged)
+        static VisualElement Row(SerializedObject so, string overridesPath, string name, TreeParameterKind kind, SerializedProperty defaultParam, Action onChanged, bool canBind)
         {
+            var wrapper = new VisualElement();
             var row = new VisualElement();
+            wrapper.Add(row);
             row.AddToClassList("bt-value");
             row.AddToClassList(BaseField<int>.alignedFieldUssClassName);
             row.EnableInClassList("bt-value--tall", kind == TreeParameterKind.Motion);
@@ -81,9 +103,14 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
                 onChanged?.Invoke();
             }
 
-            var field = kind == TreeParameterKind.Motion
-                ? CreateMotionField(so, overridesPath, name, defaultParam, onChanged, out show)
-                : CreateValueField(kind, ParameterUtility.ObjectTypeOf(defaultParam), Write, out show);
+            var nested = new VisualElement();
+            wrapper.Add(nested);
+            var field = kind switch
+            {
+                TreeParameterKind.Motion => CreateMotionField(so, overridesPath, name, defaultParam, onChanged, out show),
+                TreeParameterKind.Tree => CreateTreeField(so, overridesPath, name, defaultParam, onChanged, nested, out show),
+                _ => CreateValueField(kind, ParameterUtility.ObjectTypeOf(defaultParam), Write, out show),
+            };
             field.AddToClassList("bt-value__field");
             row.Add(field);
 
@@ -97,7 +124,7 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
 
             var menuButton = new Button { text = "▾", tooltip = "呼び出し側のパラメータを引き継ぐ" };
             menuButton.AddToClassList("bt-value__menu");
-            row.Add(menuButton);
+            if (canBind) row.Add(menuButton);
 
             void Refresh()
             {
@@ -106,7 +133,7 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
                 var bound = entry?.FindPropertyRelative("bindToParent").stringValue ?? "";
                 var isBound = !string.IsNullOrEmpty(bound);
                 var parameter = entry ?? defaultParam;
-                show(kind == TreeParameterKind.Motion ? parameter : parameter.FindPropertyRelative(valueName));
+                show(kind is TreeParameterKind.Motion or TreeParameterKind.Tree ? parameter : parameter.FindPropertyRelative(valueName));
                 field.style.display = isBound ? DisplayStyle.None : DisplayStyle.Flex;
                 boundLabel.style.display = isBound ? DisplayStyle.Flex : DisplayStyle.None;
                 boundLabel.text = bound;
@@ -153,7 +180,44 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
 
             row.TrackPropertyValue(so.FindProperty(overridesPath), _ => Refresh());
             Refresh();
-            return row;
+            return wrapper;
+        }
+
+        // 上書きするまでは既定のツリー名だけを出し、上書きしたらツリーと引数をその場で編集できるようにする
+        static VisualElement CreateTreeField(SerializedObject so, string overridesPath, string name, SerializedProperty defaultParam, Action onChanged,
+            VisualElement nested, out Action<SerializedProperty> show)
+        {
+            var container = new VisualElement();
+            var treeType = ParameterUtility.TreeTypeOf(defaultParam);
+            string shownPath = null;
+            show = parameter =>
+            {
+                var isOverride = parameter.serializedObject == so;
+                var path = isOverride ? parameter.propertyPath : "";
+                if (path == shownPath) return;
+                shownPath = path;
+                container.Clear();
+                nested.Clear();
+                if (isOverride)
+                {
+                    container.Add(AssetPicker.ObjectField(parameter.FindPropertyRelative("objectValue"), treeType, onChanged));
+                    nested.Add(CreateArguments(parameter, onChanged));
+                    return;
+                }
+
+                var row = new VisualElement { style = { flexDirection = FlexDirection.Row } };
+                row.Add(new Label(AssetPicker.Label(defaultParam.FindPropertyRelative("objectValue").objectReferenceValue)) { style = { flexGrow = 1, unityTextAlign = TextAnchor.MiddleLeft } });
+                row.Add(new Button(() =>
+                {
+                    so.Update();
+                    var entry = FindOrAdd(so, overridesPath, name, TreeParameterKind.Tree);
+                    ParameterUtility.CopyParameterValue(defaultParam, entry, TreeParameterKind.Tree);
+                    so.ApplyModifiedProperties();
+                    onChanged?.Invoke();
+                }) { text = "上書き" });
+                container.Add(row);
+            };
+            return container;
         }
 
         // 移動は値が大きいので、上書きしたときだけその場で編集できるようにする
@@ -289,13 +353,16 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
             return label;
         }
 
+        // 引数の配列は [SerializeReference] なので、要素が空のことがある
+        static string NameOf(SerializedProperty element) => element.FindPropertyRelative("name")?.stringValue;
+
         static SerializedProperty Find(SerializedObject so, string overridesPath, string name)
         {
             var array = so.FindProperty(overridesPath);
             for (var i = 0; i < array.arraySize; i++)
             {
                 var e = array.GetArrayElementAtIndex(i);
-                if (e.FindPropertyRelative("name").stringValue == name) return e;
+                if (NameOf(e) == name) return e;
             }
             return null;
         }
@@ -308,6 +375,7 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
                 var array = so.FindProperty(overridesPath);
                 array.arraySize++;
                 entry = array.GetArrayElementAtIndex(array.arraySize - 1);
+                if (entry.propertyType == SerializedPropertyType.ManagedReference) entry.managedReferenceValue = new TreeParameter();
                 entry.FindPropertyRelative("name").stringValue = name;
                 ParameterUtility.ResetValues(entry);
             }
@@ -320,7 +388,7 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
             var array = so.FindProperty(overridesPath);
             for (var i = array.arraySize - 1; i >= 0; i--)
             {
-                if (array.GetArrayElementAtIndex(i).FindPropertyRelative("name").stringValue == name) array.DeleteArrayElementAtIndex(i);
+                if (NameOf(array.GetArrayElementAtIndex(i)) == name) array.DeleteArrayElementAtIndex(i);
             }
         }
     }

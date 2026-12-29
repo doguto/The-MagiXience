@@ -15,11 +15,9 @@ namespace Project.Scenes.Battle.Scripts.Runtime
         // 出た瞬間に弾を出す弾の連鎖が止まらないときの上限
         const int MaxSpawnRounds = 8;
 
-        static readonly MotionStep[] DefaultMotion = { new VelocityMotion() };
-
         readonly List<BulletAgent> bullets = new();
         readonly Stack<BulletAgent> free = new();
-        readonly Stack<MoveSelf> defaultTrees = new();
+        readonly Stack<Move> movers = new();
         readonly List<IBulletForce> forces = new();
 
         public BulletSystem(BattleWorld world) => World = world;
@@ -41,6 +39,11 @@ namespace Project.Scenes.Battle.Scripts.Runtime
                 Debug.LogWarning("[BulletSystem] Bullet prefab is not assigned.");
                 return null;
             }
+            if (spawn.Tree == null && spawn.Motion == null)
+            {
+                Debug.LogWarning($"[BulletSystem] Bullet tree is not assigned: {spawn.Prefab.name}");
+                return null;
+            }
 
             var pool = BulletPool.GetOrCreateSharedPool(spawn.Prefab);
             var presenter = pool.Get();
@@ -52,7 +55,6 @@ namespace Project.Scenes.Battle.Scripts.Runtime
             b.Position = spawn.Position;
             b.PreviousPosition = spawn.Position;
             b.Rotation = rotation;
-            b.Motion = spawn.Motion != null && spawn.Motion.Count > 0 ? spawn.Motion : DefaultMotion;
             b.Direction = spawn.Direction;
             b.AttackTime = spawn.AttackTime;
             b.DelayFrames = Mathf.Max(0, spawn.StartDelayFrames);
@@ -72,7 +74,7 @@ namespace Project.Scenes.Battle.Scripts.Runtime
             b.Context ??= new BattleContext(World, b);
             b.TreeAsset = spawn.Tree;
             b.Overrides = spawn.Overrides;
-            b.Tree = spawn.Tree != null ? World.Trees.Get(spawn.Tree, spawn.Overrides) : TakeDefaultTree();
+            b.Tree = spawn.Tree != null ? World.Trees.Get(spawn.Tree, spawn.Overrides) : TakeMover(spawn.Motion);
             b.TreeFinished = false;
             b.Serial = World.NextSerial();
             b.Owner = spawn.Owner;
@@ -83,13 +85,11 @@ namespace Project.Scenes.Battle.Scripts.Runtime
             return presenter;
         }
 
-        // ツリー未指定の弾は「渡された移動を実行するだけ」のツリーで動かす
-        MoveSelf TakeDefaultTree()
+        Move TakeMover(IReadOnlyList<MotionStep> steps)
         {
-            if (defaultTrees.Count > 0) return defaultTrees.Pop();
-            var tree = new MoveSelf();
-            tree.Setup(null);
-            return tree;
+            var mover = movers.Count > 0 ? movers.Pop() : new Move();
+            mover.SetSteps(steps);
+            return mover;
         }
 
         bool AnyActiveForce()
@@ -233,10 +233,10 @@ namespace Project.Scenes.Battle.Scripts.Runtime
         {
             World.CancelScheduled(b);
             if (b.TreeAsset != null) World.Trees.Return(b.TreeAsset, b.Overrides, b.Tree, b.Context);
-            else if (b.Tree is MoveSelf defaultTree)
+            else if (b.Tree is Move mover)
             {
-                defaultTree.Abort(b.Context);
-                defaultTrees.Push(defaultTree);
+                mover.Abort(b.Context);
+                movers.Push(mover);
             }
             b.Tree = null;
             b.TreeAsset = null;

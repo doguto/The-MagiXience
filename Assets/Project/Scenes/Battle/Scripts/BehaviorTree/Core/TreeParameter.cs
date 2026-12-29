@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using Project.Scenes.Battle.Scripts.Runtime.Motion;
 using UnityEngine;
 
 namespace Project.Scenes.Battle.Scripts.BehaviorTree
@@ -16,6 +18,8 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
         [SerializeField] UnityEngine.Object objectValue;
         [SerializeField] string objectType;
         [SerializeField] MotionValue motionValue = new();
+        // Tree のとき、objectValue のツリーへ渡す引数。入れ子にできるよう参照で持つ
+        [SerializeReference] List<TreeParameter> arguments = new();
         [SerializeField, Tooltip("親ツリーのパラメータ名")]
         string bindToParent;
 
@@ -28,6 +32,7 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
         public UnityEngine.Object ObjectValue => objectValue;
         public string ObjectType => objectType;
         public MotionValue MotionValue => motionValue;
+        public IReadOnlyList<TreeParameter> Arguments => arguments;
         public string BindToParent => bindToParent;
 
         public TreeParameter() { }
@@ -47,6 +52,21 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
         {
             if (string.IsNullOrEmpty(bindToParent) || parentScope == null) return this;
             return parentScope.TryGet(bindToParent, out var p) ? p : this;
+        }
+
+        // 弾のツリーは撃つ側のスコープを引き継がないため、撃つ側のパラメータを参照する値を先に埋めた複製を返す
+        internal TreeParameter Detach(TreeScope scope)
+        {
+            var source = ResolveAgainst(scope);
+            var steps = kind == TreeParameterKind.Motion ? source.motionValue.Steps : null;
+            var bound = MotionStep.Bind(steps, scope);
+            if (source == this && ReferenceEquals(bound, steps)) return this;
+
+            var copy = (TreeParameter)source.MemberwiseClone();
+            copy.name = name;
+            copy.bindToParent = "";
+            if (!ReferenceEquals(bound, steps)) copy.motionValue = new MotionValue(bound);
+            return copy;
         }
     }
 }

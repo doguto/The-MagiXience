@@ -10,8 +10,6 @@ namespace Project.Scenes.Battle.Scripts.Runtime
     {
         BattleWorld World { get; }
         IMotionBody Body { get; }
-        // 撃った側から渡された弾の移動。MoveSelf が実行する
-        IReadOnlyList<MotionStep> Motion { get; }
         // 発射方向。移動によって使う/使わないが異なる。敵には無い (ゼロ)
         Vector2 Direction { get; }
         // 発射時刻で変わる移動 (頂点の揺らぎなど) に渡す時刻。敵は動き出してからの秒数、弾は撃った時点の撃ち手の時刻
@@ -25,6 +23,6 @@ namespace Project.Scenes.Battle.Scripts.Runtime
         string Group { get; }
         SignalInbox Signals { get; }
         void Despawn();
-        void SetDespawnBehavior(BehaviorTreeAsset tree, DespawnReason reasons);
+        void SetDespawnBehavior(BehaviorTreeAsset tree, IReadOnlyList<TreeParameter> arguments, DespawnReason triggers);
     }
 }

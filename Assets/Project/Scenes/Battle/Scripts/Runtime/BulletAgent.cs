@@ -35,7 +35,6 @@ namespace Project.Scenes.Battle.Scripts.Runtime
 
         public BattleWorld World => System.World;
         public IMotionBody Body => this;
-        public IReadOnlyList<MotionStep> Motion { get; internal set; }
         public Vector2 Direction { get; internal set; }
         // 撃った時点の撃ち手の時刻。発射時刻で変わる移動 (頂点の揺らぎなど) と、この弾から撃つ子弾に引き継ぐ
         public float AttackTime { get; internal set; }
@@ -62,8 +61,8 @@ namespace Project.Scenes.Battle.Scripts.Runtime
 
         public void Despawn() => System.MarkDespawn(this, DespawnReason.Despawned);
 
-        public void SetDespawnBehavior(BehaviorTreeAsset tree, DespawnReason reasons) =>
-            DespawnBehavior = new DespawnBehavior { Tree = tree, Reasons = reasons };
+        public void SetDespawnBehavior(BehaviorTreeAsset tree, IReadOnlyList<TreeParameter> arguments, DespawnReason triggers) =>
+            DespawnBehavior = new DespawnBehavior { Tree = tree, Arguments = arguments, Triggers = triggers };
 
         internal void ResetInvincible() => invincible = false;
     }

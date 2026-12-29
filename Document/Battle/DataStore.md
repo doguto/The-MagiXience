@@ -30,8 +30,9 @@ StageData.asset
                                         ├─ prefab / spawnPosition / entrance (MotionValue)
                                         └─ tree ──► Stage{N}/BT/Stage/Stage{N}Boss_Tree.asset
                                                      ├─ SubTree ノード ──► Stage{N}/BT/Attack/*.asset
-                                                     ├─ Move.motion / BulletConfig.motion ──► Stage{N}/BT/Motion/*.asset
-                                                     └─ BulletConfig.preset ──► Stage{N}/BT/Bullet/*.asset (BulletPreset)
+                                                     ├─ Move.motion / BulletConfig.overrides の motion ──► Stage{N}/BT/Motion/*.asset
+                                                     ├─ BulletConfig.preset ──► Stage{N}/BT/Bullet/*.asset (BulletPreset)
+                                                     └─ BulletConfig.tree ──► Commons/BT/Bullet.asset (移動だけの弾の共通ツリー)
 
 BgmData.asset / SeData.asset
  └─ BgmData のループ位置 (サンプル) が BgmSamples 条件の thresholdSamples と、
@@ -108,6 +109,7 @@ BehaviorTree 方式のバトルデータ。仕組みは [BehaviorTree.md](./Beha
 ```text
 Assets/Project/DataStore/Commons/BT/
 ├── Enemy.asset             # 全ステージ共通の雑魚ツリー (EnemyTreeAsset。BehaviorTree.md 5.4)
+├── Bullet.asset            # 移動だけの弾の共通ツリー (BulletTreeAsset)
 └── Bullet/                 # 全ステージ共通の BulletPreset
 
 Assets/Project/DataStore/Stage{N}/BT/
@@ -155,7 +157,7 @@ Addressables には「アドレス = アセットパス」で Default Local Grou
 |---|---|---|
 | `StageTreeAsset` | `Create > Battle > Behavior Tree > Stage` | `Stage/Stage{N}_Tree` |
 | `EnemyTreeAsset` | `Create > Battle > Behavior Tree > Enemy` | `Commons/BT/Enemy`、`Stage/Stage{N}Boss_Tree`、`Enemy/` の専用ツリー |
-| `BulletTreeAsset` | `Create > Battle > Behavior Tree > Bullet` | `BulletConfig.behavior` に指定する弾のツリー |
+| `BulletTreeAsset` | `Create > Battle > Behavior Tree > Bullet` | `BulletConfig.tree` に指定する弾のツリー（`Commons/BT/Bullet` など） |
 | `CommonTreeAsset` | `Create > Battle > Behavior Tree > Common` | `Attack/` の攻撃と撃破時の行動ツリーなど、SubTree / SetDespawnBehavior で使うもの |
 
 種類によって置けるノードと SubTree で参照できるツリーが決まる（[BehaviorTree.md](./BehaviorTree.md) 3.2）。`Attack/` のツリーは敵からも弾からも使えるよう Common で作る。
@@ -181,7 +183,7 @@ Addressables には「アドレス = アセットパス」で Default Local Grou
 
 - 定義: `Assets/Project/Scenes/Battle/Scripts/Runtime/Motion/MotionPreset.cs`（`Create > Battle > Motion Preset`）
 - `[SerializeReference] List<MotionStep> steps` を持つだけ。時間は秒指定。
-- 移動の欄（`Move.motion`、Spawn の `motion` 欄、`BulletConfig.motion`、`LoopMotion` のエントリ、`SpawnBoss.entrance`）で Preset を選んだときに参照する。
+- 移動の欄（`Move.motion`、Spawn の `motion` 欄、弾のツリーの `motion` 欄、`LoopMotion` のエントリ、`SpawnBoss.entrance`）で Preset を選んだときに参照する。
 
 ### BulletPreset（`Bullet/`）
 

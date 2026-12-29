@@ -33,8 +33,6 @@ namespace Project.Scenes.Battle.Scripts.Runtime
         public BossEntityModel BossModel => Model as BossEntityModel;
         public bool IsBoss => Model is BossEntityModel;
         public IMotionBody Body { get; private set; }
-        // 敵の移動はツリーのパラメータで受け取るため、出した側からは渡さない
-        public IReadOnlyList<MotionStep> Motion => null;
         public Vector2 Direction => Vector2.zero;
         public int StartFrame { get; private set; }
         // この敵が動き出してからの秒数。発射時刻で変わる弾 (頂点の揺らぎなど) に使う
@@ -138,8 +136,8 @@ namespace Project.Scenes.Battle.Scripts.Runtime
 
         public void Despawn() => MarkDespawn(DespawnReason.Despawned);
 
-        public void SetDespawnBehavior(BehaviorTreeAsset tree, DespawnReason reasons) =>
-            despawnBehavior = new DespawnBehavior { Tree = tree, Reasons = reasons };
+        public void SetDespawnBehavior(BehaviorTreeAsset tree, IReadOnlyList<TreeParameter> arguments, DespawnReason triggers) =>
+            despawnBehavior = new DespawnBehavior { Tree = tree, Arguments = arguments, Triggers = triggers };
 
         // 撃破は物理演算の中 (Step の外) で起きるため、印を付けるだけにして BattleWorld が Step の中で片付ける
         void MarkDespawn(DespawnReason reason)

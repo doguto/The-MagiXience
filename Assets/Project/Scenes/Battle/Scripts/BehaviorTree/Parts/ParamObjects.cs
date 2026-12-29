@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Project.Scenes.Battle.Scripts.BehaviorTree
@@ -12,5 +13,8 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
             Debug.LogWarning($"[BehaviorTree] パラメータ '{param}' が見つかりません");
             return fallback;
         }
+
+        public static IReadOnlyList<TreeParameter> Arguments(TreeScope scope, string param) =>
+            !string.IsNullOrEmpty(param) && scope != null && scope.TryGet(param, out var p) ? p.Arguments : null;
     }
 }

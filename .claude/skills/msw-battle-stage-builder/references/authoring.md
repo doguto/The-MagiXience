@@ -8,7 +8,7 @@
 | `StageTreeAsset`（ステージツリー） | `Battle/Behavior Tree/Stage` | `DataStore/Stage{N}/BT/Stage/Stage{N}_Tree.asset` |
 | `EnemyTreeAsset`（敵・ボスが実行するツリー） | `Battle/Behavior Tree/Enemy` | `DataStore/Stage{N}/BT/Stage/Stage{N}Boss_Tree.asset`（ボス）、`DataStore/Stage{N}/BT/Enemy`（共通ツリーに収まらない敵の専用ツリー） |
 | `CommonTreeAsset`（SubTree で使い回すツリー） | `Battle/Behavior Tree/Common` | `DataStore/Stage{N}/BT/Attack`（攻撃。**攻撃ツリーは必ず Common**）、撃破時のツリー（`Enemy/` の `*_Death` など） |
-| `BulletTreeAsset`（弾が実行するツリー） | `Battle/Behavior Tree/Bullet` | 弾に途中で動きを変えさせるときだけ。`BulletConfig.behavior` に指定する（置き場所の慣例はまだ無い。`DataStore/Stage{N}/BT/` 配下にフォルダを作る前にユーザーと相談する） |
+| `BulletTreeAsset`（弾が実行するツリー） | `Battle/Behavior Tree/Bullet` | 弾に途中で動きを変えさせるときだけ。`BulletConfig.tree` に指定する（置き場所の慣例はまだ無い。`DataStore/Stage{N}/BT/` 配下にフォルダを作る前にユーザーと相談する） |
 | `MotionPreset` | `Battle/Motion Preset` | `DataStore/Stage{N}/BT/Motion` |
 | `EaseCurveAsset` | `Battle/Ease Curve` | `DataStore/Stage{N}/BT/Ease` |
 | `ScenarioData` | （`ScenarioImporter` で `.txt` から生成。[stage-registration.md](stage-registration.md) の「会話の接続」） | `DataStore/Stage{N}/Scenario/Stage{N}WayScenario.asset`（ボス前）、`Stage{N}BossScenario.asset`（撃破後） |
@@ -17,7 +17,7 @@
 
 - SubTree で参照できるのは Common か、自分と同じ種類のツリーだけ。Common のツリーからは Common だけ。そのため攻撃ツリーを Enemy で作ると、ステージツリーや弾のツリーから使えない。
 - `SetInvincible` / `BossWindCue`（`EnemyActionNode`）は Enemy のツリーにだけ置ける。
-- `Spawn.tree` / `SpawnBoss.tree` は Enemy、`BattleStageAsset.tree` は Stage、`BulletConfig.behavior` は Bullet のツリーしか受け付けない。
+- `Spawn.tree` / `SpawnBoss.tree` は Enemy、`BattleStageAsset.tree` は Stage、`BulletConfig.tree` は Bullet のツリーしか受け付けない。
 - BT エディタのパレット・検索・ドロップ・貼り付けは種類で絞り込まれ、タイトルに `[Stage]` などの種類が出る。置きたいノードがパレットに無いときは、ツリーの種類を確認する。
 
 命名の目安:
@@ -82,7 +82,7 @@ set(nway, "wayCount", new Project.Scenes.Battle.Scripts.BehaviorTree.BtInt(3));
 set(nway, "spreadAngle", new Project.Scenes.Battle.Scripts.BehaviorTree.BtFloat(20f));
 set(fire, "pattern", nway);   // 撃ち方はノードの種類で決まる。pattern はその種類のパターン
 set(fire, "direction", new Project.Scenes.Battle.Scripts.BehaviorTree.AimDirection());
-// set(fire, "bullet", new Project.Scenes.Battle.Scripts.BehaviorTree.BulletConfig { prefab = ..., damage = 10, motion = /* BtMotion: value(MotionValue) は SerializedProperty で source / preset / steps を設定 */ default, lifetime = 0 /* フレーム。0 で無制限 */ });
+// set(fire, "bullet", new Project.Scenes.Battle.Scripts.BehaviorTree.BulletConfig { prefab = ..., damage = 10, tree = /* Commons/BT/Bullet */ bulletTree, overrides = /* motion (Motion 型) を SerializedProperty で設定 */ new(), lifetime = 0 /* フレーム。0 で無制限 */ });
 
 var repeat = new Project.Scenes.Battle.Scripts.BehaviorTree.Repeat();
 set(repeat, "count", new Project.Scenes.Battle.Scripts.BehaviorTree.BtInt(0));
