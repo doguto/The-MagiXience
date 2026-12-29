@@ -197,6 +197,17 @@ Until / CheckCondition / WaitUntil の `condition` に設定する。
 | フィールド | 説明 |
 |---|---|
 
+### RandomVector2
+
+`min` 〜 `max` の範囲で x と y を別々に決めてパラメータに書き込み、即 Success。
+
+| フィールド | 説明 |
+|---|---|
+| `resultParam` | 書き込む先のパラメータ名（Vector2） |
+| `min` / `max` ($ 可) | 範囲 |
+
+`NWayShot` など `ShotNode` 系の弾の引数をこのパラメータに結び付けると、撃つ瞬間の値が弾に渡る（`Calc` や `indexParam` の数値も同じ）。この弾はツリーを使い回さず 1 発ごとに複製するので、大量にばらまく弾には使わない。
+
 ### CheckCondition
 
 条件を 1 回評価し、成立なら Success、不成立なら Failure。条件未設定なら Success。カテゴリは Condition。

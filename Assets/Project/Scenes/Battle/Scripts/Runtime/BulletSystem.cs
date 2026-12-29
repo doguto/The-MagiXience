@@ -47,7 +47,8 @@ namespace Project.Scenes.Battle.Scripts.Runtime
 
             var pool = BulletPool.GetOrCreateSharedPool(spawn.Prefab);
             var presenter = pool.Get();
-            var rotation = presenter.InitializeDriven(spawn.Damage, spawn.Position, pool, spawn.Rotation, spawn.IsPlayerChargeBullet);
+            var scale = spawn.Scale > 0f ? spawn.Scale : 1f;
+            var rotation = presenter.InitializeDriven(spawn.Damage, spawn.Position, pool, spawn.Rotation, scale, spawn.IsPlayerChargeBullet);
 
             var b = free.Count > 0 ? free.Pop() : new BulletAgent();
             b.System = this;
@@ -55,6 +56,7 @@ namespace Project.Scenes.Battle.Scripts.Runtime
             b.Position = spawn.Position;
             b.PreviousPosition = spawn.Position;
             b.Rotation = rotation;
+            b.Scale = scale;
             b.Direction = spawn.Direction;
             b.AttackTime = spawn.AttackTime;
             b.DelayFrames = Mathf.Max(0, spawn.StartDelayFrames);
@@ -74,6 +76,7 @@ namespace Project.Scenes.Battle.Scripts.Runtime
             b.Context ??= new BattleContext(World, b);
             b.TreeAsset = spawn.Tree;
             b.Overrides = spawn.Overrides;
+            b.DiscardTree = spawn.DiscardTree;
             b.Tree = spawn.Tree != null ? World.Trees.Get(spawn.Tree, spawn.Overrides) : TakeMover(spawn.Motion);
             b.TreeFinished = false;
             b.Serial = World.NextSerial();
@@ -232,7 +235,8 @@ namespace Project.Scenes.Battle.Scripts.Runtime
         void Release(BulletAgent b)
         {
             World.CancelScheduled(b);
-            if (b.TreeAsset != null) World.Trees.Return(b.TreeAsset, b.Overrides, b.Tree, b.Context);
+            if (b.DiscardTree) b.Tree.Abort(b.Context);
+            else if (b.TreeAsset != null) World.Trees.Return(b.TreeAsset, b.Overrides, b.Tree, b.Context);
             else if (b.Tree is Move mover)
             {
                 mover.Abort(b.Context);

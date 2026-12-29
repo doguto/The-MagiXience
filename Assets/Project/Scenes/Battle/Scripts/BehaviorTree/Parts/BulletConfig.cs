@@ -55,6 +55,28 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
             return copy;
         }
 
+        // 1 発ごとに引数が変わりうる弾。引数の組ごとに使い回す TreePool に戻すと溜まり続けるので、ツリーを使い捨てる
+        internal bool HasOneShotArguments { get; private set; }
+
+        // 実行中に書き込まれた値に結び付いた引数があれば、撃つ瞬間の値で作り直す。なければ resolved をそのまま使う
+        public BulletConfig ResolveForShot(TreeScope scope, BulletConfig resolved)
+        {
+            if (!BindsVariable(scope)) return resolved;
+            var shot = Resolve(scope);
+            shot.HasOneShotArguments = true;
+            return shot;
+        }
+
+        bool BindsVariable(TreeScope scope)
+        {
+            if (scope == null) return false;
+            foreach (var o in overrides)
+            {
+                if (!string.IsNullOrEmpty(o.BindToParent) && scope.HasVariable(o.BindToParent)) return true;
+            }
+            return false;
+        }
+
         // 差し替えがなければ元のリストを返す。TreePool はリストの同一性で使い回すツリーを決める
         List<TreeParameter> DetachArguments(TreeScope scope)
         {
