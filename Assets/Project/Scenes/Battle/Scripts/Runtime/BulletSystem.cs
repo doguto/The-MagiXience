@@ -47,7 +47,8 @@ namespace Project.Scenes.Battle.Scripts.Runtime
 
             var pool = BulletPool.GetOrCreateSharedPool(spawn.Prefab);
             var presenter = pool.Get();
-            var rotation = presenter.InitializeDriven(spawn.Damage, spawn.Position, pool, spawn.Rotation, spawn.IsPlayerChargeBullet);
+            var scale = spawn.Scale > 0f ? spawn.Scale : 1f;
+            var rotation = presenter.InitializeDriven(spawn.Damage, spawn.Position, pool, spawn.Rotation, scale, spawn.IsPlayerChargeBullet);
 
             var b = free.Count > 0 ? free.Pop() : new BulletAgent();
             b.System = this;
@@ -55,6 +56,7 @@ namespace Project.Scenes.Battle.Scripts.Runtime
             b.Position = spawn.Position;
             b.PreviousPosition = spawn.Position;
             b.Rotation = rotation;
+            b.Scale = scale;
             b.Direction = spawn.Direction;
             b.AttackTime = spawn.AttackTime;
             b.DelayFrames = Mathf.Max(0, spawn.StartDelayFrames);

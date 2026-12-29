@@ -12,12 +12,13 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
         // 1 発を出す。delayFrames > 0 なら予約し、その時点の撃ち手の位置から出す
         public static void Spawn(BattleContext ctx, BulletConfig bullet, Vector2 muzzleOffset, Func<EmitContext, Vector2> position,
             Vector2 direction, Quaternion rotation, int spawnDelayFrames, int startDelayFrames,
-            IReadOnlyList<MotionStep> motionOverride = null, float rangeOverride = -1f, int lifetimeOverride = 0)
+            IReadOnlyList<MotionStep> motionOverride = null, float rangeOverride = -1f, int lifetimeOverride = 0, float scale = 1f)
         {
             if (bullet?.prefab == null) return;
             var world = ctx.World;
             var self = ctx.Self;
             var attackTimeOrigin = ctx.AttackTimeOriginFrame;
+            if (self is BulletAgent shooter) scale *= shooter.Scale;
             // 倒された瞬間に撃つ弾 (死亡時攻撃) は撃ち手が既にいないため、予約の取り消し対象にしない
             var owner = self != null && self.IsAlive ? self : null;
             world.Schedule(spawnDelayFrames, () =>
@@ -32,6 +33,7 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
                     Position = new Vector3(pos.x, pos.y, z),
                     Direction = direction,
                     Rotation = rotation,
+                    Scale = scale,
                     Range = rangeOverride >= 0f ? rangeOverride : bullet.range,
                     LifetimeFrames = lifetimeOverride > 0 ? lifetimeOverride : bullet.lifetime,
                     StartDelayFrames = startDelayFrames,

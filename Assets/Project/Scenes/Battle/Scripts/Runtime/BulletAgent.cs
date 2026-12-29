@@ -47,6 +47,8 @@ namespace Project.Scenes.Battle.Scripts.Runtime
 
         public Vector3 Position { get; set; }
         public Quaternion Rotation { get; set; }
+        // この弾から撃つ子弾に引き継ぐ
+        public float Scale { get; internal set; }
         public Transform Transform => Presenter.transform;
 
         public bool Invincible

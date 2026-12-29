@@ -25,8 +25,9 @@ namespace Project.Scenes.Battle.Scripts.Presenter.Entity
 
         void Awake()
         {
-            // プール再利用時に上書きされる前の、Prefab本来の回転を保持しておく
+            // プール再利用時に上書きされる前の、Prefab本来の回転と大きさを保持しておく
             baseRotation = transform.rotation;
+            baseScale = transform.localScale;
             colliders = GetComponents<Collider2D>();
 
             // Rigidbody2Dを持たないColliderは静的コライダー扱いとなり、Transformで動かすたびに
@@ -47,6 +48,7 @@ namespace Project.Scenes.Battle.Scripts.Presenter.Entity
         bool isInPool;
         bool hasRuntimeKinematicBody;
         Quaternion baseRotation = Quaternion.identity;
+        Vector3 baseScale = Vector3.one;
         readonly CompositeDisposable disposables = new();
 
         public BulletEntityModel Model => model;
@@ -57,13 +59,15 @@ namespace Project.Scenes.Battle.Scripts.Presenter.Entity
         public float ScreenMargin => screenMargin;
 
         /// <param name="rotation">Prefab本来の回転に対するオフセット</param>
+        /// <param name="scale">Prefab本来の大きさに対する倍率</param>
         /// <returns>Prefab本来の回転を合成した、実際の回転</returns>
-        public Quaternion InitializeDriven(int damage, Vector3 position, IObjectPool<BulletEntityPresenter> objectPool, Quaternion rotation, bool isPlayerChargeBullet = false)
+        public Quaternion InitializeDriven(int damage, Vector3 position, IObjectPool<BulletEntityPresenter> objectPool, Quaternion rotation, float scale, bool isPlayerChargeBullet = false)
         {
             pool = objectPool;
             var offsetRotation = rotation == default ? Quaternion.identity : rotation;
             var resolvedRotation = offsetRotation * baseRotation;
             transform.SetPositionAndRotation(position, resolvedRotation);
+            transform.localScale = new Vector3(baseScale.x * scale, baseScale.y * scale, baseScale.z);
 
             if (model == null)
             {

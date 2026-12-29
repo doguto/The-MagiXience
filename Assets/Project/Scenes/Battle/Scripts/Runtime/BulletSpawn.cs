@@ -14,6 +14,8 @@ namespace Project.Scenes.Battle.Scripts.Runtime
         public Vector2 Direction;
         // Prefab 本来の回転に対するオフセット
         public Quaternion Rotation;
+        // Prefab 本来の大きさに対する倍率。0 以下で等倍
+        public float Scale;
         // 飛距離の上限 (発射方向への進捗)。0 以下で無制限
         public float Range;
         // 消えるまでのフレーム数。0 以下で無制限
