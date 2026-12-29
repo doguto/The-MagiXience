@@ -63,7 +63,7 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
                 var valid = declared != null && accepted.Contains((TreeParameterKind)declared.FindPropertyRelative("kind").enumValueIndex);
                 boundLabel.text = param;
                 boundLabel.EnableInClassList("bt-value__bound--missing", !valid);
-                boundLabel.tooltip = valid ? $"パラメータ '{param}' を参照" : $"パラメータ '{param}' が未宣言、または型が合いません";
+                boundLabel.tooltip = BoundTooltip(param, valid);
             }
 
             void Bind(string name)
@@ -119,7 +119,9 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
             }
             else
             {
-                EditorGUI.LabelField(fieldRect, label, new GUIContent("$" + param), EditorStyles.helpBox);
+                var declared = ParameterUtility.Find(property.serializedObject, param);
+                var valid = declared != null && ParameterUtility.AcceptedKinds(ValueType()).Contains((TreeParameterKind)declared.FindPropertyRelative("kind").enumValueIndex);
+                DrawBound(EditorGUI.PrefixLabel(fieldRect, label), param, valid);
             }
 
             if (GUI.Button(menuRect, new GUIContent("▾", "パラメータに結びつける"), EditorStyles.miniButton))
@@ -128,6 +130,35 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
             }
             EditorGUI.EndProperty();
         }
+
+        // IMGUI には USS が効かないため、.bt-value__bound と同じ色をここにも持つ
+        static readonly Color BoundBackground = new Color32(0x24, 0x24, 0x24, 0xff);
+        static readonly Color BoundBorder = new Color32(0x1c, 0x1c, 0x1c, 0xff);
+        static readonly Color BoundText = new Color32(0xc9, 0xa6, 0xff, 0xff);
+        static readonly Color MissingBorder = new Color32(0x7a, 0x30, 0x30, 0xff);
+        static readonly Color MissingText = new Color32(0xff, 0x8a, 0x80, 0xff);
+
+        static GUIStyle boundStyle;
+
+        static void DrawBound(Rect rect, string param, bool valid)
+        {
+            boundStyle ??= new GUIStyle(EditorStyles.label) { alignment = TextAnchor.MiddleLeft, padding = new RectOffset(5, 5, 0, 0) };
+            var text = valid ? BoundText : MissingText;
+            boundStyle.normal.textColor = text;
+            boundStyle.hover.textColor = text;
+
+            const float radius = 3f;
+            GUI.DrawTexture(rect, Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0f, BoundBackground, 0f, radius);
+            GUI.DrawTexture(rect, Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0f, valid ? BoundBorder : MissingBorder, 1f, radius);
+
+            var indent = EditorGUI.indentLevel;
+            EditorGUI.indentLevel = 0;
+            EditorGUI.LabelField(rect, new GUIContent(param, BoundTooltip(param, valid)), boundStyle);
+            EditorGUI.indentLevel = indent;
+        }
+
+        static string BoundTooltip(string param, bool valid) =>
+            valid ? $"パラメータ '{param}' を参照" : $"パラメータ '{param}' が未宣言、または型が合いません";
 
         static void SetParam(SerializedObject so, string path, string name)
         {

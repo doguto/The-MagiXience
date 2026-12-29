@@ -1,4 +1,5 @@
 using System;
+using Project.Scenes.Battle.Scripts.BehaviorTree;
 using UnityEngine;
 
 namespace Project.Scenes.Battle.Scripts.Runtime.Motion
@@ -9,8 +10,8 @@ namespace Project.Scenes.Battle.Scripts.Runtime.Motion
     {
         [SerializeField] Vector2 direction = Vector2.left;
         [SerializeField, Tooltip("発射方向より優先")] bool useConfiguredDirection;
-        [SerializeField, Min(0f)] float initialSpeed = 2f;
-        [SerializeField, Tooltip("負の値で減速")] float acceleration = 1f;
+        [SerializeField] BtFloat initialSpeed = 2f;
+        [SerializeField, Tooltip("負の値で減速")] BtFloat acceleration = 1f;
         [SerializeField, Min(0f)] float maxSpeed = 10f;
         [SerializeField, Min(0f)] float minSpeed;
         [SerializeField, Min(0f), Tooltip("0 で無限")] float duration;
@@ -22,10 +23,21 @@ namespace Project.Scenes.Battle.Scripts.Runtime.Motion
             new() { initialSpeed = initialSpeed, acceleration = acceleration, maxSpeed = maxSpeed };
 
         public override string Summary =>
-            useWorldAcceleration ? $"放物運動 初速 {initialSpeed:0.##}" : $"加速 {initialSpeed:0.##} → {acceleration:+0.##;-0.##}/s";
+            useWorldAcceleration ? $"放物運動 初速 {initialSpeed}" : $"加速 {initialSpeed} → {(string.IsNullOrEmpty(acceleration.param) ? acceleration.value.ToString("+0.##;-0.##") : acceleration.ToString())}/s";
+
+        public override MotionStep Bind(TreeScope scope)
+        {
+            if (string.IsNullOrEmpty(initialSpeed.param) && string.IsNullOrEmpty(acceleration.param)) return this;
+            var copy = (AcceleratedMotion)MemberwiseClone();
+            copy.initialSpeed = initialSpeed.Resolve(scope);
+            copy.acceleration = acceleration.Resolve(scope);
+            return copy;
+        }
 
         public override MotionRunner CreateRunner()
         {
+            var initialSpeed = this.initialSpeed.value;
+            var acceleration = this.acceleration.value;
             var v = Vector3.zero;
             var dir = Vector3.zero;
             // 発射方向に沿った符号付きの速さ。ベクトルを正規化し直すと誤差で向きがずれるので、通常モードはスカラーで持つ
