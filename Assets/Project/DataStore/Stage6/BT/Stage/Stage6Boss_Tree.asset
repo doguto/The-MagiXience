@@ -44,6 +44,20 @@ MonoBehaviour:
       steps: []
     arguments: []
     bindToParent: 
+  - name: landing
+    kind: 3
+    floatValue: 0
+    intValue: 0
+    boolValue: 0
+    vector2Value: {x: -2.5, y: 0}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    arguments: []
+    bindToParent: 
   references:
     version: 2
     RefIds:
@@ -509,7 +523,7 @@ MonoBehaviour:
         graphPosition: {x: 609, y: 450}
         comment: "\u706B\u306E\u96E8"
         child:
-          rid: 4780116476824911955
+          rid: 4780116476824911959
         count:
           value: 8
           param: 
@@ -556,21 +570,7 @@ MonoBehaviour:
               preset: {fileID: 0}
               steps: []
             arguments: []
-            bindToParent: 
-          - name: landingRange
-            kind: 3
-            floatValue: 0
-            intValue: 0
-            boolValue: 0
-            vector2Value: {x: 5.5, y: 3.5}
-            objectValue: {fileID: 0}
-            objectType: 
-            motionValue:
-              source: 0
-              preset: {fileID: 0}
-              steps: []
-            arguments: []
-            bindToParent: 
+            bindToParent: landing
           - name: speed
             kind: 0
             floatValue: 8
@@ -601,3 +601,25 @@ MonoBehaviour:
     - rid: 4780116476824911958
       type: {class: InheritRotation, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data: 
+    - rid: 4780116476824911959
+      type: {class: Sequence, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 1f330d0d159c4ec395ea330f2e6552a1
+        graphPosition: {x: 0, y: 0}
+        comment: 
+        children:
+        - rid: 4780116476824911960
+        - rid: 4780116476824911955
+    - rid: 4780116476824911960
+      type: {class: RandomVector2, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 4a0addd5735f4624a9565a33e0785093
+        graphPosition: {x: 0, y: 0}
+        comment: 
+        resultParam: landing
+        min:
+          value: {x: -8, y: -3.5}
+          param: 
+        max:
+          value: {x: 3, y: 3.5}
+          param: 

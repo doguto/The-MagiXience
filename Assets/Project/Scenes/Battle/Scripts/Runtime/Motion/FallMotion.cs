@@ -2,7 +2,6 @@ using System;
 using Project.Scenes.Battle.Scripts.BehaviorTree;
 using Project.Scenes.Battle.Scripts.Model;
 using UnityEngine;
-using Random = UnityEngine.Random;
 
 namespace Project.Scenes.Battle.Scripts.Runtime.Motion
 {
@@ -11,26 +10,23 @@ namespace Project.Scenes.Battle.Scripts.Runtime.Motion
     public sealed class FallMotion : MotionStep
     {
         [SerializeField, Tooltip("ワールド座標")] BtVector2 landing;
-        [SerializeField, Tooltip("着弾点を ± この範囲で 1 発ごとにずらす")] BtVector2 landingRange;
         [SerializeField, Tooltip("距離/秒")] BtFloat speed = 8f;
         [SerializeField, Min(0f), Tooltip("画面上端から")] float startMargin = 0.6f;
 
-        public override string Summary => $"落下 → {landing} ± {landingRange} / 速さ {speed}";
+        public override string Summary => $"落下 → {landing} / 速さ {speed}";
 
         public override MotionStep Bind(TreeScope scope)
         {
-            if (string.IsNullOrEmpty(landing.param) && string.IsNullOrEmpty(landingRange.param) && string.IsNullOrEmpty(speed.param)) return this;
+            if (string.IsNullOrEmpty(landing.param) && string.IsNullOrEmpty(speed.param)) return this;
             var copy = (FallMotion)MemberwiseClone();
             copy.landing = landing.Resolve(scope);
-            copy.landingRange = landingRange.Resolve(scope);
             copy.speed = speed.Resolve(scope);
             return copy;
         }
 
         public override MotionRunner CreateRunner()
         {
-            var range = landingRange.value;
-            var target = landing.value + new Vector2(Random.Range(-range.x, range.x), Random.Range(-range.y, range.y));
+            var target = landing.value;
             var fallSpeed = Mathf.Max(0.01f, speed.value);
             var height = Mathf.Max(0f, ScreenBoundsCache.MaxY + startMargin - target.y);
             // 時間 0 は無限の扱いになる

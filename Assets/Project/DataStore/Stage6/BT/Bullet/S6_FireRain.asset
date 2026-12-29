@@ -30,20 +30,6 @@ MonoBehaviour:
       steps: []
     arguments: []
     bindToParent: 
-  - name: landingRange
-    kind: 3
-    floatValue: 0
-    intValue: 0
-    boolValue: 0
-    vector2Value: {x: 0, y: 0}
-    objectValue: {fileID: 0}
-    objectType: 
-    motionValue:
-      source: 0
-      preset: {fileID: 0}
-      steps: []
-    arguments: []
-    bindToParent: 
   - name: speed
     kind: 0
     floatValue: 8
@@ -75,7 +61,7 @@ MonoBehaviour:
       type: {class: SetDespawnBehavior, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: 6dd9c302cd0943678117ed5b6593f5ac
-        graphPosition: {x: -419, y: 279}
+        graphPosition: {x: -421, y: 279}
         comment: 
         tree: {fileID: 11400000, guid: bd384bde298d7334793bf23e5fcc1d4d, type: 2}
         treeParam: 
@@ -84,7 +70,7 @@ MonoBehaviour:
       type: {class: Move, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: ce76d30ac76a4b7ba552be525fc17f53
-        graphPosition: {x: -139, y: 279}
+        graphPosition: {x: -138, y: 279}
         comment: 
         motion:
           value:
@@ -97,7 +83,7 @@ MonoBehaviour:
       type: {class: Despawn, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: 0cc3689a0514456db15befa4ed708fda
-        graphPosition: {x: 179, y: 279}
+        graphPosition: {x: 180, y: 279}
         comment: 
     - rid: 4780116476824911952
       type: {class: FallMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
@@ -105,9 +91,6 @@ MonoBehaviour:
         landing:
           value: {x: -4, y: -2}
           param: landing
-        landingRange:
-          value: {x: 0, y: 0}
-          param: landingRange
         speed:
           value: 8
           param: speed
