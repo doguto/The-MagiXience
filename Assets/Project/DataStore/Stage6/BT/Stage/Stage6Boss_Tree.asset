@@ -98,6 +98,8 @@ MonoBehaviour:
         - rid: 4780116026295320650
         - rid: 4780116385695531008
         - rid: 4780116385695531009
+        - rid: 4780116476824911953
+        - rid: 4780116476824911954
     - rid: 4780116181825618014
       type: {class: Wait, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -498,5 +500,137 @@ MonoBehaviour:
         maxUpAngle: 180
         maxDownAngle: 180
     - rid: 4780116385695531016
+      type: {class: InheritRotation, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data: 
+    - rid: 4780116476824911953
+      type: {class: Repeat, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 758d2242c1df47f7b611d840e2b4a10e
+        graphPosition: {x: 0, y: 0}
+        comment: "\u706B\u306E\u96E8"
+        child:
+          rid: 4780116476824911955
+        count:
+          value: 8
+          param: 
+        interval:
+          value: 30
+          param: 
+        indexParam: 
+    - rid: 4780116476824911954
+      type: {class: Wait, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: b74616de1d2649058aa0a26be8789812
+        graphPosition: {x: 0, y: 0}
+        comment: 
+        frames:
+          value: 240
+          param: 
+    - rid: 4780116476824911955
+      type: {class: SingleShot, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: bb536c1ab7b743d8858beb5e693327ed
+        graphPosition: {x: 0, y: 0}
+        comment: 
+        bullet:
+          preset: {fileID: 11400000, guid: ef1318c338e59684783a3197604a03b6, type: 2}
+          prefab: {fileID: 0}
+          prefabParam: 
+          damage: 10
+          range: 0
+          lifetime: 0
+          affectedByForce: 1
+          keepOffScreen: 0
+          tree: {fileID: 11400000, guid: 435c8ccb431992d438dc20ed9df7b6f5, type: 2}
+          overrides:
+          - name: landing
+            kind: 3
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: -2.5, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            arguments: []
+            bindToParent: 
+          - name: landingRange
+            kind: 3
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 5.5, y: 3.5}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            arguments: []
+            bindToParent: 
+          - name: speed
+            kind: 0
+            floatValue: 8
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            arguments: []
+            bindToParent: 
+          - name: burst
+            kind: 6
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 11400000, guid: bd384bde298d7334793bf23e5fcc1d4d, type: 2}
+            objectType: Project.Scenes.Battle.Scripts.BehaviorTree.CommonTreeAsset,
+              Presenter
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            arguments:
+            - rid: 4780116476824911956
+            bindToParent: 
+          group: 
+        direction:
+          rid: 4780116476824911957
+        rotation:
+          rid: 4780116476824911958
+        muzzleOffset: {x: 0, y: 0}
+        se: 0
+    - rid: 4780116476824911956
+      type: {class: TreeParameter, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        name: holdFrames
+        kind: 1
+        floatValue: 0
+        intValue: 120
+        boolValue: 0
+        vector2Value: {x: 0, y: 0}
+        objectValue: {fileID: 0}
+        objectType: 
+        motionValue:
+          source: 0
+          preset: {fileID: 0}
+          steps: []
+        arguments: []
+        bindToParent: 
+    - rid: 4780116476824911957
+      type: {class: FixedDirection, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        angle:
+          value: 180
+          param: 
+    - rid: 4780116476824911958
       type: {class: InheritRotation, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data: 
