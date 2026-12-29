@@ -76,6 +76,7 @@ namespace Project.Scenes.Battle.Scripts.Runtime
             b.Context ??= new BattleContext(World, b);
             b.TreeAsset = spawn.Tree;
             b.Overrides = spawn.Overrides;
+            b.DiscardTree = spawn.DiscardTree;
             b.Tree = spawn.Tree != null ? World.Trees.Get(spawn.Tree, spawn.Overrides) : TakeMover(spawn.Motion);
             b.TreeFinished = false;
             b.Serial = World.NextSerial();
@@ -234,7 +235,8 @@ namespace Project.Scenes.Battle.Scripts.Runtime
         void Release(BulletAgent b)
         {
             World.CancelScheduled(b);
-            if (b.TreeAsset != null) World.Trees.Return(b.TreeAsset, b.Overrides, b.Tree, b.Context);
+            if (b.DiscardTree) b.Tree.Abort(b.Context);
+            else if (b.TreeAsset != null) World.Trees.Return(b.TreeAsset, b.Overrides, b.Tree, b.Context);
             else if (b.Tree is Move mover)
             {
                 mover.Abort(b.Context);

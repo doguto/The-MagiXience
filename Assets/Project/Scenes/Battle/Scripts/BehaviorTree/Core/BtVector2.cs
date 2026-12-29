@@ -17,8 +17,9 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
 
         public Vector2 Resolve(TreeScope scope)
         {
-            if (string.IsNullOrEmpty(param) || scope == null || !scope.TryGet(param, out var p)) return value;
-            return p.Vector2Value;
+            if (string.IsNullOrEmpty(param) || scope == null) return value;
+            if (scope.TryGetVectorVariable(param, out var v)) return v;
+            return scope.TryGet(param, out var p) ? p.Vector2Value : value;
         }
 
         public static implicit operator BtVector2(Vector2 v) => new(v);

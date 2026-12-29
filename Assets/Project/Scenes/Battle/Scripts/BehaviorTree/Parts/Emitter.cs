@@ -40,6 +40,7 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
                     Motion = motionOverride,
                     Tree = motionOverride == null ? bullet.tree : null,
                     Overrides = bullet.overrides,
+                    DiscardTree = bullet.HasOneShotArguments,
                     Owner = self,
                     Group = bullet.group,
                     AttackTime = e.AttackTime,

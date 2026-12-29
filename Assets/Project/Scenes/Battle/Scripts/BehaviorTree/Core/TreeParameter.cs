@@ -60,12 +60,23 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
             var source = ResolveAgainst(scope);
             var steps = kind == TreeParameterKind.Motion ? source.motionValue.Steps : null;
             var bound = MotionStep.Bind(steps, scope);
-            if (source == this && ReferenceEquals(bound, steps)) return this;
+            var number = 0f;
+            var vector = Vector2.zero;
+            var isBound = scope != null && !string.IsNullOrEmpty(bindToParent);
+            var hasNumber = isBound && scope.TryGetVariable(bindToParent, out number);
+            var hasVector = isBound && scope.TryGetVectorVariable(bindToParent, out vector);
+            if (source == this && ReferenceEquals(bound, steps) && !hasNumber && !hasVector) return this;
 
             var copy = (TreeParameter)source.MemberwiseClone();
             copy.name = name;
             copy.bindToParent = "";
             if (!ReferenceEquals(bound, steps)) copy.motionValue = new MotionValue(bound);
+            if (hasNumber)
+            {
+                copy.floatValue = number;
+                copy.intValue = Mathf.RoundToInt(number);
+            }
+            if (hasVector) copy.vector2Value = vector;
             return copy;
         }
     }

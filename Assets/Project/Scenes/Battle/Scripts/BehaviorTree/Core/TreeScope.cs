@@ -13,6 +13,7 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
         readonly Dictionary<string, TreeParameter> values = new();
         // 実行中に書き込まれた値 (Repeat の回数や Calc の結果)。宣言値より優先する
         readonly Dictionary<string, float> variables = new();
+        readonly Dictionary<string, Vector2> vectorVariables = new();
         // 親から引き継いだパラメータは、親の実行中の値も読み書きする
         readonly Dictionary<string, string> boundToParent = new();
 
@@ -64,6 +65,21 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
         {
             if (variables.TryGetValue(name, out value)) return true;
             return boundToParent.TryGetValue(name, out var parentName) && parent.TryGetVariable(parentName, out value);
+        }
+
+        public bool TryGetVectorVariable(string name, out Vector2 value)
+        {
+            if (vectorVariables.TryGetValue(name, out value)) return true;
+            return boundToParent.TryGetValue(name, out var parentName) && parent.TryGetVectorVariable(parentName, out value);
+        }
+
+        public bool HasVariable(string name) => TryGetVariable(name, out _) || TryGetVectorVariable(name, out _);
+
+        public void Set(string name, Vector2 value)
+        {
+            if (string.IsNullOrEmpty(name)) return;
+            if (boundToParent.TryGetValue(name, out var parentName)) parent.Set(parentName, value);
+            else vectorVariables[name] = value;
         }
 
         public void Set(string name, float value)

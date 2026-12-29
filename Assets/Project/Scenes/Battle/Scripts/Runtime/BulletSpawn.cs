@@ -25,6 +25,8 @@ namespace Project.Scenes.Battle.Scripts.Runtime
         // 弾を動かすツリー。移動をコードで計算する弾は、代わりに Motion だけを渡す
         public BulletTreeAsset Tree;
         public IReadOnlyList<TreeParameter> Overrides;
+        // ツリーを使い回さない
+        public bool DiscardTree;
         public IReadOnlyList<MotionStep> Motion;
         // 撃った敵・弾 (合図の宛先「自分が出したもの」の判定に使う)
         public IAgent Owner;

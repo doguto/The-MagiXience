@@ -41,6 +41,7 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
             shots.Clear();
             resolvedPattern?.Build(baseDirection, shots);
             Emitter.PlaySe(ctx, se);
+            var shotBullet = bullet.ResolveForShot(Scope, resolvedBullet);
 
             foreach (var shot in shots)
             {
@@ -48,7 +49,7 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
                 Func<EmitContext, Vector2> position = worldOrigin.HasValue
                     ? _ => worldOrigin.Value + offset
                     : at => at.Origin + offset;
-                Emitter.Spawn(ctx, resolvedBullet, muzzleOffset, position, shot.Direction, rot, shot.SpawnDelayFrames, shot.StartDelayFrames);
+                Emitter.Spawn(ctx, shotBullet, muzzleOffset, position, shot.Direction, rot, shot.SpawnDelayFrames, shot.StartDelayFrames);
             }
             return NodeStatus.Success;
         }

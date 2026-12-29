@@ -14,6 +14,7 @@ namespace Project.Scenes.Battle.Scripts.Runtime
         internal BulletEntityPresenter Presenter;
         internal BehaviorTreeAsset TreeAsset;
         internal IReadOnlyList<TreeParameter> Overrides;
+        internal bool DiscardTree;
         internal Node Tree;
         internal BattleContext Context;
         internal bool TreeFinished;
