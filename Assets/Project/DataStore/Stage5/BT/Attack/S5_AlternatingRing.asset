@@ -15,7 +15,20 @@ MonoBehaviour:
   root:
     rid: 1906881394926420084
   detachedNodes: []
-  parameters: []
+  parameters:
+  - name: delayFrames
+    kind: 1
+    floatValue: 0
+    intValue: 121
+    boolValue: 0
+    vector2Value: {x: 0, y: 0}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    bindToParent: 
   references:
     version: 2
     RefIds:
@@ -37,7 +50,7 @@ MonoBehaviour:
         comment: 
         frames:
           value: 121
-          param: 
+          param: delayFrames
     - rid: 1906881394926420086
       type: {class: NWayShot, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -46,7 +59,7 @@ MonoBehaviour:
         comment: 
         bullet:
           preset: {fileID: 0}
-          prefab: {fileID: 366756060701291069, guid: e192604a61aa32244bfc36de504b00dc, type: 3}
+          prefab: {fileID: 5773043125648526442, guid: a4b3d6ae938fe2445bf28e2a7d0b48a8, type: 3}
           prefabParam: 
           damage: 10
           motion:
@@ -87,7 +100,7 @@ MonoBehaviour:
         comment: 
         bullet:
           preset: {fileID: 0}
-          prefab: {fileID: 366756060701291069, guid: e192604a61aa32244bfc36de504b00dc, type: 3}
+          prefab: {fileID: 5773043125648526442, guid: a4b3d6ae938fe2445bf28e2a7d0b48a8, type: 3}
           prefabParam: 
           damage: 10
           motion:

@@ -1,0 +1,128 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1086a0e0fb4aa04cac20f88c0314481, type: 3}
+  m_Name: S5_Phase3AimFan
+  m_EditorClassIdentifier: 
+  root:
+    rid: 2482713317998592081
+  detachedNodes: []
+  parameters:
+  - name: delayFrames
+    kind: 1
+    floatValue: 0
+    intValue: 60
+    boolValue: 0
+    vector2Value: {x: 0, y: 0}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    bindToParent: 
+  - name: volleyCount
+    kind: 1
+    floatValue: 0
+    intValue: 2
+    boolValue: 0
+    vector2Value: {x: 0, y: 0}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    bindToParent: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 2482713317998592081
+      type: {class: Delay, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: a36ad48e32314bc4b4e4962df627270a
+        graphPosition: {x: 0, y: 130}
+        comment: "\u5B9A\u4F4D\u7F6E\u307E\u3067\u5F85\u6A5F"
+        child:
+          rid: 2482713317998592082
+        frames:
+          value: 60
+          param: delayFrames
+    - rid: 2482713317998592082
+      type: {class: Repeat, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 10e8cb7e0f70452f98ef768513e0ad8d
+        graphPosition: {x: 0, y: 300}
+        comment: "\u6642\u9593\u5DEE\u306E\u81EA\u6A5F\u72D9\u3044"
+        child:
+          rid: 2482713317998592083
+        count:
+          value: 2
+          param: volleyCount
+        interval:
+          value: 78
+          param: 
+        indexParam: 
+    - rid: 2482713317998592083
+      type: {class: NWayShot, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 6c3c03c682b842eb954b5ba921cca75a
+        graphPosition: {x: 0, y: 470}
+        comment: "\u6247\u72B6\u306B\u5C55\u958B\u3057\u3066\u505C\u6B62\u5F8C\u306B\u4E00\u5EA6\u3060\u3051\u72D9\u3046"
+        bullet:
+          preset: {fileID: 0}
+          prefab: {fileID: 5773043125648526442, guid: a4b3d6ae938fe2445bf28e2a7d0b48a8, type: 3}
+          prefabParam: 
+          damage: 10
+          motion:
+            value:
+              source: 1
+              preset: {fileID: 0}
+              steps:
+              - rid: 2482713317998592084
+            param: 
+          range: 0
+          lifetime: 225
+          affectedByForce: 1
+          keepOffScreen: 0
+          behavior: {fileID: 11400000, guid: 9139663290327b649b5e9418399068be, type: 2}
+          overrides: []
+          group: 
+        direction:
+          rid: 2482713317998592085
+        rotation:
+          rid: 2482713317998592086
+        muzzleOffset: {x: 0, y: 0}
+        se: 0
+        pattern:
+          wayCount:
+            value: 8
+            param: 
+          spreadAngle:
+            value: 14
+            param: 
+          radius: 0
+          startDelayFrames: 0
+          rotationOffset: 0
+    - rid: 2482713317998592084
+      type: {class: VelocityMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
+      data:
+        velocity: {x: -7.5, y: 0, z: 0}
+        duration: 0.4
+    - rid: 2482713317998592085
+      type: {class: FixedDirection, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        angle:
+          value: 180
+          param: 
+    - rid: 2482713317998592086
+      type: {class: InheritRotation, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data: 
