@@ -9,7 +9,7 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
     {
         [SerializeField] BehaviorTreeAsset tree;
         [SerializeField, ShowWhen(nameof(tree), null), Tooltip("ツリーの代わりのパラメータ")] string treeParam;
-        [SerializeField] List<TreeParameter> overrides = new();
+        [SerializeField, TreeOverrides(nameof(tree))] List<TreeParameter> overrides = new();
 
         [NonSerialized] Node root;
 

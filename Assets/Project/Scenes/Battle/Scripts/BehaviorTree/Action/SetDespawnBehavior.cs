@@ -11,10 +11,10 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
     {
         [SerializeField] BehaviorTreeAsset tree;
         [SerializeField, ShowWhen(nameof(tree), null), Tooltip("ツリーの代わりのパラメータ")] string treeParam;
+        [SerializeField, TreeOverrides(nameof(tree))] List<TreeParameter> overrides = new();
         [SerializeField, Tooltip("Cleared は普通含めない")] DespawnReason triggers = DespawnReason.Defeated;
 
         [NonSerialized] BehaviorTreeAsset resolved;
-        [NonSerialized] IReadOnlyList<TreeParameter> arguments;
 
         string TreeParam => tree ? "" : treeParam;
 
@@ -23,19 +23,23 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
             get
             {
                 var target = !string.IsNullOrEmpty(TreeParam) ? "$" + TreeParam : tree ? tree.name : null;
-                return target != null ? $"消えるとき ({triggers}): {target}" : "消えるときの行動なし";
+                return target != null ? $"消えるとき ({triggers}): {target}" + (overrides.Count > 0 ? $"  ({overrides.Count} override)" : "") : "消えるときの行動なし";
             }
         }
 
-        protected override void OnSetup(TreeScope scope)
-        {
-            resolved = ParamObjects.Resolve(scope, TreeParam, tree);
-            arguments = ParamObjects.Arguments(scope, TreeParam);
-        }
+        protected override void OnSetup(TreeScope scope) => resolved = ParamObjects.Resolve(scope, TreeParam, tree);
 
         protected override NodeStatus OnTick(BattleContext ctx)
         {
-            ctx.Self?.SetDespawnBehavior(resolved, arguments, triggers);
+            var arguments = string.IsNullOrEmpty(TreeParam) ? ParamObjects.Detach(Scope, overrides) : ParamObjects.Arguments(Scope, TreeParam);
+            ctx.Self?.SetDespawnBehavior(new DespawnBehavior
+            {
+                Tree = resolved,
+                Arguments = arguments,
+                // 値を埋めた引数は毎回別のリストになり、TreePool に戻すと溜まり続ける
+                DiscardTree = string.IsNullOrEmpty(TreeParam) && !ReferenceEquals(arguments, overrides),
+                Triggers = triggers,
+            });
             return NodeStatus.Success;
         }
     }

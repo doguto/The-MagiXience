@@ -9,7 +9,7 @@ using Object = UnityEngine.Object;
 
 namespace Project.Scenes.Battle.Editor.BehaviorTree
 {
-    // SubTree の overrides 欄。呼び出すツリーのパラメータを 1 行ずつ並べ、値を入れたものだけ上書きとして保存する
+    // [TreeOverrides] の欄。渡す先のツリーのパラメータを 1 行ずつ並べ、値を入れたものだけ上書きとして保存する
     public static class SubTreeOverridesField
     {
         // canBind: 呼び出し側にパラメータがない所 (Bullet Lab) では引き継ぎメニューを出さない

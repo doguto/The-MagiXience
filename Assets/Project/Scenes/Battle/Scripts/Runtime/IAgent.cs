@@ -1,5 +1,3 @@
-using System.Collections.Generic;
-using Project.Scenes.Battle.Scripts.BehaviorTree;
 using Project.Scenes.Battle.Scripts.Runtime.Motion;
 using UnityEngine;
 
@@ -23,6 +21,6 @@ namespace Project.Scenes.Battle.Scripts.Runtime
         string Group { get; }
         SignalInbox Signals { get; }
         void Despawn();
-        void SetDespawnBehavior(BehaviorTreeAsset tree, IReadOnlyList<TreeParameter> arguments, DespawnReason triggers);
+        void SetDespawnBehavior(DespawnBehavior behavior);
     }
 }
