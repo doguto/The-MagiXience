@@ -56,6 +56,9 @@ MonoBehaviour:
         - rid: 78023153938596011
         - rid: 78023153938596012
         - rid: 78023153938596013
+        - rid: 78023153938596021
+        - rid: 78023153938596022
+        - rid: 78023153938596023
     - rid: 78022819618750550
       type: {class: Until, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -334,3 +337,43 @@ MonoBehaviour:
         tree: {fileID: 11400000, guid: 186cca696f508434bb6d738d9668cfc9, type: 2}
         treeParam: 
         overrides: []
+    - rid: 78023153938596021
+      type: {class: Until, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 6e81d62536e849889669ab91cae4f232
+        graphPosition: {x: 2400, y: 616}
+        comment: "\u659C\u3081\u306E\u96E8 (\u4EEE)"
+        child:
+          rid: 78023153938596024
+        condition:
+          rid: 78023153938596025
+        onChildCompleted: 0
+    - rid: 78023153938596022
+      type: {class: ClearBullets, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 935a03f4cd944bbb8b1a6e8b87db6fec
+        graphPosition: {x: 2680, y: 616}
+        comment: 
+        clearEnemies: 0
+    - rid: 78023153938596023
+      type: {class: Wait, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 28ed3b7c790245d6bf61da1a0932cd1a
+        graphPosition: {x: 2960, y: 616}
+        comment: 
+        frames:
+          value: 60
+          param: 
+    - rid: 78023153938596024
+      type: {class: SubTree, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 340c77fbc872439e8a13c20149bd03a1
+        graphPosition: {x: 2400, y: 786}
+        comment: 
+        tree: {fileID: 11400000, guid: dacaf094b75840c8a7e6fe3b763a93a7, type: 2}
+        treeParam: 
+        overrides: []
+    - rid: 78023153938596025
+      type: {class: Constant, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        value: 0
