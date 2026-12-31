@@ -1,0 +1,188 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1086a0e0fb4aa04cac20f88c0314481, type: 3}
+  m_Name: S7_ScaleNWay
+  m_EditorClassIdentifier: 
+  root:
+    rid: 78023153938595947
+  detachedNodes: []
+  parameters: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 78023153938595947
+      type: {class: Repeat, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: acf2464a3fb3419f9c21dd8e4a23595f
+        graphPosition: {x: -120, y: 124}
+        comment: 
+        child:
+          rid: 78023153938595948
+        count:
+          value: 0
+          param: 
+        interval:
+          value: 100
+          param: 
+        indexParam: 
+    - rid: 78023153938595948
+      type: {class: Repeat, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 774cd30997e942a2b044fee40aa951ad
+        graphPosition: {x: -120, y: 294}
+        comment: 
+        child:
+          rid: 78023153938595949
+        count:
+          value: 2
+          param: 
+        interval:
+          value: 40
+          param: 
+        indexParam: 
+    - rid: 78023153938595949
+      type: {class: Sequence, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 2fe98e59281c498ea45c5bb797dd7294
+        graphPosition: {x: -120, y: 464}
+        comment: 
+        children:
+        - rid: 78023153938595950
+        - rid: 78023153938595951
+    - rid: 78023153938595950
+      type: {class: AimAngle, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 47ef66979d544829bfd6b191d36e4923
+        graphPosition: {x: -260, y: 616}
+        comment: 
+        resultParam: aim
+        muzzleOffset: {x: 0, y: 0}
+    - rid: 78023153938595951
+      type: {class: Repeat, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 6dec04c08b7b432ea8bdd427d2b500bc
+        graphPosition: {x: 20, y: 616}
+        comment: 
+        child:
+          rid: 78023153938595952
+        count:
+          value: 3
+          param: 
+        interval:
+          value: 10
+          param: 
+        indexParam: 
+    - rid: 78023153938595952
+      type: {class: NWayShot, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 4af06fe6087a4e63ae26461298ae08d1
+        graphPosition: {x: -40, y: 786}
+        comment: 
+        bullet:
+          preset: {fileID: 0}
+          prefab: {fileID: 5075263436617102510, guid: 002eaa0ec2cae9d4880b0a55abe8b4bb, type: 3}
+          prefabParam: 
+          damage: 5
+          range: 0
+          lifetime: 600
+          affectedByForce: 1
+          keepOffScreen: 0
+          tree: {fileID: 11400000, guid: e760574c88f45a141b5d9b5633258a0e, type: 2}
+          overrides:
+          - name: motion
+            kind: 5
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 1
+              preset: {fileID: 0}
+              steps:
+              - rid: 78023153938595953
+            arguments: []
+            bindToParent: 
+          - name: startScale
+            kind: 0
+            floatValue: 3
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            arguments: []
+            bindToParent: 
+          - name: shrinkDelay
+            kind: 1
+            floatValue: 0
+            intValue: 20
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            arguments: []
+            bindToParent: 
+          - name: shrinkFrames
+            kind: 1
+            floatValue: 0
+            intValue: 10
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            arguments: []
+            bindToParent: 
+          group: 
+        direction:
+          rid: 78023153938595954
+        rotation:
+          rid: 78023153938595955
+        muzzleOffset: {x: 0, y: 0}
+        se: 0
+        pattern:
+          wayCount:
+            value: 12
+            param: 
+          spreadAngle:
+            value: 30
+            param: 
+          radius: 0
+          startDelayFrames: 0
+          rotationOffset: 15
+    - rid: 78023153938595953
+      type: {class: VelocityMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
+      data:
+        velocity: {x: -3, y: 0, z: 0}
+        duration: 0
+    - rid: 78023153938595954
+      type: {class: FixedDirection, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        angle:
+          value: 0
+          param: aim
+    - rid: 78023153938595955
+      type: {class: InheritRotation, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data: 

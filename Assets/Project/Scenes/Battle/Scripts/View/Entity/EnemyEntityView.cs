@@ -10,6 +10,10 @@ namespace Project.Scenes.Battle.Scripts.View.Entity
 
         Color originalBodyColor;
         bool originalColorCaptured;
+        Color? tint;
+
+        // 被弾の点滅をしていないときの色
+        Color RestingColor => tint ?? originalBodyColor;
 
         void Reset()
         {
@@ -37,14 +41,21 @@ namespace Project.Scenes.Battle.Scripts.View.Entity
                 originalBodyColor = bodySpriteRenderer.color;
                 originalColorCaptured = true;
             }
-            bodySpriteRenderer.color = active ? flashColor : originalBodyColor;
+            bodySpriteRenderer.color = active ? flashColor : RestingColor;
+        }
+
+        // null で元の色に戻す
+        protected void SetTint(Color? color)
+        {
+            tint = color;
+            ResetDamageFlash();
         }
 
         public void ResetDamageFlash()
         {
             if (bodySpriteRenderer == null) return;
             if (!originalColorCaptured) return;
-            bodySpriteRenderer.color = originalBodyColor;
+            bodySpriteRenderer.color = RestingColor;
         }
     }
 }

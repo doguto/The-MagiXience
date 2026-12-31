@@ -47,11 +47,20 @@ MonoBehaviour:
         - rid: 78023153938595862
         - rid: 78023153938595863
         - rid: 78023153938595864
+        - rid: 78023153938595956
+        - rid: 78023153938595957
+        - rid: 78023153938595958
+        - rid: 78023153938595978
+        - rid: 78023153938595979
+        - rid: 78023153938595980
+        - rid: 78023153938596011
+        - rid: 78023153938596012
+        - rid: 78023153938596013
     - rid: 78022819618750550
       type: {class: Until, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: 1f83ac4fcea043e6ae399b8356308c6d
-        graphPosition: {x: -1380, y: 616}
+        graphPosition: {x: -2640, y: 616}
         comment: 
         child:
           rid: 78022819618750552
@@ -62,7 +71,7 @@ MonoBehaviour:
       type: {class: SubTree, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: 6cfbae7da80f4eb0bdadbafd6ee72439
-        graphPosition: {x: -540, y: 786}
+        graphPosition: {x: -1800, y: 786}
         comment: 
         tree: {fileID: 11400000, guid: ab305070cdef0074abd78820da477c6f, type: 2}
         treeParam: 
@@ -71,7 +80,7 @@ MonoBehaviour:
       type: {class: SubTree, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: be8a1749d7b54530a37ab89bdde7a6dc
-        graphPosition: {x: -1380, y: 786}
+        graphPosition: {x: -2640, y: 786}
         comment: 
         tree: {fileID: 11400000, guid: 22bd7a47eba196d4ab93a1cc0ff6db2f, type: 2}
         treeParam: 
@@ -80,7 +89,7 @@ MonoBehaviour:
       type: {class: Until, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: 8cb0bd9bea734fa6b654a77b560aa3a5
-        graphPosition: {x: -540, y: 616}
+        graphPosition: {x: -1800, y: 616}
         comment: 
         child:
           rid: 78022819618750551
@@ -91,21 +100,21 @@ MonoBehaviour:
       type: {class: ClearBullets, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: 13a9c47ac2ba448ba5d354ced3ca0f08
-        graphPosition: {x: -1100, y: 616}
+        graphPosition: {x: -2360, y: 616}
         comment: 
         clearEnemies: 0
     - rid: 78023114474651725
       type: {class: ClearBullets, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: 4f25fbeb06b4434aa65824d7751fb032
-        graphPosition: {x: -260, y: 616}
+        graphPosition: {x: -1520, y: 616}
         comment: 
         clearEnemies: 0
     - rid: 78023114474651726
       type: {class: Wait, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: 65b33a0284c141519481f447d55b3ae2
-        graphPosition: {x: -820, y: 616}
+        graphPosition: {x: -2080, y: 616}
         comment: 
         frames:
           value: 60
@@ -114,7 +123,7 @@ MonoBehaviour:
       type: {class: Wait, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: e22286026c974d86bf95bd2aa3c053b9
-        graphPosition: {x: 20, y: 616}
+        graphPosition: {x: -1240, y: 616}
         comment: 
         frames:
           value: 60
@@ -153,7 +162,7 @@ MonoBehaviour:
       type: {class: Until, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: b08551f024134321ae43d19b17d3fd5b
-        graphPosition: {x: 300, y: 616}
+        graphPosition: {x: -960, y: 616}
         comment: "\u30DF\u30CB\u30DC\u30E0"
         child:
           rid: 78023153938595865
@@ -164,14 +173,14 @@ MonoBehaviour:
       type: {class: ClearBullets, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: 165281a2f21b4f629537d016c00d9a01
-        graphPosition: {x: 580, y: 616}
+        graphPosition: {x: -680, y: 616}
         comment: 
         clearEnemies: 0
     - rid: 78023153938595864
       type: {class: Wait, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: 491e79f898034156a5c143599eda2d16
-        graphPosition: {x: 860, y: 616}
+        graphPosition: {x: -400, y: 616}
         comment: 
         frames:
           value: 60
@@ -180,7 +189,7 @@ MonoBehaviour:
       type: {class: SubTree, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         guid: fa1448996976497b8ef0edfb57ef18c0
-        graphPosition: {x: 300, y: 786}
+        graphPosition: {x: -960, y: 786}
         comment: 
         tree: {fileID: 11400000, guid: 4da4252516e64fe4fa4f4e89634f4660, type: 2}
         treeParam: 
@@ -189,3 +198,139 @@ MonoBehaviour:
       type: {class: Constant, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
         value: 0
+    - rid: 78023153938595956
+      type: {class: Until, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 81c5b34fc40c4be585c6d9fd1d201e59
+        graphPosition: {x: -120, y: 616}
+        comment: "\u5927\u304D\u3055\u304C\u5909\u308F\u308B\u5F3E (\u4EEE)"
+        child:
+          rid: 78023153938595959
+        condition:
+          rid: 78023153938595960
+        onChildCompleted: 0
+    - rid: 78023153938595957
+      type: {class: ClearBullets, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: b92b049407a94ceaaa848aed257563b7
+        graphPosition: {x: 160, y: 616}
+        comment: 
+        clearEnemies: 0
+    - rid: 78023153938595958
+      type: {class: Wait, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: f143e48912f745b88643a7a0c6e32914
+        graphPosition: {x: 440, y: 616}
+        comment: 
+        frames:
+          value: 60
+          param: 
+    - rid: 78023153938595959
+      type: {class: SubTree, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 127a3fe9da3c41cdbfe2c07c51eceb5d
+        graphPosition: {x: -120, y: 786}
+        comment: 
+        tree: {fileID: 11400000, guid: 6064ee64888aba8458bb46ff37778f34, type: 2}
+        treeParam: 
+        overrides: []
+    - rid: 78023153938595960
+      type: {class: Constant, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        value: 0
+    - rid: 78023153938595978
+      type: {class: Until, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: ec5e1428196a4bdcb691355a73e79713
+        graphPosition: {x: 720, y: 616}
+        comment: "\u98A8\u8ECA (\u4EEE)"
+        child:
+          rid: 78023153938595998
+        condition:
+          rid: 78023153938595982
+        onChildCompleted: 0
+    - rid: 78023153938595979
+      type: {class: ClearBullets, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 294cc6af9be74af49a8c2e9bbd6b07ff
+        graphPosition: {x: 1000, y: 616}
+        comment: 
+        clearEnemies: 1
+    - rid: 78023153938595980
+      type: {class: Wait, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: dace5ec904ad4da3af07d9493e4b6ca9
+        graphPosition: {x: 1280, y: 616}
+        comment: 
+        frames:
+          value: 60
+          param: 
+    - rid: 78023153938595981
+      type: {class: SubTree, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: b469ad38d1e94018b261cce18249ddc1
+        graphPosition: {x: 720, y: 938}
+        comment: 
+        tree: {fileID: 11400000, guid: 65b265848f4d7a74880845e2bd57db07, type: 2}
+        treeParam: 
+        overrides: []
+    - rid: 78023153938595982
+      type: {class: Constant, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        value: 0
+    - rid: 78023153938595998
+      type: {class: WithBossGuard, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 94ca20c63b5643b590cd7312af3de392
+        graphPosition: {x: 720, y: 786}
+        comment: 
+        child:
+          rid: 78023153938595981
+    - rid: 78023153938596011
+      type: {class: Until, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 59f8a66d6c6e47cb92ceb39679190190
+        graphPosition: {x: 1560, y: 616}
+        comment: "\u52D5\u304F\u98A8\u8ECA (\u4EEE)"
+        child:
+          rid: 78023153938596014
+        condition:
+          rid: 78023153938596015
+        onChildCompleted: 0
+    - rid: 78023153938596012
+      type: {class: ClearBullets, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 6b4df4ab01ef4593b8536163db947f2a
+        graphPosition: {x: 1840, y: 616}
+        comment: 
+        clearEnemies: 1
+    - rid: 78023153938596013
+      type: {class: Wait, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 1fb1f94ad4974ffea6fe49f0d6a78368
+        graphPosition: {x: 2120, y: 616}
+        comment: 
+        frames:
+          value: 60
+          param: 
+    - rid: 78023153938596014
+      type: {class: WithBossGuard, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: cbd6e0c83f78484c856dfd00c930d5c0
+        graphPosition: {x: 1560, y: 786}
+        comment: 
+        child:
+          rid: 78023153938596016
+    - rid: 78023153938596015
+      type: {class: Constant, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        value: 0
+    - rid: 78023153938596016
+      type: {class: SubTree, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: bdedd0afc3db41efb7bbe8b3df19773c
+        graphPosition: {x: 1560, y: 938}
+        comment: 
+        tree: {fileID: 11400000, guid: 186cca696f508434bb6d738d9668cfc9, type: 2}
+        treeParam: 
+        overrides: []

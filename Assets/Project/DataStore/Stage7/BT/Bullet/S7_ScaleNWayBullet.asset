@@ -1,0 +1,151 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c24cd462479be545a2d26c29aa87bb1, type: 3}
+  m_Name: S7_ScaleNWayBullet
+  m_EditorClassIdentifier: 
+  root:
+    rid: 78023153938595940
+  detachedNodes: []
+  parameters:
+  - name: motion
+    kind: 5
+    floatValue: 0
+    intValue: 0
+    boolValue: 0
+    vector2Value: {x: 0, y: 0}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 1
+      preset: {fileID: 0}
+      steps:
+      - rid: 78023153938595941
+    arguments: []
+    bindToParent: 
+  - name: startScale
+    kind: 0
+    floatValue: 3
+    intValue: 0
+    boolValue: 0
+    vector2Value: {x: 0, y: 0}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    arguments: []
+    bindToParent: 
+  - name: shrinkDelay
+    kind: 1
+    floatValue: 0
+    intValue: 68
+    boolValue: 0
+    vector2Value: {x: 0, y: 0}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    arguments: []
+    bindToParent: 
+  - name: shrinkFrames
+    kind: 1
+    floatValue: 0
+    intValue: 10
+    boolValue: 0
+    vector2Value: {x: 0, y: 0}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    arguments: []
+    bindToParent: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 78023153938595940
+      type: {class: Parallel, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 1e8a7d4bbc0c440b855f8aa986d8bcc0
+        graphPosition: {x: -120, y: 124}
+        comment: 
+        children:
+        - rid: 78023153938595942
+        - rid: 78023153938595943
+        policy: 0
+        duration:
+          value: 0
+          param: 
+    - rid: 78023153938595941
+      type: {class: VelocityMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
+      data:
+        velocity: {x: -3, y: 0, z: 0}
+        duration: 0
+    - rid: 78023153938595942
+      type: {class: Sequence, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: e288d48d84564a6797dc18421c8cad67
+        graphPosition: {x: -260, y: 294}
+        comment: 
+        children:
+        - rid: 78023153938595944
+        - rid: 78023153938595945
+        - rid: 78023153938595946
+    - rid: 78023153938595943
+      type: {class: Move, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 761b84e4a8d143439e86de252858c3b9
+        graphPosition: {x: 20, y: 294}
+        comment: 
+        motion:
+          value:
+            source: 0
+            preset: {fileID: 0}
+            steps: []
+          param: motion
+    - rid: 78023153938595944
+      type: {class: ScaleBullet, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 250bbbdd151640e0b8256a3f0eb79c8f
+        graphPosition: {x: -540, y: 446}
+        comment: 
+        scale:
+          value: 0
+          param: startScale
+        frames:
+          value: 0
+          param: 
+    - rid: 78023153938595945
+      type: {class: Wait, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: c8bd64ba0ac34df18bf1f21a76551f94
+        graphPosition: {x: -260, y: 446}
+        comment: 
+        frames:
+          value: 0
+          param: shrinkDelay
+    - rid: 78023153938595946
+      type: {class: ScaleBullet, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 134ec1a3f8fb462187e91ff66006d7bf
+        graphPosition: {x: 20, y: 446}
+        comment: 
+        scale:
+          value: 1
+          param: 
+        frames:
+          value: 0
+          param: shrinkFrames

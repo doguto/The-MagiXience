@@ -1,0 +1,286 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1086a0e0fb4aa04cac20f88c0314481, type: 3}
+  m_Name: S7_WindmillMoving
+  m_EditorClassIdentifier: 
+  root:
+    rid: 78023153938596003
+  detachedNodes: []
+  parameters: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 78023153938596003
+      type: {class: Sequence, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: ee8822d1d50b4d319e3129dc6090b559
+        graphPosition: {x: -120, y: 124}
+        comment: 
+        children:
+        - rid: 78023153938596004
+        - rid: 78023153938596005
+    - rid: 78023153938596004
+      type: {class: Spawn, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 3812668837d742fa94201d820139b809
+        graphPosition: {x: -260, y: 276}
+        comment: 
+        prefab: {fileID: 5361816259105471563, guid: 758703adffc014a4f878c13e9ce67b67, type: 3}
+        tree: {fileID: 11400000, guid: 85bacf3634df199499a6621815e9faa5, type: 2}
+        arguments:
+          values:
+          - name: position
+            kind: 3
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            arguments: []
+            bindToParent: 
+          - name: motion
+            kind: 5
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 1
+              preset: {fileID: 0}
+              steps:
+              - rid: 78023153938596006
+            arguments: []
+            bindToParent: 
+          - name: attack
+            kind: 6
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 11400000, guid: 08ebcd24e31a9484395df5375552189d, type: 2}
+            objectType: Project.Scenes.Battle.Scripts.BehaviorTree.CommonTreeAsset,
+              Presenter
+            motionValue:
+              source: 0
+              preset: {fileID: 0}
+              steps: []
+            arguments:
+            - rid: 78023153938596018
+            - rid: 78023153938596020
+            bindToParent: 
+    - rid: 78023153938596005
+      type: {class: WaitUntil, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 1af70d487d454b598e1fd3ecb035a8ec
+        graphPosition: {x: 20, y: 276}
+        comment: "\u58CA\u3059\u307E\u3067"
+        condition:
+          rid: 78023153938596007
+    - rid: 78023153938596006
+      type: {class: SpinMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
+      data:
+        inner:
+          source: 1
+          preset: {fileID: 0}
+          steps:
+          - rid: 78023153938596008
+          - rid: 78023153938596009
+        angularSpeed: 54
+    - rid: 78023153938596007
+      type: {class: NoActiveEnemies, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data: 
+    - rid: 78023153938596008
+      type: {class: PathMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
+      data:
+        waypoints:
+        - {x: 3.7, y: 1.55, z: 0}
+        - {x: 3.7, y: 3.1, z: 0}
+        - {x: 3.41, y: 3.81, z: 0}
+        - {x: 2.7, y: 4.1, z: 0}
+        - {x: 2, y: 4.1, z: 0}
+        duration: 1.77
+        shape: 0
+        ease:
+          easeValue: 1
+          customCurve:
+            serializedVersion: 2
+            m_Curve: []
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+          curvePreset: {fileID: 0}
+        isRelative: 0
+    - rid: 78023153938596009
+      type: {class: LoopMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
+      data:
+        loop: 1
+        loopCount: 0
+        entries:
+        - motion:
+            source: 1
+            preset: {fileID: 0}
+            steps:
+            - rid: 78023153938596010
+          repeatCount: 1
+    - rid: 78023153938596010
+      type: {class: PathMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
+      data:
+        waypoints:
+        - {x: 0.62, y: 4.1, z: 0}
+        - {x: -0.75, y: 4.1, z: 0}
+        - {x: -2.12, y: 4.1, z: 0}
+        - {x: -3.5, y: 4.1, z: 0}
+        - {x: -4.22, y: 3.8, z: 0}
+        - {x: -4.53, y: 3.07, z: 0}
+        - {x: -4.22, y: 2.35, z: 0}
+        - {x: -3.5, y: 2.05, z: 0}
+        - {x: -2, y: 2.05, z: 0}
+        - {x: -0.5, y: 2.05, z: 0}
+        - {x: 1, y: 2.05, z: 0}
+        - {x: 1.72, y: 1.75, z: 0}
+        - {x: 2.03, y: 1.02, z: 0}
+        - {x: 1.72, y: 0.3, z: 0}
+        - {x: 1, y: 0, z: 0}
+        - {x: -0.5, y: 0, z: 0}
+        - {x: -2, y: 0, z: 0}
+        - {x: -3.5, y: 0, z: 0}
+        - {x: -4.22, y: -0.3, z: 0}
+        - {x: -4.53, y: -1.03, z: 0}
+        - {x: -4.22, y: -1.75, z: 0}
+        - {x: -3.5, y: -2.05, z: 0}
+        - {x: -2, y: -2.05, z: 0}
+        - {x: -0.5, y: -2.05, z: 0}
+        - {x: 1, y: -2.05, z: 0}
+        - {x: 1.72, y: -2.35, z: 0}
+        - {x: 2.03, y: -3.07, z: 0}
+        - {x: 1.72, y: -3.8, z: 0}
+        - {x: 1, y: -4.1, z: 0}
+        - {x: -0.54, y: -4.1, z: 0}
+        - {x: -2.08, y: -4.1, z: 0}
+        - {x: -3.62, y: -4.1, z: 0}
+        - {x: -5.16, y: -4.1, z: 0}
+        - {x: -6.7, y: -4.1, z: 0}
+        - {x: -7.41, y: -3.81, z: 0}
+        - {x: -7.7, y: -3.1, z: 0}
+        - {x: -7.7, y: -1.55, z: 0}
+        - {x: -7.7, y: 0, z: 0}
+        - {x: -7.7, y: 1.55, z: 0}
+        - {x: -7.7, y: 3.1, z: 0}
+        - {x: -7.41, y: 3.81, z: 0}
+        - {x: -6.7, y: 4.1, z: 0}
+        - {x: -5.16, y: 4.1, z: 0}
+        - {x: -3.62, y: 4.1, z: 0}
+        - {x: -2.08, y: 4.1, z: 0}
+        - {x: -0.54, y: 4.1, z: 0}
+        - {x: 1, y: 4.1, z: 0}
+        - {x: 1.72, y: 3.8, z: 0}
+        - {x: 2.03, y: 3.07, z: 0}
+        - {x: 1.72, y: 2.35, z: 0}
+        - {x: 1, y: 2.05, z: 0}
+        - {x: -0.5, y: 2.05, z: 0}
+        - {x: -2, y: 2.05, z: 0}
+        - {x: -3.5, y: 2.05, z: 0}
+        - {x: -4.22, y: 1.75, z: 0}
+        - {x: -4.53, y: 1.02, z: 0}
+        - {x: -4.22, y: 0.3, z: 0}
+        - {x: -3.5, y: 0, z: 0}
+        - {x: -2, y: 0, z: 0}
+        - {x: -0.5, y: 0, z: 0}
+        - {x: 1, y: 0, z: 0}
+        - {x: 1.72, y: -0.3, z: 0}
+        - {x: 2.03, y: -1.02, z: 0}
+        - {x: 1.72, y: -1.75, z: 0}
+        - {x: 1, y: -2.05, z: 0}
+        - {x: -0.5, y: -2.05, z: 0}
+        - {x: -2, y: -2.05, z: 0}
+        - {x: -3.5, y: -2.05, z: 0}
+        - {x: -4.22, y: -2.35, z: 0}
+        - {x: -4.53, y: -3.07, z: 0}
+        - {x: -4.22, y: -3.8, z: 0}
+        - {x: -3.5, y: -4.1, z: 0}
+        - {x: -2.04, y: -4.1, z: 0}
+        - {x: -0.59, y: -4.1, z: 0}
+        - {x: 0.87, y: -4.1, z: 0}
+        - {x: 2.33, y: -4.1, z: 0}
+        - {x: 3.79, y: -4.1, z: 0}
+        - {x: 5.24, y: -4.1, z: 0}
+        - {x: 6.7, y: -4.1, z: 0}
+        - {x: 7.41, y: -3.81, z: 0}
+        - {x: 7.7, y: -3.1, z: 0}
+        - {x: 7.7, y: -1.55, z: 0}
+        - {x: 7.7, y: 0, z: 0}
+        - {x: 7.7, y: 1.55, z: 0}
+        - {x: 7.7, y: 3.1, z: 0}
+        - {x: 7.41, y: 3.81, z: 0}
+        - {x: 6.7, y: 4.1, z: 0}
+        - {x: 5.13, y: 4.1, z: 0}
+        - {x: 3.57, y: 4.1, z: 0}
+        - {x: 2, y: 4.1, z: 0}
+        duration: 35.5
+        shape: 0
+        ease:
+          easeValue: 1
+          customCurve:
+            serializedVersion: 2
+            m_Curve: []
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+          curvePreset: {fileID: 0}
+        isRelative: 0
+    - rid: 78023153938596018
+      type: {class: TreeParameter, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        name: motion
+        kind: 5
+        floatValue: 0
+        intValue: 0
+        boolValue: 0
+        vector2Value: {x: 0, y: 0}
+        objectValue: {fileID: 0}
+        objectType: 
+        motionValue:
+          source: 1
+          preset: {fileID: 0}
+          steps:
+          - rid: 78023153938596019
+        arguments: []
+        bindToParent: 
+    - rid: 78023153938596019
+      type: {class: VelocityMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
+      data:
+        velocity: {x: -2, y: 0, z: 0}
+        duration: 0
+    - rid: 78023153938596020
+      type: {class: TreeParameter, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        name: interval
+        kind: 0
+        floatValue: 9
+        intValue: 0
+        boolValue: 0
+        vector2Value: {x: 0, y: 0}
+        objectValue: {fileID: 0}
+        objectType: 
+        motionValue:
+          source: 0
+          preset: {fileID: 0}
+          steps: []
+        arguments: []
+        bindToParent: 
