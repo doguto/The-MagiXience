@@ -22,7 +22,7 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
         [Tooltip("風など")] public bool affectedByForce = true;
         [Tooltip("画面外に出ても消さず、寿命で消す。画面に戻ってくる弾用。寿命 0 のときは無効")] public bool keepOffScreen;
         public BulletTreeAsset tree;
-        public List<TreeParameter> overrides = new();
+        [TreeOverrides(nameof(tree))] public List<TreeParameter> overrides = new();
         [Tooltip("合図の宛先グループ")] public string group;
 
         public override string ToString()
@@ -39,7 +39,7 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
         public BulletConfig Resolve(TreeScope scope)
         {
             var resolvedPrefab = ResolvePrefab(scope);
-            var arguments = DetachArguments(scope);
+            var arguments = ParamObjects.Detach(scope, overrides);
             if (preset == null && resolvedPrefab == prefab && arguments == overrides) return this;
 
             var copy = (BulletConfig)MemberwiseClone();
@@ -75,20 +75,6 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
                 if (!string.IsNullOrEmpty(o.BindToParent) && scope.HasVariable(o.BindToParent)) return true;
             }
             return false;
-        }
-
-        // 差し替えがなければ元のリストを返す。TreePool はリストの同一性で使い回すツリーを決める
-        List<TreeParameter> DetachArguments(TreeScope scope)
-        {
-            List<TreeParameter> detached = null;
-            for (var i = 0; i < overrides.Count; i++)
-            {
-                var argument = overrides[i].Detach(scope);
-                if (detached == null && argument == overrides[i]) continue;
-                detached ??= new List<TreeParameter>(overrides);
-                detached[i] = argument;
-            }
-            return detached ?? overrides;
         }
 
         BulletEntityPresenter ResolvePrefab(TreeScope scope)

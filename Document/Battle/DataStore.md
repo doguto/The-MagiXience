@@ -166,7 +166,7 @@ Addressables には「アドレス = アセットパス」で Default Local Grou
 |---|---|
 | `root` | ルートノード（`[SerializeReference]`） |
 | `detachedNodes` | エディタ上で未接続のノード。実行時は使わない |
-| `parameters` | ツリーパラメータ（`TreeParameter`）。SubTree / BulletConfig から上書きできる。Spawn では tree のパラメータが入力欄になり、全部の値を Spawn が持つ |
+| `parameters` | ツリーパラメータ（`TreeParameter`）。`[TreeOverrides]` の欄（SubTree / BulletConfig / SetDespawnBehavior）から上書きできる。Spawn では tree のパラメータが入力欄になり、全部の値を Spawn が持つ |
 
 ノードはすべて同じアセットの `references` セクションに `rid` 付きで保存される（`SerializeReference` の YAML 形式）。手で YAML を編集せず、`Window > Battle > Behavior Tree Editor` で編集すること。
 

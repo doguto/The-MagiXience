@@ -39,11 +39,14 @@ namespace Project.Scenes.Battle.Scripts.View
         [SerializeField, Min(0.01f), Tooltip("点の間隔(ワールド単位)")]
         float dotSpacing = 0.4f;
 
-        [SerializeField, Min(0.01f), Tooltip("点1つの大きさ(ワールド単位)")]
+        [SerializeField, Min(0.01f), Tooltip("Width が 0 のときの太さ")]
         float dotSize = 0.12f;
 
-        [SerializeField, Min(0f), Tooltip("線の太さ(進行方向に直交、ワールド単位)。0以下なら dotSize を流用(従来通りの正方形の点になる)")]
+        [SerializeField, Min(0f), Tooltip("線の太さ(進行方向に直交、ワールド単位)。0以下なら dotSize を流用")]
         float width;
+
+        [SerializeField, Min(0.01f), Tooltip("点の長さ ÷ 太さ")]
+        float dotAspect = 0.6f;
 
         [SerializeField, Min(0f), Tooltip("原点から最初の点までの距離")]
         float startOffset = 0.5f;
@@ -133,6 +136,7 @@ namespace Project.Scenes.Battle.Scripts.View
         {
             var sprite = dotSprite != null ? dotSprite : GetFallbackSprite(dotShape);
             var dotWidth = width > 0f ? width : dotSize;
+            var dotLength = dotWidth * dotAspect;
             var count = Mathf.Max(1, Mathf.FloorToInt((length - startOffset) / dotSpacing) + 1);
 
             if (dotRoot == null)
@@ -153,8 +157,8 @@ namespace Project.Scenes.Battle.Scripts.View
                 renderer.sortingLayerName = sortingLayerName;
                 renderer.sortingOrder = sortingOrder;
                 // スプライトは 1x1 ワールド単位で生成しているので、localScale がそのまま点の大きさになる。
-                // X=dotSize(進行方向) / Y=dotWidth(太さ) を独立させて、線の太さだけを変えられるようにする
-                dot.transform.localScale = new Vector3(dotSize, dotWidth, 1f);
+                // X=dotLength(進行方向) / Y=dotWidth(太さ) を独立させて、線の太さだけを変えられるようにする
+                dot.transform.localScale = new Vector3(dotLength, dotWidth, 1f);
 
                 dots.Add(renderer);
             }
@@ -308,7 +312,7 @@ namespace Project.Scenes.Battle.Scripts.View
             }
             texture.Apply();
 
-            // pivotは中心。localScale(dotSize, dotWidth)でそのまま1点分の大きさに収まる
+            // pivotは中心。localScale(dotLength, dotWidth)でそのまま1点分の大きさに収まる
             fallbackChevronSprite = Sprite.Create(texture, new Rect(0f, 0f, size, size), new Vector2(0.5f, 0.5f), size);
             fallbackChevronSprite.hideFlags = HideFlags.HideAndDontSave;
             return fallbackChevronSprite;

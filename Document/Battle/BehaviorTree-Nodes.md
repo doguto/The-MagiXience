@@ -208,6 +208,14 @@ Until / CheckCondition / WaitUntil の `condition` に設定する。
 
 `NWayShot` など `ShotNode` 系の弾の引数をこのパラメータに結び付けると、撃つ瞬間の値が弾に渡る（`Calc` や `indexParam` の数値も同じ）。この弾はツリーを使い回さず 1 発ごとに複製するので、大量にばらまく弾には使わない。
 
+### PlayerPosition
+
+実行した時点の自機の位置（ワールド）をパラメータに書き込み、即 Success。自機がいなければ書き込まない。
+
+| フィールド | 説明 |
+|---|---|
+| `resultParam` | 書き込む先のパラメータ名（Vector2） |
+
 ### CheckCondition
 
 条件を 1 回評価し、成立なら Success、不成立なら Failure。条件未設定なら Success。カテゴリは Condition。

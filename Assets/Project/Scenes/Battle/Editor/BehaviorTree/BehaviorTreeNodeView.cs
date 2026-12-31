@@ -169,15 +169,6 @@ namespace Project.Scenes.Battle.Editor.BehaviorTree
                     continue;
                 }
                 if (HiddenFields.Contains(field.name)) continue;
-                if (nodeType == typeof(SubTree) && field.name == "overrides")
-                {
-                    var tree = fields.Find(f => f.name == "tree");
-                    if (tree != null)
-                    {
-                        body.Add(SubTreeOverridesField.Create(field, tree, onChanged));
-                        continue;
-                    }
-                }
                 var element = BindField(field, onChanged);
                 body.Add(element);
                 ApplyShowWhen(nodeType, field, fields, element);
