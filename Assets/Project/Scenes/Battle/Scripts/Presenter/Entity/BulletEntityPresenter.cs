@@ -67,7 +67,7 @@ namespace Project.Scenes.Battle.Scripts.Presenter.Entity
             var offsetRotation = rotation == default ? Quaternion.identity : rotation;
             var resolvedRotation = offsetRotation * baseRotation;
             transform.SetPositionAndRotation(position, resolvedRotation);
-            transform.localScale = new Vector3(baseScale.x * scale, baseScale.y * scale, baseScale.z);
+            SetScale(scale);
 
             if (model == null)
             {
@@ -82,10 +82,15 @@ namespace Project.Scenes.Battle.Scripts.Presenter.Entity
             isInPool = false;
             view.ResetView();
             SetCollidersEnabled(hasCollision);
-
-            // 毎フレーム bounds を計算するとコストが高いため生成時に求める
-            screenMargin = spriteRenderer.bounds.extents.magnitude + 0.1f;
             return resolvedRotation;
+        }
+
+        /// <param name="scale">Prefab本来の大きさに対する倍率</param>
+        public void SetScale(float scale)
+        {
+            transform.localScale = new Vector3(baseScale.x * scale, baseScale.y * scale, baseScale.z);
+            // 毎フレーム bounds を計算するとコストが高いため、大きさが変わるときだけ求める
+            screenMargin = spriteRenderer.bounds.extents.magnitude + 0.1f;
         }
 
         // modelはプールから再利用されても同一インスタンスのため、購読は生成時の1回のみ行う

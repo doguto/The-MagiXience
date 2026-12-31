@@ -62,6 +62,13 @@ namespace Project.Scenes.Battle.Scripts.Runtime
             }
         }
 
+        // scale は Prefab 本来の大きさに対する倍率。見た目と当たり判定が一緒に変わる
+        public void SetScale(float scale)
+        {
+            Scale = scale;
+            Presenter.SetScale(scale);
+        }
+
         public void Despawn() => System.MarkDespawn(this, DespawnReason.Despawned);
 
         public void SetDespawnBehavior(DespawnBehavior behavior) => DespawnBehavior = behavior;
