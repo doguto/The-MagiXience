@@ -24,6 +24,10 @@ namespace Project.Scenes.Battle.Scripts.View.Entity
             new(0.85f, 0.10f, 0.10f), // 赤
         };
 
+        [Header("Guard")]
+        [Tooltip("攻撃を弾いている間の色。既定は自機のチャージ完了時と同じ")]
+        [SerializeField] Color guardColor = new(1f, 1f, 0.5613208f, 0.4627451f);
+
         readonly List<GameObject> bands = new();
         RectTransform maskRect;
         float fullWidth;
@@ -34,6 +38,8 @@ namespace Project.Scenes.Battle.Scripts.View.Entity
             if (hpBarMask != null) maskRect = hpBarMask.rectTransform;
             SetHpBreaks(System.Array.Empty<float>());
         }
+
+        public void SetGuardActive(bool active) => SetTint(active ? guardColor : null);
 
         /// <summary>
         /// 区切り (0〜1、大きい順) から色帯を作り直す。区間 i は [区切り i, 区切り i-1] の範囲。

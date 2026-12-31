@@ -5,6 +5,7 @@ using UniRx;
 using UnityEngine;
 using Project.Scenes.Battle.Scripts.Model.Entity;
 using Project.Scenes.Battle.Scripts.View.Entity;
+using Project.Scripts.Extensions;
 using Project.Scripts.Presenter;
 
 namespace Project.Scenes.Battle.Scripts.Presenter.Entity
@@ -52,10 +53,22 @@ namespace Project.Scenes.Battle.Scripts.Presenter.Entity
                 .Subscribe(_ => HandleDeath())
                 .AddTo(disposables);
 
+            model.OnIneffectiveHit
+                .TakeUntil(model.OnDeath)
+                .Subscribe(_ => soundManager?.PlaySE(SeType.Metal))
+                .AddTo(disposables);
+
             SubscribeToDamageFlash();
             SubscribeToHpBar();
 
             view.UpdatePosition(transform.position);
+        }
+
+        // 通常攻撃もチャージ攻撃も弾く。弾いている間は見た目も変える
+        public void SetGuard(bool active)
+        {
+            model.SetInvincible(active);
+            view.SetGuardActive(active);
         }
 
         void SubscribeToHpBar()
