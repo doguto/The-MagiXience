@@ -1,0 +1,231 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c24cd462479be545a2d26c29aa87bb1, type: 3}
+  m_Name: S7_MiniBombPoint
+  m_EditorClassIdentifier: 
+  root:
+    rid: 78023153938595840
+  detachedNodes: []
+  parameters:
+  - name: position
+    kind: 3
+    floatValue: 0
+    intValue: 0
+    boolValue: 0
+    vector2Value: {x: 0, y: 0}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    arguments: []
+    bindToParent: 
+  - name: radius
+    kind: 0
+    floatValue: 1.2
+    intValue: 0
+    boolValue: 0
+    vector2Value: {x: 0, y: 0}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    arguments: []
+    bindToParent: 
+  - name: warningFrames
+    kind: 1
+    floatValue: 0
+    intValue: 60
+    boolValue: 0
+    vector2Value: {x: 0, y: 0}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    arguments: []
+    bindToParent: 
+  - name: bodyFrames
+    kind: 1
+    floatValue: 0
+    intValue: 18
+    boolValue: 0
+    vector2Value: {x: 0, y: 0}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    arguments: []
+    bindToParent: 
+  - name: wayCount
+    kind: 1
+    floatValue: 0
+    intValue: 4
+    boolValue: 0
+    vector2Value: {x: 0, y: 0}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    arguments: []
+    bindToParent: 
+  - name: bulletCount
+    kind: 1
+    floatValue: 0
+    intValue: 5
+    boolValue: 0
+    vector2Value: {x: 0, y: 0}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    arguments: []
+    bindToParent: 
+  - name: spacing
+    kind: 0
+    floatValue: 0.75
+    intValue: 0
+    boolValue: 0
+    vector2Value: {x: 0, y: 0}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    arguments: []
+    bindToParent: 
+  - name: distance
+    kind: 0
+    floatValue: 16
+    intValue: 0
+    boolValue: 0
+    vector2Value: {x: 0, y: 0}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    arguments: []
+    bindToParent: 
+  - name: initialSpeed
+    kind: 0
+    floatValue: 4
+    intValue: 0
+    boolValue: 0
+    vector2Value: {x: 0, y: 0}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    arguments: []
+    bindToParent: 
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 1000
+      type: {class: GatherShot, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 28e01b095361485badba4c35f8826f79
+        graphPosition: {x: 23, y: 276}
+        comment: "\u4E88\u544A\u306E\u7D42\u308F\u308A\u306B\u5408\u308F\u305B\u3066\u96C6\u307E\u308B"
+        bullet:
+          preset: {fileID: 0}
+          prefab: {fileID: 5075263436617102510, guid: 0c3b435cdfbc9764189f9399c72981f3, type: 3}
+          prefabParam: 
+          damage: 10
+          range: 0
+          lifetime: 0
+          affectedByForce: 1
+          keepOffScreen: 1
+          tree: {fileID: 0}
+          overrides: []
+          group: 
+        frames:
+          value: 60
+          param: warningFrames
+        wayCount:
+          value: 4
+          param: wayCount
+        count:
+          value: 5
+          param: bulletCount
+        spacing:
+          value: 0.75
+          param: spacing
+        distance:
+          value: 16
+          param: distance
+        initialSpeed:
+          value: 4
+          param: initialSpeed
+        se: 0
+    - rid: 78023153938595840
+      type: {class: Sequence, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 9bed724e07114d28941463b7e6bf9935
+        graphPosition: {x: -120, y: 124}
+        comment: 
+        children:
+        - rid: 78023153938595841
+        - rid: 78023153938595842
+        - rid: 1000
+        - rid: 78023153938595847
+    - rid: 78023153938595841
+      type: {class: Place, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 47501e5722ab4a5f8903e1ad139370ab
+        graphPosition: {x: -657, y: 276}
+        comment: 
+        position:
+          value: {x: 0, y: 0}
+          param: position
+        origin: 0
+        rotation:
+          rid: -2
+    - rid: 78023153938595842
+      type: {class: SpriteBomb, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 7159dc4f68b144b2a3c97679dbc90048
+        graphPosition: {x: -377, y: 276}
+        comment: 
+        prefab: {fileID: 2186398043771807571, guid: ee71a5694f20d9f47869bf711aed22e2, type: 3}
+        radius:
+          value: 1.2
+          param: radius
+        warningFrames:
+          value: 60
+          param: warningFrames
+        bodyFrames:
+          value: 18
+          param: bodyFrames
+    - rid: 78023153938595847
+      type: {class: Despawn, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: a18ea09a51f54381a6700c579b1c5439
+        graphPosition: {x: 417, y: 276}
+        comment: 
