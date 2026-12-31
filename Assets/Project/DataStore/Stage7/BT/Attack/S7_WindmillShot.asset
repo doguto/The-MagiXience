@@ -1,0 +1,114 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1086a0e0fb4aa04cac20f88c0314481, type: 3}
+  m_Name: S7_WindmillShot
+  m_EditorClassIdentifier: 
+  root:
+    rid: 78023153938595961
+  detachedNodes: []
+  parameters: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 78023153938595961
+      type: {class: Sequence, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 7be8f9b1667b4afaaf8208613e4886ae
+        graphPosition: {x: 0, y: 0}
+        comment: 
+        children:
+        - rid: 78023153938595962
+        - rid: 78023153938595963
+    - rid: 78023153938595962
+      type: {class: Wait, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: f181186177604ec4b228a0b25f364ceb
+        graphPosition: {x: 0, y: 0}
+        comment: 
+        frames:
+          value: 80
+          param: 
+    - rid: 78023153938595963
+      type: {class: Repeat, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 7dd3ef4dd74749d097614b8ee4f525b6
+        graphPosition: {x: 0, y: 0}
+        comment: 
+        child:
+          rid: 78023153938595964
+        count:
+          value: 0
+          param: 
+        interval:
+          value: 12
+          param: 
+        indexParam: 
+    - rid: 78023153938595964
+      type: {class: NWayShot, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: ba85188d6e694a7c95790e998ee5afab
+        graphPosition: {x: 0, y: 0}
+        comment: 
+        bullet:
+          preset: {fileID: 0}
+          prefab: {fileID: 5075263436617102510, guid: 002eaa0ec2cae9d4880b0a55abe8b4bb, type: 3}
+          prefabParam: 
+          damage: 5
+          range: 0
+          lifetime: 600
+          affectedByForce: 1
+          keepOffScreen: 0
+          tree: {fileID: 11400000, guid: 2a90749bff89aa14aa2e68469ef00365, type: 2}
+          overrides:
+          - name: motion
+            kind: 5
+            floatValue: 0
+            intValue: 0
+            boolValue: 0
+            vector2Value: {x: 0, y: 0}
+            objectValue: {fileID: 0}
+            objectType: 
+            motionValue:
+              source: 1
+              preset: {fileID: 0}
+              steps:
+              - rid: 78023153938595965
+            arguments: []
+            bindToParent: 
+          group: 
+        direction:
+          rid: 78023153938595966
+        rotation:
+          rid: 78023153938595967
+        muzzleOffset: {x: 0, y: 0}
+        se: 0
+        pattern:
+          wayCount:
+            value: 4
+            param: 
+          spreadAngle:
+            value: 90
+            param: 
+          radius: 0.75
+          startDelayFrames: 0
+          rotationOffset: 45
+    - rid: 78023153938595965
+      type: {class: VelocityMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}
+      data:
+        velocity: {x: -1.5, y: 0, z: 0}
+        duration: 0
+    - rid: 78023153938595966
+      type: {class: ForwardDirection, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data: 
+    - rid: 78023153938595967
+      type: {class: InheritRotation, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data: 
