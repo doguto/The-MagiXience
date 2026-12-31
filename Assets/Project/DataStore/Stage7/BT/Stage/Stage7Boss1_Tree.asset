@@ -28,7 +28,7 @@ MonoBehaviour:
         child:
           rid: 78022660904714320
         count:
-          value: 0
+          value: 2
           param: 
         indexParam: 
     - rid: 78022660904714320
@@ -65,7 +65,7 @@ MonoBehaviour:
         child:
           rid: 78022819618750552
         condition:
-          rid: 78023114474651747
+          rid: 78023153938596034
         onChildCompleted: 0
     - rid: 78022819618750551
       type: {class: SubTree, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
@@ -94,7 +94,7 @@ MonoBehaviour:
         child:
           rid: 78022819618750551
         condition:
-          rid: 78023114474651740
+          rid: 78023153938596035
         onChildCompleted: 0
     - rid: 78023114474651724
       type: {class: ClearBullets, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
@@ -128,14 +128,6 @@ MonoBehaviour:
         frames:
           value: 60
           param: 
-    - rid: 78023114474651740
-      type: {class: Constant, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        value: 0
-    - rid: 78023114474651747
-      type: {class: Constant, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        value: 0
     - rid: 78023114474651757
       type: {class: SubTree, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -152,8 +144,9 @@ MonoBehaviour:
         graphPosition: {x: -120, y: 124}
         comment: "\u5F3E\u5E55\u3068\u3001\u8FD1\u3065\u304F\u3068\u51FA\u308B\u30DC\u30E0"
         children:
-        - rid: 78022502851543113
+        - rid: 78023153938596031
         - rid: 78023114474651757
+        - rid: 78023153938596032
         policy: 0
         duration:
           value: 0
@@ -167,7 +160,7 @@ MonoBehaviour:
         child:
           rid: 78023153938595865
         condition:
-          rid: 78023153938595866
+          rid: 78023153938596036
         onChildCompleted: 0
     - rid: 78023153938595863
       type: {class: ClearBullets, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
@@ -194,10 +187,6 @@ MonoBehaviour:
         tree: {fileID: 11400000, guid: 4da4252516e64fe4fa4f4e89634f4660, type: 2}
         treeParam: 
         overrides: []
-    - rid: 78023153938595866
-      type: {class: Constant, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        value: 0
     - rid: 78023153938595956
       type: {class: Until, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -207,7 +196,7 @@ MonoBehaviour:
         child:
           rid: 78023153938595959
         condition:
-          rid: 78023153938595960
+          rid: 78023153938596037
         onChildCompleted: 0
     - rid: 78023153938595957
       type: {class: ClearBullets, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
@@ -234,10 +223,6 @@ MonoBehaviour:
         tree: {fileID: 11400000, guid: 6064ee64888aba8458bb46ff37778f34, type: 2}
         treeParam: 
         overrides: []
-    - rid: 78023153938595960
-      type: {class: Constant, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        value: 0
     - rid: 78023153938595978
       type: {class: Until, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -247,7 +232,7 @@ MonoBehaviour:
         child:
           rid: 78023153938595998
         condition:
-          rid: 78023153938595982
+          rid: 78023153938596038
         onChildCompleted: 0
     - rid: 78023153938595979
       type: {class: ClearBullets, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
@@ -274,10 +259,6 @@ MonoBehaviour:
         tree: {fileID: 11400000, guid: 65b265848f4d7a74880845e2bd57db07, type: 2}
         treeParam: 
         overrides: []
-    - rid: 78023153938595982
-      type: {class: Constant, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        value: 0
     - rid: 78023153938595998
       type: {class: WithBossGuard, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -295,7 +276,7 @@ MonoBehaviour:
         child:
           rid: 78023153938596014
         condition:
-          rid: 78023153938596015
+          rid: 78023153938596039
         onChildCompleted: 0
     - rid: 78023153938596012
       type: {class: ClearBullets, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
@@ -321,10 +302,6 @@ MonoBehaviour:
         comment: 
         child:
           rid: 78023153938596016
-    - rid: 78023153938596015
-      type: {class: Constant, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
-      data:
-        value: 0
     - rid: 78023153938596016
       type: {class: SubTree, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
       data:
@@ -334,3 +311,62 @@ MonoBehaviour:
         tree: {fileID: 11400000, guid: 186cca696f508434bb6d738d9668cfc9, type: 2}
         treeParam: 
         overrides: []
+    - rid: 78023153938596031
+      type: {class: Sequence, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: f96d3574f1a947ed822179d1edb362e0
+        graphPosition: {x: -400, y: 294}
+        comment: 
+        children:
+        - rid: 78022502851543113
+        - rid: 78023153938596033
+    - rid: 78023153938596032
+      type: {class: DefeatBoss, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: ebdb1d4560a64415827ed8d792a8cd88
+        graphPosition: {x: 160, y: 294}
+        comment: "\u5185\u90E8 HP (\u4EEE)"
+        totalDamage: 2400
+    - rid: 78023153938596033
+      type: {class: DefeatBoss, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        guid: 5cf712cb17f84c13a600aa0b274dfe3d
+        graphPosition: {x: -260, y: 446}
+        comment: "2 \u5468\u3057\u305F\u3089\u7D42\u4E86"
+        totalDamage: 0
+    - rid: 78023153938596034
+      type: {class: FrameElapsed, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        frames:
+          value: 1200
+          param: 
+    - rid: 78023153938596035
+      type: {class: FrameElapsed, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        frames:
+          value: 1200
+          param: 
+    - rid: 78023153938596036
+      type: {class: FrameElapsed, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        frames:
+          value: 1200
+          param: 
+    - rid: 78023153938596037
+      type: {class: FrameElapsed, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        frames:
+          value: 1200
+          param: 
+    - rid: 78023153938596038
+      type: {class: FrameElapsed, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        frames:
+          value: 1200
+          param: 
+    - rid: 78023153938596039
+      type: {class: FrameElapsed, ns: Project.Scenes.Battle.Scripts.BehaviorTree, asm: Presenter}
+      data:
+        frames:
+          value: 1200
+          param: 
