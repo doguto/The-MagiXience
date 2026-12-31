@@ -15,7 +15,77 @@ MonoBehaviour:
   root:
     rid: 4780116476824911946
   detachedNodes: []
-  parameters: []
+  parameters:
+  - name: ringCount
+    kind: 1
+    floatValue: 0
+    intValue: 2
+    boolValue: 0
+    vector2Value: {x: 0, y: 0}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    arguments: []
+    bindToParent: 
+  - name: spacing
+    kind: 0
+    floatValue: 0.5
+    intValue: 0
+    boolValue: 0
+    vector2Value: {x: 0, y: 0}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    arguments: []
+    bindToParent: 
+  - name: ringIntervalFrames
+    kind: 1
+    floatValue: 0
+    intValue: 6
+    boolValue: 0
+    vector2Value: {x: 0, y: 0}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    arguments: []
+    bindToParent: 
+  - name: holdFrames
+    kind: 1
+    floatValue: 0
+    intValue: 90
+    boolValue: 0
+    vector2Value: {x: 0, y: 0}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    arguments: []
+    bindToParent: 
+  - name: outerScale
+    kind: 0
+    floatValue: 0.5
+    intValue: 0
+    boolValue: 0
+    vector2Value: {x: 0, y: 0}
+    objectValue: {fileID: 0}
+    objectType: 
+    motionValue:
+      source: 0
+      preset: {fileID: 0}
+      steps: []
+    arguments: []
+    bindToParent: 
   references:
     version: 2
     RefIds:
@@ -54,19 +124,19 @@ MonoBehaviour:
           group: 
         ringCount:
           value: 2
-          param: 
+          param: ringCount
         spacing:
-          value: 0.8
-          param: 
+          value: 0.5
+          param: spacing
         ringIntervalFrames:
           value: 6
-          param: 
+          param: ringIntervalFrames
         holdFrames:
-          value: 120
-          param: 
+          value: 90
+          param: holdFrames
         outerScale:
-          value: 0.6
-          param: 
+          value: 0.5
+          param: outerScale
         se: 0
     - rid: 4780116476824911947
       type: {class: WaitMotion, ns: Project.Scenes.Battle.Scripts.Runtime.Motion, asm: Presenter}

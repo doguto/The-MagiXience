@@ -13,6 +13,7 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
     {
         [SerializeField] BulletEntityPresenter prefab;
         [SerializeField, Tooltip("Prefab の代わりの Object パラメータ")] string prefabParam;
+        [SerializeField, Tooltip("ワールド座標")] BtVector2 center;
         [SerializeReference, SubclassSelector] List<MagicCircleLayer> layers = new();
         [SerializeField, Tooltip("上の図形から順に描き終わるまで")] BtInt drawFrames = 60;
         [SerializeField, Tooltip("描き終えてから消えるまで")] BtInt holdFrames = 60;
@@ -54,7 +55,7 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
         protected override NodeStatus OnTick(BattleContext ctx)
         {
             Emitter.PlaySe(ctx, se);
-            var center = new EmitContext(ctx, Vector2.zero, Scope).Origin;
+            var origin = center.Resolve(Scope);
             var total = Mathf.Max(1, resolvedLayers.Sum(l => l.Pieces.Count));
             var drawn = 0;
             foreach (var layer in resolvedLayers)
@@ -63,10 +64,10 @@ namespace Project.Scenes.Battle.Scripts.BehaviorTree
                 {
                     var delay = resolvedDrawFrames * drawn++ / total;
                     var startAngle = layer.AngularSpeed * delay / BattleContext.FramesPerSecond;
-                    var start = center + (Vector2)(Quaternion.Euler(0f, 0f, startAngle) * piece.Offset);
+                    var start = origin + (Vector2)(Quaternion.Euler(0f, 0f, startAngle) * piece.Offset);
                     Emitter.Spawn(ctx, spec, Vector2.zero, _ => start, Vector2.zero,
                         MagicCircleMotion.PieceRotation(piece.Heading, startAngle), delay, 0,
-                        new MotionStep[] { new MagicCircleMotion(center, piece.Offset, piece.Heading, startAngle, layer.AngularSpeed) },
+                        new MotionStep[] { new MagicCircleMotion(origin, piece.Offset, piece.Heading, startAngle, layer.AngularSpeed) },
                         lifetimeOverride: totalFrames - delay);
                 }
             }
