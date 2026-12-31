@@ -34,6 +34,7 @@ namespace Project.Scenes.Battle.Scripts.Presenter.Entity
         }
 
         BossEntityModel model;
+        bool isGuarding;
         CancellationTokenSource deathCts;
         CancellationTokenSource aliveCts;
         readonly CompositeDisposable disposables = new();
@@ -55,6 +56,7 @@ namespace Project.Scenes.Battle.Scripts.Presenter.Entity
 
             model.OnIneffectiveHit
                 .TakeUntil(model.OnDeath)
+                .Where(_ => isGuarding)
                 .Subscribe(_ => soundManager?.PlaySE(SeType.Metal))
                 .AddTo(disposables);
 
@@ -64,9 +66,10 @@ namespace Project.Scenes.Battle.Scripts.Presenter.Entity
             view.UpdatePosition(transform.position);
         }
 
-        // 通常攻撃もチャージ攻撃も弾く。弾いている間は見た目も変える
+        // 通常攻撃もチャージ攻撃も弾く。弾いている間は見た目を変え、当たると音を鳴らす
         public void SetGuard(bool active)
         {
+            isGuarding = active;
             model.SetInvincible(active);
             view.SetGuardActive(active);
         }
