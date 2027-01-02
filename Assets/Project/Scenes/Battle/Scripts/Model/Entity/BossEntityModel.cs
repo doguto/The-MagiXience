@@ -17,6 +17,9 @@ namespace Project.Scenes.Battle.Scripts.Model.Entity
 
         public float DamageMultiplier { get; set; } = 1f;
 
+        // これまでに受けたダメージの累積。回復しても減らない
+        public int TotalDamage { get; private set; }
+
         // デバッグ起動で途中の HP から始めるときに使う
         public void SetHpPercent(float percent) => SetCurrentHp(Mathf.Max(1, Mathf.CeilToInt(MaxHp * Mathf.Clamp(percent, 0f, 100f) / 100f)));
 
@@ -27,6 +30,12 @@ namespace Project.Scenes.Battle.Scripts.Model.Entity
             SetCurrentHp(CurrentHp.Value + amount);
         }
 
+        // HP の残りや無敵に関係なく撃破する
+        public void Defeat()
+        {
+            if (IsAlive) SetCurrentHp(0);
+        }
+
         public override void TakeDamage(int damage)
         {
             if (damage < 0)
@@ -34,7 +43,9 @@ namespace Project.Scenes.Battle.Scripts.Model.Entity
                 Debug.LogWarning($"Negative damage value: {damage}");
                 return;
             }
-            base.TakeDamage(Mathf.FloorToInt(damage * DamageMultiplier));
+            var scaled = Mathf.FloorToInt(damage * DamageMultiplier);
+            if (IsAlive && !IsInvincible) TotalDamage += scaled;
+            base.TakeDamage(scaled);
         }
 
         public override void Dispose()
